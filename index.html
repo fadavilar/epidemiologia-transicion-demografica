@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Transición Demográfica y Epidemiológica y Carga de Enfermedad — Revisión de Alcance</title>
+<title>Transición Demográfica y Epidemiológica y Carga de Enfermedad — Síntesis de Evidencia</title>
 <style>
   :root{
     --bg: #EFF3F1;
@@ -20,6 +20,10 @@
     --line-strong: #B9C6C1;
     --good: #2E7D4F;
     --bad: #B23A3A;
+    --chart-blue: #2a78d6;
+    --chart-orange: #eb6834;
+    --chart-aqua: #1baf7a;
+    --chart-magenta: #a83d94;
     --shadow: 0 1px 2px rgba(20,35,32,0.04), 0 8px 24px rgba(20,35,32,0.06);
     --serif: Iowan Old Style, "Palatino Linotype", Palatino, Georgia, "Noto Serif", serif;
     --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -30,20 +34,26 @@
       --bg: #0E1613; --surface: #16211D; --surface-2: #1C2823; --ink: #E9EFEA;
       --ink-soft: #A9B8B2; --ink-faint: #7C8F89; --teal: #4FBFAE; --teal-deep: #A9E6DA;
       --ochre: #E0A542; --ochre-soft: #3A2E17; --line: #2A3A34; --line-strong: #3C4E47;
-      --good: #4FAE77; --bad: #D9726C; --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+      --good: #4FAE77; --bad: #D9726C;
+      --chart-blue: #3987e5; --chart-orange: #d95926; --chart-aqua: #199e70; --chart-magenta: #c74fb0;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
     }
   }
   :root[data-theme="dark"]{
     --bg: #0E1613; --surface: #16211D; --surface-2: #1C2823; --ink: #E9EFEA;
     --ink-soft: #A9B8B2; --ink-faint: #7C8F89; --teal: #4FBFAE; --teal-deep: #A9E6DA;
     --ochre: #E0A542; --ochre-soft: #3A2E17; --line: #2A3A34; --line-strong: #3C4E47;
-    --good: #4FAE77; --bad: #D9726C; --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+    --good: #4FAE77; --bad: #D9726C;
+    --chart-blue: #3987e5; --chart-orange: #d95926; --chart-aqua: #199e70; --chart-magenta: #c74fb0;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
   }
   :root[data-theme="light"]{
     --bg: #EFF3F1; --surface: #FFFFFF; --surface-2: #E6ECE9; --ink: #16232A;
     --ink-soft: #4B5C60; --ink-faint: #7C8B8A; --teal: #1F6F66; --teal-deep: #12463F;
     --ochre: #B9791C; --ochre-soft: #F3E3C6; --line: #D6DEDA; --line-strong: #B9C6C1;
-    --good: #2E7D4F; --bad: #B23A3A; --shadow: 0 1px 2px rgba(20,35,32,0.04), 0 8px 24px rgba(20,35,32,0.06);
+    --good: #2E7D4F; --bad: #B23A3A;
+    --chart-blue: #2a78d6; --chart-orange: #eb6834; --chart-aqua: #1baf7a; --chart-magenta: #a83d94;
+    --shadow: 0 1px 2px rgba(20,35,32,0.04), 0 8px 24px rgba(20,35,32,0.06);
   }
 
   *{ box-sizing: border-box; }
@@ -429,6 +439,19 @@
   .concept-card p{ font-size: 0.9rem; color: var(--ink-soft); max-width: none; }
   .concept-card .formula{ font-family: var(--mono); font-size: 0.86rem; background: var(--surface-2); border: 1px solid var(--line-strong);
     border-radius: 8px; padding: 8px 10px; margin-top: 10px; color: var(--ink); }
+
+  /* ---------- Demographic charts ---------- */
+  .chart-svg-wrap{ overflow-x: auto; }
+  .chart-block{ margin-top: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px 10px; box-shadow: var(--shadow); }
+  .chart-block svg{ width: 100%; height: auto; display: block; overflow: visible; }
+  .chart-block h4{ font-family: var(--serif); font-size: 0.98rem; margin: 0 0 2px; color: var(--ink); }
+  .pyramid-grid .chart-block{ padding-top: 10px; }
+  .chart-legend{ display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 14px 0 4px; font-family: var(--sans); font-size: 0.82rem; color: var(--ink-soft); }
+  .chart-legend .sw{ display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .chart-caption{ font-size: 0.86rem; color: var(--ink-faint); margin-top: 8px; }
+  svg text{ font-family: var(--sans); fill: var(--ink-soft); }
+  svg text.chart-title{ font-family: var(--serif); fill: var(--ink); }
+  svg text.chart-axis{ fill: var(--ink-faint); }
 </style>
 </head>
 <body>
@@ -437,11 +460,11 @@
 
 <header class="hero">
   <div class="wrap">
-    <p class="eyebrow"><span class="dot"></span>Transición Demográfica y Epidemiológica · Revisión de Alcance</p>
+    <p class="eyebrow"><span class="dot"></span>Transición Demográfica y Epidemiológica · Síntesis de Evidencia</p>
     <h1 class="title">Transición Demográfica y Epidemiológica y Carga de Enfermedad</h1>
-    <p class="subtitle">Revisión de alcance sobre cómo la transición demográfica y epidemiológica presiona la planificación de servicios de salud en América Latina y Colombia (2011-2026) — con conceptos aplicados de carga de enfermedad (AVISA/DALY, QUALY) y un recurso docente completo para Medicina Familiar. Cada cifra y cada cita enlazan a su fuente verificada.</p>
+    <p class="subtitle">Esta síntesis de evidencia examina cómo la transición demográfica y epidemiológica presiona la planificación de servicios de salud en América Latina y Colombia (2011-2026) — con conceptos aplicados de carga de enfermedad (AVISA/DALY, QUALY), un panorama demográfico con datos reales de la región, y un recurso de consulta para profesionales clínicos, gestores de servicios de salud y personas interesadas en epidemiología y demografía aplicada. Cada cifra y cada cita enlazan a su fuente verificada.</p>
     <div class="meta-row">
-      <span class="chip">Diseño: <b>Revisión de alcance (PRISMA-ScR)</b></span>
+      <span class="chip">Diseño: <b>Síntesis con metodología PRISMA-ScR</b></span>
       <span class="chip">Alcance: <b>América Latina · Colombia</b></span>
       <span class="chip">Periodo: <b>2011-2026</b></span>
       <span class="chip">Formato: <b>Lectura autoguiada</b></span>
@@ -465,13 +488,14 @@
     <div class="scroller" id="navScroller">
       <a href="#resumen"><span class="ic">📋</span>Resumen</a>
       <a href="#introduccion"><span class="ic">🌎</span>Introducción</a>
+      <a href="#panorama-demografico"><span class="ic">🌐</span>Panorama demográfico</a>
       <a href="#metodos"><span class="ic">🔍</span>Métodos</a>
       <a href="#resultados"><span class="ic">📊</span>Resultados</a>
       <a href="#discusion"><span class="ic">💬</span>Discusión</a>
       <a href="#conclusiones"><span class="ic">✅</span>Conclusiones</a>
       <a href="#lagunas"><span class="ic">🕳️</span>Lagunas</a>
       <a href="#carga-enfermedad"><span class="ic">🧮</span>Carga de enfermedad</a>
-      <a href="#medicina-familiar"><span class="ic">🩺</span>Medicina Familiar</a>
+      <a href="#aplicacion-practica"><span class="ic">🩺</span>Aplicación práctica</a>
       <a href="#glosario"><span class="ic">📖</span>Glosario</a>
       <a href="#referencias"><span class="ic">📚</span>Referencias</a>
     </div>
@@ -498,12 +522,12 @@
     <div class="acc-body" id="body-resumen"><div class="acc-body-inner">
     <div class="wrap">
       <div class="section-head">
-        <p class="kicker">Resumen · Revisión de alcance</p>
-        <p class="lead">Transición demográfica y epidemiológica y su impacto en la planificación de servicios de salud en América Latina y Colombia (2011-2026): una revisión de alcance. Trabajo elaborado para el curso de Gestión en Salud Pública y Administración en Salud.</p>
+        <p class="kicker">Resumen · Síntesis de evidencia</p>
+        <p class="lead">Transición demográfica y epidemiológica y su impacto en la planificación de servicios de salud en América Latina y Colombia (2011-2026): esta síntesis de evidencia integra fuentes académicas e institucionales verificadas.</p>
       </div>
 
       <h3 class="h3">Objetivo</h3>
-      <p>Esta revisión de alcance sintetiza la evidencia disponible sobre cómo la transición demográfica y epidemiológica se relaciona con la planificación y gestión de servicios de salud en América Latina, con énfasis en Colombia, en el periodo 2011-2026.</p>
+      <p>Este trabajo sintetiza la evidencia disponible sobre cómo la transición demográfica y epidemiológica se relaciona con la planificación y gestión de servicios de salud en América Latina, con énfasis en Colombia, en el periodo 2011-2026.</p>
 
       <h3 class="h3">Materiales y métodos</h3>
       <p>Se empleó el marco Población-Concepto-Contexto y se consultaron PubMed/MEDLINE, Cochrane Library, Google Scholar y literatura gris institucional (OCDE/Banco Mundial, CEPAL-CELADE, Ministerio de Salud de Colombia), siguiendo un flujo de selección tipo PRISMA. Las citas se verificaron con datos reales (DOI o URL estable) y las fuentes con limitaciones técnicas de acceso (LILACS/BVS) se documentaron explícitamente en lugar de omitirse en silencio.</p>
@@ -547,21 +571,63 @@
     </div></div>
   </div>
 
+  <!-- PANORAMA DEMOGRÁFICO -->
+  <div class="acc-item" id="panorama-demografico">
+    <button class="acc-trigger" type="button" aria-expanded="false" aria-controls="body-panorama-demografico">
+      <span class="acc-trigger-text"><span class="acc-badge">2</span><span class="acc-title"><span class="ic">🌐</span>Panorama demográfico: pirámides y proyecciones (Colombia y la región)</span></span>
+      <span class="acc-chevron" aria-hidden="true">⌄</span>
+    </button>
+    <div class="acc-body" id="body-panorama-demografico"><div class="acc-body-inner">
+    <div class="wide">
+      <div class="section-head">
+        <p class="kicker">2 · Datos reales de Naciones Unidas (World Population Prospects)</p>
+        <p class="lead">Tres visualizaciones construidas directamente sobre datos poblacionales de Naciones Unidas muestran, en cifras, la doble transición descrita en esta síntesis: el cambio de forma de la pirámide poblacional colombiana y el ritmo comparado de envejecimiento en la región.</p>
+      </div>
+
+      <h3 class="h3">Comparación de pirámides poblacionales de Colombia — 1990, 2026 y 2050</h3>
+      <p>Cada barra representa el porcentaje de la población total de ese año correspondiente a un grupo quinquenal de edad, separado por sexo (hombres a la izquierda, mujeres a la derecha). El cambio de forma —de una base ancha en 1990 a una columna en 2026 y a un techo que empieza a ensancharse hacia 2050— es la ilustración más directa del argumento central de esta síntesis.</p>
+      <div class="grid-3 pyramid-grid" id="chartPyramids"></div>
+      <div class="chart-legend">
+        <span><span class="sw" style="background:var(--teal);"></span>Hombres</span>
+        <span><span class="sw" style="background:var(--ochre);"></span>Mujeres</span>
+      </div>
+
+      <h3 class="h3" style="margin-top:30px;">Cambio en la estructura por edades de Colombia, 1950–2100</h3>
+      <p>El siguiente gráfico de áreas apiladas muestra cómo la proporción de población joven (0-14 años), en edad de trabajar (15-64 años) y mayor (65 años y más) se transforma a lo largo de 150 años, con datos observados hasta 2026 y proyecciones de Naciones Unidas hasta 2100.</p>
+      <div class="chart-svg-wrap"><div class="chart-block" id="chartEstructura"></div></div>
+
+      <h3 class="h3" style="margin-top:30px;">Comparación regional — Brasil, Colombia, Ecuador y Perú</h3>
+      <p>Brasil concentra cerca de 213,6 millones de habitantes en 2026, frente a 18-54 millones en sus tres vecinos: comparar la población absoluta de los cuatro países en un mismo eje distorsiona la lectura. Por eso el primer gráfico indexa la población de cada país a su propio valor de 2026 (2026 = 100), y el segundo compara directamente el <b>índice de envejecimiento</b> —personas mayores de 65 años por cada 100 menores de 15—, una cifra que sí es comparable entre países de tamaños muy distintos.</p>
+      <div class="chart-legend" id="chartRegionLegend"></div>
+      <div class="grid-2">
+        <div class="chart-svg-wrap"><div class="chart-block" id="chartIndexado"></div></div>
+        <div class="chart-svg-wrap"><div class="chart-block" id="chartEnvejecimiento"></div></div>
+      </div>
+
+      <div class="callout" style="margin-top:26px;">
+        <span class="label">Lectura conjunta</span>
+        Las tres visualizaciones convergen en el mismo mensaje: Colombia deja atrás la pirámide expansiva de 1990 y avanza, hacia 2050, hacia una estructura de columna con un techo que empieza a ensancharse —el mismo patrón poblacional que ya explica buena parte del aumento en años de vida ajustados por discapacidad documentado en la sección de Resultados—. La comparación regional muestra que este envejecimiento no avanza al mismo ritmo en toda la región: pese a partir de proporciones de población joven muy similares en 1950, el índice de envejecimiento de Brasil se adelanta al de sus tres vecinos durante buena parte del siglo, mientras que Colombia solo lo alcanza y lo supera hacia el final del periodo proyectado. En conjunto, los datos refuerzan el diagnóstico central de esta síntesis: la velocidad del cambio demográfico va por delante de la velocidad de adaptación institucional de los sistemas de salud.
+      </div>
+      <p class="chart-caption">Fuente: United Nations, World Population Prospects, vía <a href="https://www.populationpyramid.net/colombia/2026/" target="_blank" rel="noopener">PopulationPyramid.net — Colombia 2026 ↗</a> y <a href="https://www.populationpyramid.net/population-projections/brazil+colombia+ecuador+peru/" target="_blank" rel="noopener">PopulationPyramid.net — proyecciones Brasil, Colombia, Ecuador y Perú ↗</a>, consultado el 31 de agosto de 2026.</p>
+    </div>
+    </div></div>
+  </div>
+
   <!-- MATERIALES Y MÉTODOS -->
   <div class="acc-item" id="metodos">
     <button class="acc-trigger" type="button" aria-expanded="false" aria-controls="body-metodos">
-      <span class="acc-trigger-text"><span class="acc-badge">2</span><span class="acc-title"><span class="ic">🔍</span>Materiales y métodos</span></span>
+      <span class="acc-trigger-text"><span class="acc-badge">3</span><span class="acc-title"><span class="ic">🔍</span>Materiales y métodos</span></span>
       <span class="acc-chevron" aria-hidden="true">⌄</span>
     </button>
     <div class="acc-body" id="body-metodos"><div class="acc-body-inner">
     <div class="wide">
       <div class="section-head">
-        <p class="kicker">2 · Diseño, fuentes y estrategia de búsqueda</p>
-        <p class="lead">Revisión de alcance según los principios de PRISMA-ScR, con documentación explícita de dos desviaciones reales frente al plan original.</p>
+        <p class="kicker">3 · Diseño, fuentes y estrategia de búsqueda</p>
+        <p class="lead">Síntesis elaborada según los principios de PRISMA-ScR, con documentación explícita de dos desviaciones reales frente al plan original.</p>
       </div>
 
       <h3 class="h3">Diseño y pregunta de revisión</h3>
-      <p>Se realizó una revisión de alcance siguiendo los principios metodológicos de PRISMA-ScR y el marco PCC descrito en la introducción. El periodo de búsqueda se fijó en 2011-2026 para capturar la producción académica e institucional más reciente sobre el tema.</p>
+      <p>Se realizó esta síntesis de evidencia siguiendo los principios metodológicos de PRISMA-ScR y el marco PCC descrito en la introducción. El periodo de búsqueda se fijó en 2011-2026 para capturar la producción académica e institucional más reciente sobre el tema.</p>
 
       <h3 class="h3" style="margin-top:22px;">Fuentes de información</h3>
       <p>La siguiente tabla resume las fuentes consideradas, su justificación y su estado final de ejecución.</p>
@@ -617,13 +683,13 @@
   <!-- RESULTADOS -->
   <div class="acc-item" id="resultados">
     <button class="acc-trigger" type="button" aria-expanded="false" aria-controls="body-resultados">
-      <span class="acc-trigger-text"><span class="acc-badge">3</span><span class="acc-title"><span class="ic">📊</span>Resultados</span></span>
+      <span class="acc-trigger-text"><span class="acc-badge">4</span><span class="acc-title"><span class="ic">📊</span>Resultados</span></span>
       <span class="acc-chevron" aria-hidden="true">⌄</span>
     </button>
     <div class="acc-body" id="body-resultados"><div class="acc-body-inner">
     <div class="wide">
       <div class="section-head">
-        <p class="kicker">3 · Flujo de selección y síntesis de estudios</p>
+        <p class="kicker">4 · Flujo de selección y síntesis de estudios</p>
         <p class="lead">326 registros identificados, 307 excluidos por título/resumen, 19 incluidos a texto completo — LILACS/BVS declarada como fuente no ejecutada, no omitida en silencio.</p>
       </div>
 
@@ -734,13 +800,13 @@
   <!-- DISCUSIÓN -->
   <div class="acc-item" id="discusion">
     <button class="acc-trigger" type="button" aria-expanded="false" aria-controls="body-discusion">
-      <span class="acc-trigger-text"><span class="acc-badge">4</span><span class="acc-title"><span class="ic">💬</span>Discusión</span></span>
+      <span class="acc-trigger-text"><span class="acc-badge">5</span><span class="acc-title"><span class="ic">💬</span>Discusión</span></span>
       <span class="acc-chevron" aria-hidden="true">⌄</span>
     </button>
     <div class="acc-body" id="body-discusion"><div class="acc-body-inner">
     <div class="wide">
       <div class="section-head">
-        <p class="kicker">4 · Interpretación de la evidencia</p>
+        <p class="kicker">5 · Interpretación de la evidencia</p>
         <p class="lead">La región envejece más rápido de lo que sus sistemas de salud fueron diseñados para absorber.</p>
       </div>
       <p>La evidencia reunida en esta revisión converge, con notable consistencia, en un mismo diagnóstico estructural: la región envejece más rápido de lo que sus sistemas de salud fueron diseñados para absorber, y ese desfase entre la velocidad del cambio demográfico y la velocidad de adaptación institucional constituye el hilo conductor de prácticamente todos los documentos incluidos. Hambleton y colaboradores (2023) cuantifican este desfase con precisión: entre 2000 y 2019, el envejecimiento poblacional por sí solo explicó un incremento del 28% en los años de vida ajustados por discapacidad debidos a enfermedades no transmisibles en las Américas, una cifra que las mejoras en las tasas de mortalidad por causa específica no lograron compensar. El Análisis de Situación de Salud 2024 del Ministerio de Salud colombiano documenta el mismo fenómeno a escala nacional —el índice de envejecimiento pasó de 38 a 43 en apenas cinco años— y el informe conjunto OCDE/Banco Mundial (2020) proyecta que la población mayor de 65 años superará el 18% hacia 2050, mientras que CELADE-CEPAL (2023) eleva esa proyección al 30% para la población de 60 años y más hacia 2060. La convergencia entre fuentes académicas (PubMed), institucionales (CEPAL, OCDE, Banco Mundial, MinSalud) y de literatura gris regional (Google Scholar) sobre la magnitud y la velocidad de este cambio no deja mucho espacio para el desacuerdo: el consenso es amplio y proviene de linajes metodológicos independientes.</p>
@@ -757,13 +823,13 @@
   <!-- CONCLUSIONES -->
   <div class="acc-item" id="conclusiones">
     <button class="acc-trigger" type="button" aria-expanded="false" aria-controls="body-conclusiones">
-      <span class="acc-trigger-text"><span class="acc-badge">5</span><span class="acc-title"><span class="ic">✅</span>Conclusiones</span></span>
+      <span class="acc-trigger-text"><span class="acc-badge">6</span><span class="acc-title"><span class="ic">✅</span>Conclusiones</span></span>
       <span class="acc-chevron" aria-hidden="true">⌄</span>
     </button>
     <div class="acc-body" id="body-conclusiones"><div class="acc-body-inner">
     <div class="wide">
       <div class="section-head">
-        <p class="kicker">5 · Síntesis final</p>
+        <p class="kicker">6 · Síntesis final</p>
         <p class="lead">Consenso amplio a escala regional; brechas persistentes a escala subnacional.</p>
       </div>
       <p>La evidencia revisada permite sostener con razonable solidez que la transición demográfica y epidemiológica en América Latina es reconocida, tanto por la literatura académica indexada como por los organismos multilaterales y las autoridades nacionales de salud, como un determinante estructural que exige reorientar la planificación de servicios de salud hacia modelos de atención crónica, preventiva y de mayor capacidad de coordinación entre niveles de atención. Este consenso no es exclusivo de un solo tipo de fuente: aparece de forma convergente en estudios secundarios de datos poblacionales, en informes técnicos de organismos como la OCDE, el Banco Mundial y la CEPAL, y en el análisis oficial de situación de salud del Ministerio de Salud colombiano.</p>
@@ -775,13 +841,13 @@
   <!-- LAGUNAS DE EVIDENCIA -->
   <div class="acc-item" id="lagunas">
     <button class="acc-trigger" type="button" aria-expanded="false" aria-controls="body-lagunas">
-      <span class="acc-trigger-text"><span class="acc-badge">6</span><span class="acc-title"><span class="ic">🕳️</span>Lagunas de evidencia</span></span>
+      <span class="acc-trigger-text"><span class="acc-badge">7</span><span class="acc-title"><span class="ic">🕳️</span>Lagunas de evidencia</span></span>
       <span class="acc-chevron" aria-hidden="true">⌄</span>
     </button>
     <div class="acc-body" id="body-lagunas"><div class="acc-body-inner">
     <div class="wide">
       <div class="section-head">
-        <p class="kicker">6 · Tres vacíos explícitos</p>
+        <p class="kicker">7 · Tres vacíos explícitos</p>
         <p class="lead">Se identifican tres lagunas explícitas que la literatura encontrada no logra cubrir.</p>
       </div>
       <div class="grid-3">
@@ -796,13 +862,13 @@
   <!-- CARGA DE ENFERMEDAD: CONCEPTOS CLAVE -->
   <div class="acc-item" id="carga-enfermedad">
     <button class="acc-trigger" type="button" aria-expanded="false" aria-controls="body-carga-enfermedad">
-      <span class="acc-trigger-text"><span class="acc-badge">7</span><span class="acc-title"><span class="ic">🧮</span>Carga de enfermedad: conceptos clave</span></span>
+      <span class="acc-trigger-text"><span class="acc-badge">8</span><span class="acc-title"><span class="ic">🧮</span>Carga de enfermedad: conceptos clave</span></span>
       <span class="acc-chevron" aria-hidden="true">⌄</span>
     </button>
     <div class="acc-body" id="body-carga-enfermedad"><div class="acc-body-inner">
     <div class="wide">
       <div class="section-head">
-        <p class="kicker">7 · ¿AVISA/DALY, HRQoL<sub>DS</sub>, HRQoL o QUALY?</p>
+        <p class="kicker">8 · ¿AVISA/DALY, HRQoL<sub>DS</sub>, HRQoL o QUALY?</p>
         <p class="lead">La transición epidemiológica descrita en esta revisión se mide, en la práctica, con un puñado de indicadores que combinan cantidad y calidad de vida. Estos son los cuatro más usados en salud pública y evaluación de tecnologías sanitarias.</p>
       </div>
 
@@ -892,42 +958,42 @@
     </div></div>
   </div>
 
-  <!-- APLICACIÓN EN MEDICINA FAMILIAR: SÍLABO EJE 5 -->
-  <div class="acc-item" id="medicina-familiar">
-    <button class="acc-trigger" type="button" aria-expanded="false" aria-controls="body-medicina-familiar">
-      <span class="acc-trigger-text"><span class="acc-badge">8</span><span class="acc-title"><span class="ic">🩺</span>Aplicación en Medicina Familiar: sílabo Eje 5</span></span>
+  <!-- APLICACIÓN PRÁCTICA: CASO Y GUÍA DE DISCUSIÓN -->
+  <div class="acc-item" id="aplicacion-practica">
+    <button class="acc-trigger" type="button" aria-expanded="false" aria-controls="body-aplicacion-practica">
+      <span class="acc-trigger-text"><span class="acc-badge">9</span><span class="acc-title"><span class="ic">🩺</span>Aplicación práctica: caso y guía de discusión</span></span>
       <span class="acc-chevron" aria-hidden="true">⌄</span>
     </button>
-    <div class="acc-body" id="body-medicina-familiar"><div class="acc-body-inner">
+    <div class="acc-body" id="body-aplicacion-practica"><div class="acc-body-inner">
     <div class="wide">
       <div class="section-head">
-        <p class="kicker">8 · Recurso docente — Eje 5. Epidemiología y Demografía</p>
-        <p class="lead">Sílabo completo de una sesión de 60 minutos para la Residencia de Medicina Familiar (UNINAVARRA), que traduce los conceptos de esta revisión en una sesión docente aplicada, con caso, rúbrica de evaluación y ticket de salida.</p>
+        <p class="kicker">9 · Guía de aplicación: de la evidencia a la decisión en salud</p>
+        <p class="lead">Guía de discusión de 60 minutos que traduce los conceptos de esta síntesis en un caso aplicado, con preguntas de análisis, rúbrica de evaluación y ticket de salida — pensada para médicos de cualquier especialidad, gestores de servicios de salud, epidemiólogos y equipos de atención primaria.</p>
       </div>
 
       <div class="meta-row" style="margin-bottom:18px;">
-        <span class="chip">Programa: <b>Residencia de Medicina Familiar — UNINAVARRA</b></span>
+        <span class="chip">Dirigido a: <b>equipos clínicos y de gestión en salud</b></span>
         <span class="chip">Duración: <b>60 minutos</b></span>
         <span class="chip">Modalidad: <b>Presencial o sincrónica</b></span>
       </div>
 
       <h3 class="h3">1 · Presentación</h3>
-      <p>Esta sesión introduce el uso integrado de la epidemiología y la demografía para comprender, priorizar y responder a las necesidades de salud de una población. Se articula con el enfoque de formación a la medida de <strong>UNINAVARRA EXTENDED</strong>, línea institucional que conecta la academia con las necesidades reales del entorno y adapta la temática, intensidad, modalidad y resultados esperados al perfil profesional y al tiempo disponible.</p>
-      <p>En Medicina Familiar, el análisis poblacional complementa la valoración clínica individual: permite reconocer quiénes conforman la población adscrita, qué eventos de salud ocurren, cómo se distribuyen según persona, tiempo y lugar, qué determinantes sociales influyen y qué acciones son pertinentes desde la atención primaria en salud (APS). El énfasis no está en memorizar fórmulas, sino en interpretar información para tomar decisiones clínicas, familiares, comunitarias y territoriales.</p>
+      <p>Esta guía introduce el uso integrado de la epidemiología y la demografía para comprender, priorizar y responder a las necesidades de salud de una población. Está diseñada para adaptarse a distintos públicos y contextos: sesiones de formación continua, comités de gestión en salud o espacios de discusión en equipos de atención primaria, ajustando la temática, intensidad y modalidad al perfil del grupo y al tiempo disponible.</p>
+      <p>En la práctica clínica y de gestión en salud, el análisis poblacional complementa la valoración individual: permite reconocer quiénes conforman la población atendida, qué eventos de salud ocurren, cómo se distribuyen según persona, tiempo y lugar, qué determinantes sociales influyen y qué acciones son pertinentes desde la atención primaria en salud (APS). El énfasis no está en memorizar fórmulas, sino en interpretar información para tomar decisiones clínicas, familiares, comunitarias y territoriales.</p>
       <p>El abordaje se conecta con el <strong>Análisis de Situación de Salud (ASIS)</strong>, que el Ministerio de Salud y Protección Social de Colombia define como un conjunto de procesos analítico-sintéticos destinados a caracterizar, medir y explicar el perfil salud-enfermedad de una población, incluidos sus problemas de salud y determinantes.</p>
 
-      <h3 class="h3" style="margin-top:24px;">2 · Articulación curricular</h3>
+      <h3 class="h3" style="margin-top:24px;">2 · Objetivo y competencia</h3>
       <div class="callout">
-        <span class="label">Síntesis de contenidos clave del Eje 5</span>
+        <span class="label">Síntesis de contenidos clave</span>
         Epidemiología y Demografía: estudio de la distribución y los determinantes de las enfermedades en la población, y de la estructura demográfica que permite dimensionar la carga de enfermedad de una comunidad.
       </div>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Componente</th><th>Desarrollo para la sesión</th></tr></thead>
           <tbody>
-            <tr><td>Eje</td><td>5. Epidemiología y Demografía</td></tr>
-            <tr><td>Problema orientador</td><td>¿Cómo utilizar datos epidemiológicos y demográficos para identificar prioridades de salud y orientar intervenciones de Medicina Familiar?</td></tr>
-            <tr><td>Competencia</td><td>Analiza información básica de una población y la utiliza para proponer una respuesta familiar y comunitaria, pertinente, equitativa y sustentada en APS.</td></tr>
+            <tr><td>Tema</td><td>Epidemiología y Demografía aplicadas a la gestión en salud</td></tr>
+            <tr><td>Problema orientador</td><td>¿Cómo utilizar datos epidemiológicos y demográficos para identificar prioridades de salud y orientar intervenciones clínicas y de gestión?</td></tr>
+            <tr><td>Competencia</td><td>Analiza información básica de una población y la utiliza para proponer una respuesta pertinente, equitativa y sustentada en APS.</td></tr>
             <tr><td>Desempeño esperado</td><td>Interpreta un perfil poblacional breve, distingue frecuencia de distribución, reconoce determinantes y formula una prioridad con una acción inicial viable.</td></tr>
             <tr><td>Producto de la sesión</td><td>Mini-lectura de situación de salud con prioridad y propuesta de intervención.</td></tr>
           </tbody>
@@ -935,9 +1001,9 @@
       </div>
 
       <h3 class="h3" style="margin-top:24px;">3 · Resultados de aprendizaje</h3>
-      <p>Al finalizar los 60 minutos, el residente estará en capacidad de:</p>
+      <p>Al finalizar los 60 minutos, los participantes estarán en capacidad de:</p>
       <ul class="check">
-        <li><strong>Diferenciar</strong> los propósitos de la epidemiología y la demografía, y explicar su complementariedad en la práctica de Medicina Familiar.</li>
+        <li><strong>Diferenciar</strong> los propósitos de la epidemiología y la demografía, y explicar su complementariedad en la práctica clínica y de gestión en salud.</li>
         <li><strong>Interpretar</strong> de manera básica indicadores de frecuencia y distribución —por ejemplo, prevalencia, incidencia, mortalidad y proporciones— sin confundir numerador, denominador ni población de referencia.</li>
         <li><strong>Relacionar</strong> la estructura demográfica, el territorio y los determinantes sociales con la carga de enfermedad y las inequidades observadas.</li>
         <li><strong>Priorizar</strong> un problema de salud a partir de datos simples y proponer una acción inicial de APS dirigida a individuos, familias o comunidad.</li>
@@ -946,9 +1012,9 @@
       <h3 class="h3" style="margin-top:24px;">4 · Contenidos esenciales</h3>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Núcleo</th><th>Contenido mínimo</th><th>Aplicación en Medicina Familiar</th></tr></thead>
+          <thead><tr><th>Núcleo</th><th>Contenido mínimo</th><th>Aplicación en la práctica</th></tr></thead>
           <tbody>
-            <tr><td>Epidemiología</td><td>Distribución por persona, tiempo y lugar; determinantes; población en riesgo</td><td>Reconocimiento de patrones en la población adscrita y búsqueda activa de riesgos</td></tr>
+            <tr><td>Epidemiología</td><td>Distribución por persona, tiempo y lugar; determinantes; población en riesgo</td><td>Reconocimiento de patrones en la población atendida y búsqueda activa de riesgos</td></tr>
             <tr><td>Medición</td><td>Prevalencia, incidencia acumulada, tasa de mortalidad y proporción; lectura de tablas y gráficos</td><td>Seguimiento de enfermedades crónicas, eventos transmisibles y resultados de programas</td></tr>
             <tr><td>Demografía</td><td>Tamaño, composición por edad y sexo, crecimiento, envejecimiento, migración y estructura familiar</td><td>Planeación de servicios, estratificación de riesgos y adecuación de intervenciones</td></tr>
             <tr><td>Equidad y territorio</td><td>Determinantes sociales, diferencias evitables y enfoques diferencial y territorial</td><td>Identificación de barreras de acceso y diseño de respuestas proporcionales a la necesidad</td></tr>
@@ -958,10 +1024,10 @@
       </div>
       <p style="margin-top:10px;">La OMS señala que los determinantes sociales comprenden las condiciones en las que las personas nacen, crecen, viven, trabajan y envejecen, así como su acceso al poder, al dinero y a los recursos; estas condiciones influyen de forma importante en las inequidades en salud.</p>
 
-      <h3 class="h3" style="margin-top:24px;">5 · Secuencia didáctica de 60 minutos</h3>
+      <h3 class="h3" style="margin-top:24px;">5 · Secuencia de la sesión (60 minutos)</h3>
       <div class="table-wrap">
         <table>
-          <thead><tr><th class="num">Tiempo</th><th>Momento y propósito</th><th>Actividad del docente</th><th>Actividad de los residentes</th><th>Evidencia</th></tr></thead>
+          <thead><tr><th class="num">Tiempo</th><th>Momento y propósito</th><th>Actividad del facilitador</th><th>Actividad de los participantes</th><th>Evidencia</th></tr></thead>
           <tbody>
             <tr><td class="num">0–5 min</td><td><b>Apertura y activación</b>: conectar el tema con la práctica</td><td>Presenta el propósito y pregunta: "¿Qué información de nuestra población cambiaría hoy una decisión clínica o comunitaria?"</td><td>Responden con un ejemplo de su escenario de práctica</td><td>Ideas previas y necesidades de aprendizaje</td></tr>
             <tr><td class="num">5–15 min</td><td><b>Microexposición 1</b>: epidemiología aplicada</td><td>Explica distribución, determinantes y diferencia entre prevalencia e incidencia mediante un ejemplo sencillo</td><td>Identifican población, evento, tiempo y denominador</td><td>Respuestas orales de comprobación</td></tr>
@@ -979,14 +1045,14 @@
         <span class="label">Situación</span>
         Un centro de atención primaria atiende a 10.000 personas. En el último año se identificaron 1.200 personas con hipertensión arterial; 120 fueron diagnosticadas por primera vez durante ese año. La población tiene un aumento progresivo de personas mayores, alta frecuencia de hogares unipersonales en este grupo etario y dificultades de transporte desde zonas rurales. El equipo observa baja asistencia a controles, pero no dispone todavía de un análisis desagregado por edad, sexo, zona de residencia y barreras de acceso.
       </div>
-      <p><b>Preguntas para el trabajo en equipos.</b> Primero, ¿qué dato representa una aproximación a la prevalencia registrada y cuál representa casos nuevos? Segundo, ¿qué variables demográficas y territoriales sería prioritario desagregar? Tercero, ¿qué determinantes sociales podrían explicar la baja continuidad del cuidado? Cuarto, ¿qué acción inicial de Medicina Familiar y APS propondrían para mejorar la identificación, el seguimiento o la prevención?</p>
+      <p><b>Preguntas para el trabajo en equipos.</b> Primero, ¿qué dato representa una aproximación a la prevalencia registrada y cuál representa casos nuevos? Segundo, ¿qué variables demográficas y territoriales sería prioritario desagregar? Tercero, ¿qué determinantes sociales podrían explicar la baja continuidad del cuidado? Cuarto, ¿qué acción inicial de atención primaria y APS propondrían para mejorar la identificación, el seguimiento o la prevención?</p>
       <div class="callout warn">
         <span class="label">Respuesta esperada</span>
-        Los residentes deben reconocer que 1.200 personas corresponden a casos registrados en la población atendida y que 120 son diagnósticos nuevos del periodo, evitando presentar ambos valores como tasas sin especificar denominador y periodo. Deben proponer desagregación por edad, sexo, ruralidad, régimen o barreras de acceso según disponibilidad y pertinencia. La respuesta puede incluir búsqueda activa, estratificación de riesgo, seguimiento familiar, fortalecimiento de la demanda inducida, jornadas extramurales o articulación comunitaria; debe justificarse con los datos del caso y no solo con una preferencia clínica.
+        Los participantes deben reconocer que 1.200 personas corresponden a casos registrados en la población atendida y que 120 son diagnósticos nuevos del periodo, evitando presentar ambos valores como tasas sin especificar denominador y periodo. Deben proponer desagregación por edad, sexo, ruralidad, régimen o barreras de acceso según disponibilidad y pertinencia. La respuesta puede incluir búsqueda activa, estratificación de riesgo, seguimiento familiar, fortalecimiento de la demanda inducida, jornadas extramurales o articulación comunitaria; debe justificarse con los datos del caso y no solo con una preferencia clínica.
       </div>
 
       <h3 class="h3" style="margin-top:24px;">7 · Estrategia metodológica</h3>
-      <p>La sesión utiliza <strong>microexposición dialogada, análisis de caso, aprendizaje colaborativo y evaluación formativa</strong>. La metodología privilegia la interpretación y la toma de decisiones sobre el cálculo mecánico. El docente debe hacer explícitas tres preguntas cada vez que se presente un indicador: <em>¿qué evento se cuenta?, ¿en qué población?, ¿durante qué periodo?</em>. Para asegurar pertinencia, se recomienda sustituir el caso genérico por datos anonimizados del territorio o de la población adscrita al escenario de práctica, siempre que su calidad y confidencialidad estén garantizadas.</p>
+      <p>La sesión utiliza <strong>microexposición dialogada, análisis de caso, aprendizaje colaborativo y evaluación formativa</strong>. La metodología privilegia la interpretación y la toma de decisiones sobre el cálculo mecánico. El facilitador debe hacer explícitas tres preguntas cada vez que se presente un indicador: <em>¿qué evento se cuenta?, ¿en qué población?, ¿durante qué periodo?</em>. Para asegurar pertinencia, se recomienda sustituir el caso genérico por datos anonimizados del territorio o de la población atendida en el escenario de práctica, siempre que su calidad y confidencialidad estén garantizadas.</p>
 
       <h3 class="h3" style="margin-top:24px;">8 · Evaluación del aprendizaje</h3>
       <div class="table-wrap">
@@ -999,7 +1065,7 @@
           </tbody>
         </table>
       </div>
-      <p style="margin-top:10px;"><b>Criterio de logro de la sesión:</b> el residente alcanza el resultado cuando formula una prioridad poblacional sustentada en al menos dos datos del caso y propone una acción coherente con el contexto, el enfoque diferencial y la APS.</p>
+      <p style="margin-top:10px;"><b>Criterio de logro de la sesión:</b> el participante alcanza el resultado cuando formula una prioridad poblacional sustentada en al menos dos datos del caso y propone una acción coherente con el contexto, el enfoque diferencial y la APS.</p>
 
       <h4 style="font-family:var(--serif); font-size:1.05rem; margin: 20px 0 10px; color:var(--ink);">Ticket de salida sugerido</h4>
       <div class="table-wrap">
@@ -1013,18 +1079,17 @@
         </table>
       </div>
 
-      <h3 class="h3" style="margin-top:24px;">9 · Recursos y preparación docente</h3>
+      <h3 class="h3" style="margin-top:24px;">9 · Recursos y preparación</h3>
       <p>Se requieren una diapositiva o pizarra para la síntesis, una hoja de trabajo con el caso, calculadora básica si se desea comprobar proporciones, y un instrumento breve de salida. Como lectura de apoyo se recomienda la página oficial del Ministerio de Salud y Protección Social sobre ASIS, que organiza el análisis territorial alrededor de la configuración del territorio, condiciones sociales y económicas, situación de salud, respuestas, priorización y propuestas. También puede consultarse la orientación de la OMS sobre determinantes sociales y equidad.</p>
-      <p>Antes de la sesión, el docente debe seleccionar un ejemplo cercano al contexto de los residentes, comprobar que los denominadores sean comprensibles, evitar datos identificables y preparar una alternativa accesible para participantes con conectividad limitada. La propuesta es compatible con la lógica institucional de UNINAVARRA EXTENDED, que contempla el diseño de programas según público, horas, modalidad, contenidos, metodología, resultados y evaluación.</p>
+      <p>Antes de la sesión, el facilitador debe seleccionar un ejemplo cercano al contexto de los participantes, comprobar que los denominadores sean comprensibles, evitar datos identificables y preparar una alternativa accesible para quienes tengan conectividad limitada.</p>
 
       <div class="callout" style="margin-top:20px;">
-        <span class="label">Mensaje de cierre para los residentes</span>
-        La epidemiología muestra cómo se distribuye un problema; la demografía permite entender a quiénes afecta y cómo está organizada la población; la Medicina Familiar convierte esa lectura en decisiones de cuidado, prevención y acción comunitaria.
+        <span class="label">Mensaje de cierre</span>
+        La epidemiología muestra cómo se distribuye un problema; la demografía permite entender a quiénes afecta y cómo está organizada la población; la práctica clínica y la gestión en salud convierten esa lectura en decisiones de cuidado, prevención y acción comunitaria.
       </div>
 
-      <h4 style="font-family:var(--serif); font-size:1rem; margin: 22px 0 10px; color:var(--ink);">Referencias del sílabo</h4>
+      <h4 style="font-family:var(--serif); font-size:1rem; margin: 22px 0 10px; color:var(--ink);">Referencias de esta guía</h4>
       <ol class="ref-list">
-        <li><a href="https://uninavarra.edu.co/uninavarra-extended/" target="_blank" rel="noopener">UNINAVARRA EXTENDED. Educación continua a tu medida.</a></li>
         <li><a href="https://www.minsalud.gov.co/salud/epidemiologia-demografia/Paginas/analisis-de-situacion-de-salud.aspx" target="_blank" rel="noopener">Ministerio de Salud y Protección Social de Colombia. Análisis de Situación de Salud (ASIS).</a></li>
         <li><a href="https://www.who.int/health-topics/social-determinants-of-health" target="_blank" rel="noopener">World Health Organization. Social determinants of health.</a></li>
       </ol>
@@ -1035,13 +1100,13 @@
   <!-- GLOSARIO -->
   <div class="acc-item" id="glosario">
     <button class="acc-trigger" type="button" aria-expanded="false" aria-controls="body-glosario">
-      <span class="acc-trigger-text"><span class="acc-badge">9</span><span class="acc-title"><span class="ic">📖</span>Glosario interactivo</span></span>
+      <span class="acc-trigger-text"><span class="acc-badge">10</span><span class="acc-title"><span class="ic">📖</span>Glosario interactivo</span></span>
       <span class="acc-chevron" aria-hidden="true">⌄</span>
     </button>
     <div class="acc-body" id="body-glosario"><div class="acc-body-inner">
     <div class="wide">
       <div class="section-head">
-        <p class="kicker">9 · Vocabulario esencial</p>
+        <p class="kicker">10 · Vocabulario esencial</p>
         <p class="lead">Haz clic en cada tarjeta para ver la definición.</p>
       </div>
       <div class="flip-grid" id="glossary">
@@ -1117,14 +1182,14 @@
   <!-- REFERENCIAS -->
   <div class="acc-item" id="referencias">
     <button class="acc-trigger" type="button" aria-expanded="false" aria-controls="body-referencias">
-      <span class="acc-trigger-text"><span class="acc-badge">10</span><span class="acc-title"><span class="ic">📚</span>Referencias</span></span>
+      <span class="acc-trigger-text"><span class="acc-badge">11</span><span class="acc-title"><span class="ic">📚</span>Referencias</span></span>
       <span class="acc-chevron" aria-hidden="true">⌄</span>
     </button>
     <div class="acc-body" id="body-referencias"><div class="acc-body-inner">
     <div class="wide">
 
       <div class="ref-group">
-        <h4>Revisión de alcance (19 referencias)</h4>
+        <h4>Síntesis de evidencia (19 referencias)</h4>
         <div class="grid-2">
           <a class="ext-link-card" href="https://doi.org/10.7705/biomedica.v38i0.3594" target="_blank" rel="noopener"><span class="ico">DOI</span><span><span class="t">1. Yepes CE. The challenges of health situation analysis in Colombia.</span><span class="d">Biomédica. 2018;38(0). doi:10.7705/biomedica.v38i0.3594</span></span></a>
           <a class="ext-link-card" href="https://doi.org/10.1016/S0140-6736(14)61467-7" target="_blank" rel="noopener"><span class="ico">DOI</span><span><span class="t">2. Frenk J, de Ferranti D. Leading the way towards universal health coverage: a call to action.</span><span class="d">Lancet. 2014;385(9975). doi:10.1016/S0140-6736(14)61467-7</span></span></a>
@@ -1160,11 +1225,18 @@
       </div>
 
       <div class="ref-group">
-        <h4>Recurso docente</h4>
+        <h4>Guía de aplicación práctica (2 referencias)</h4>
         <div class="grid-2">
-          <a class="ext-link-card" href="https://uninavarra.edu.co/uninavarra-extended/" target="_blank" rel="noopener"><span class="ico">UNI</span><span><span class="t">UNINAVARRA EXTENDED</span><span class="d">Educación continua a la medida del perfil profesional y del tiempo disponible.</span></span></a>
           <a class="ext-link-card" href="https://www.minsalud.gov.co/salud/epidemiologia-demografia/Paginas/analisis-de-situacion-de-salud.aspx" target="_blank" rel="noopener"><span class="ico">MIN</span><span><span class="t">MinSalud Colombia — Análisis de Situación de Salud (ASIS)</span><span class="d">Página oficial que organiza el análisis territorial en salud: territorio, condiciones sociales, situación de salud, respuestas y priorización.</span></span></a>
           <a class="ext-link-card" href="https://www.who.int/health-topics/social-determinants-of-health" target="_blank" rel="noopener"><span class="ico">OMS</span><span><span class="t">WHO — Social determinants of health</span><span class="d">Orientación de la OMS sobre determinantes sociales y equidad en salud.</span></span></a>
+        </div>
+      </div>
+
+      <div class="ref-group">
+        <h4>Datos demográficos (panorama demográfico)</h4>
+        <div class="grid-2">
+          <a class="ext-link-card" href="https://www.populationpyramid.net/colombia/2026/" target="_blank" rel="noopener"><span class="ico">UN</span><span><span class="t">PopulationPyramid.net — Colombia 2026</span><span class="d">Pirámides poblacionales de Colombia por edad y sexo (1990, 2026, 2050), con datos de United Nations, World Population Prospects. Fuente de las pirámides comparadas en el panorama demográfico.</span></span></a>
+          <a class="ext-link-card" href="https://www.populationpyramid.net/population-projections/brazil+colombia+ecuador+peru/" target="_blank" rel="noopener"><span class="ico">UN</span><span><span class="t">PopulationPyramid.net — Proyecciones Brasil, Colombia, Ecuador y Perú</span><span class="d">Series de estructura demográfica (1950-2100) por país, con datos de United Nations, World Population Prospects. Fuente de la comparación regional del panorama demográfico.</span></span></a>
         </div>
       </div>
 
@@ -1178,8 +1250,8 @@
 
 <footer>
   <div class="wrap">
-    Transición Demográfica y Epidemiológica y Carga de Enfermedad — síntesis interactiva generada a partir de una revisión de alcance propia.<br />
-    Elaborada a partir de fuentes primarias académicas (PubMed/MEDLINE, Cochrane Library, Google Scholar) e institucionales (OCDE, Banco Mundial, CEPAL-CELADE, Ministerio de Salud y Protección Social de Colombia), con un recurso docente aplicado para la Residencia de Medicina Familiar (UNINAVARRA). Cada cifra y cada cita enlazan a su fuente verificada; las limitaciones metodológicas se documentan de forma explícita. Contenido en revisión y expansión continua. Última actualización: agosto de 2026.
+    Transición Demográfica y Epidemiológica y Carga de Enfermedad — síntesis interactiva generada a partir de un trabajo de síntesis de evidencia propio.<br />
+    Elaborada a partir de fuentes primarias académicas (PubMed/MEDLINE, Cochrane Library, Google Scholar) e institucionales (OCDE, Banco Mundial, CEPAL-CELADE, Ministerio de Salud y Protección Social de Colombia, Naciones Unidas), con un recurso de consulta para profesionales clínicos, gestores de servicios de salud y personas interesadas en epidemiología y demografía aplicada. Cada cifra y cada cita enlazan a su fuente verificada; las limitaciones metodológicas se documentan de forma explícita. Contenido en revisión y expansión continua. Última actualización: agosto de 2026.
   </div>
 </footer>
 
@@ -1507,6 +1579,229 @@
       overlay.hidden ? openOverlay() : closeOverlay();
     }
   });
+})();
+</script>
+
+<script>
+(function(){
+  var AGE_GROUPS = ["0-4","5-9","10-14","15-19","20-24","25-29","30-34","35-39","40-44","45-49","50-54","55-59","60-64","65-69","70-74","75-79","80-84","85-89","90-94","95-99","100+"];
+
+  // Colombia population pyramids by age group (values in thousands), 1990 / 2026 / 2050.
+  // Source: UN World Population Prospects, via populationpyramid.net/colombia/2026/
+  var PYRAMIDS = {
+    1990: {
+      male:   [2074.5385,1993.1035,1849.743,1715.957,1665.1695,1532.558,1277.6725,1008.6915,771.5485,595.699,465.218,385.649,307.583,227.7505,154.8295,99.935,48.2665,18.4615,4.4725,0.7175,0.068],
+      female: [2002.6255,1926.6195,1788.8445,1666.072,1635.563,1527.4275,1288.662,1025.8625,794.635,621.4665,491.2675,414.5445,340.2755,261.964,189.8585,136.963,77.0985,36.525,12.91,2.8545,0.3975]
+    },
+    2026: {
+      male:   [1792.404,1813.2895,1827.5815,1964.388,2142.2175,2289.742,2306.634,2102.592,1917.3935,1707.9635,1506.491,1408.753,1279.5355,1015.3345,722.1655,454.925,242.092,88.4225,22.1545,3.033,0.274],
+      female: [1719.7485,1742.29,1754.012,1887.995,2086.1255,2270.607,2314.2645,2117.804,1952.2695,1771.15,1594.357,1519.929,1409.8285,1156.9745,860.7515,583.489,352.742,163.129,57.2375,12.603,1.533]
+    },
+    2050: {
+      male:   [1410.625,1466.3175,1539.9775,1629.4175,1725.604,1812.0905,1795.8155,1839.8645,1989.7085,2159.3085,2249.625,2189.193,1920.4535,1687.618,1387.6135,1081.4025,794.179,438.0515,141.9195,23.2995,1.617],
+      female: [1349.5875,1403.424,1475.3075,1564.2435,1664.688,1758.676,1754.2635,1805.6855,1966.2775,2162.713,2288.1595,2249.6005,1991.8425,1795.3655,1539.023,1278.4285,1027.911,663.294,284.426,70.2055,8.5335]
+    }
+  };
+  var PYRAMID_LABELS = {
+    1990: 'Pirámide expansiva (base ancha)',
+    2026: 'Estructura de columna',
+    2050: 'Techo que empieza a ensancharse'
+  };
+
+  var YEARS = [1950,1960,1970,1980,1990,2000,2010,2020,2026,2030,2040,2050,2060,2070,2080,2090,2100];
+
+  // Regional structure series 1950-2100 (population in thousands; pct fields in %; agingIndex = older per 100 young).
+  // Source: UN World Population Prospects, via populationpyramid.net/population-projections/brazil+colombia+ecuador+peru/
+  var REGIONAL = {
+    "Brasil": {1950:{population:53408.551,pctYoung:42.53,pctWorking:55.09,pctOld:2.38,agingIndex:5.6},1960:{population:72388.1265,pctYoung:44.19,pctWorking:53.29,pctOld:2.53,agingIndex:5.7},1970:{population:95375.651,pctYoung:42.65,pctWorking:54.39,pctOld:2.96,agingIndex:6.9},1980:{population:121207.4605,pctYoung:38.42,pctWorking:58.06,pctOld:3.52,agingIndex:9.2},1990:{population:149143.223,pctYoung:35.49,pctWorking:60.39,pctOld:4.12,agingIndex:11.6},2000:{population:174018.2815,pctYoung:29.88,pctWorking:64.96,pctOld:5.15,agingIndex:17.2},2010:{population:193701.9295,pctYoung:24.71,pctWorking:68.63,pctOld:6.67,agingIndex:27},2020:{population:208660.8425,pctYoung:20.76,pctWorking:69.64,pctOld:9.6,agingIndex:46.2},2026:{population:213562.6665,pctYoung:19.11,pctWorking:68.98,pctOld:11.92,agingIndex:62.4},2030:{population:216074.411,pctYoung:17.95,pctWorking:68.36,pctOld:13.69,agingIndex:76.3},2040:{population:219237.0835,pctYoung:15.78,pctWorking:66.52,pctOld:17.71,agingIndex:112.2},2050:{population:217489.2995,pctYoung:14.65,pctWorking:62.85,pctOld:22.5,agingIndex:153.6},2060:{population:211038.801,pctYoung:13.71,pctWorking:59.82,pctOld:26.46,agingIndex:193},2070:{population:200893.056,pctYoung:13.09,pctWorking:57.42,pctOld:29.49,agingIndex:225.3},2080:{population:188598.788,pctYoung:12.83,pctWorking:55.9,pctOld:31.27,agingIndex:243.8},2090:{population:175780.9715,pctYoung:12.6,pctWorking:54.67,pctOld:32.74,agingIndex:259.8},2100:{population:163364.064,pctYoung:12.36,pctWorking:54.08,pctOld:33.56,agingIndex:271.5}},
+    "Colombia": {1950:{population:11766.988,pctYoung:43.73,pctWorking:53.07,pctOld:3.2,agingIndex:7.3},1960:{population:15606.209,pctYoung:46.79,pctWorking:50.36,pctOld:2.85,agingIndex:6.1},1970:{population:20811.782,pctYoung:46.02,pctWorking:51.12,pctOld:2.86,agingIndex:6.2},1980:{population:26104.4975,pctYoung:40.26,pctWorking:56.3,pctOld:3.43,agingIndex:8.5},1990:{population:32440.0685,pctYoung:35.87,pctWorking:60.21,pctOld:3.92,agingIndex:10.9},2000:{population:39089.934,pctYoung:32.48,pctWorking:62.97,pctOld:4.55,agingIndex:14},2010:{population:44777.319,pctYoung:27.46,pctWorking:66.7,pctOld:5.84,agingIndex:21.3},2020:{population:50629.9975,pctYoung:21.66,pctWorking:69.87,pctOld:8.46,agingIndex:39.1},2026:{population:53936.226,pctYoung:19.74,pctWorking:69.62,pctOld:10.64,agingIndex:53.9},2030:{population:55736.475,pctYoung:18.84,pctWorking:68.71,pctOld:12.46,agingIndex:66.1},2040:{population:58576.4455,pctYoung:16.41,pctWorking:67.16,pctOld:16.43,agingIndex:100.1},2050:{population:59385.3565,pctYoung:14.56,pctWorking:64.86,pctOld:20.58,agingIndex:141.4},2060:{population:58833.441,pctYoung:13.55,pctWorking:60.53,pctOld:25.92,agingIndex:191.3},2070:{population:57128.4805,pctYoung:12.8,pctWorking:56.15,pctOld:31.05,agingIndex:242.5},2080:{population:54267.9635,pctYoung:12.31,pctWorking:54.33,pctOld:33.37,agingIndex:271.1},2090:{population:50674.5005,pctYoung:12.21,pctWorking:53.22,pctOld:34.57,agingIndex:283.2},2100:{population:47080.7635,pctYoung:12.16,pctWorking:52.43,pctOld:35.4,agingIndex:291}},
+    "Ecuador": {1950:{population:3516.791,pctYoung:40.63,pctWorking:54.17,pctOld:5.19,agingIndex:12.8},1960:{population:4590.891,pctYoung:43.9,pctWorking:51.5,pctOld:4.6,agingIndex:10.5},1970:{population:6155.387,pctYoung:44.24,pctWorking:51.81,pctOld:3.96,agingIndex:8.9},1980:{population:8165.877,pctYoung:42.41,pctWorking:53.95,pctOld:3.64,agingIndex:8.6},1990:{population:10473.673,pctYoung:38.73,pctWorking:57.59,pctOld:3.67,agingIndex:9.5},2000:{population:12689.2055,pctYoung:35.39,pctWorking:59.9,pctOld:4.71,agingIndex:13.3},2010:{population:15076.695,pctYoung:31.33,pctWorking:62.82,pctOld:5.84,agingIndex:18.6},2020:{population:17546.0645,pctYoung:26.39,pctWorking:66.04,pctOld:7.56,agingIndex:28.6},2026:{population:18444.5065,pctYoung:23.34,pctWorking:67.8,pctOld:8.86,agingIndex:37.9},2030:{population:19069.719,pctYoung:21.57,pctWorking:68.47,pctOld:9.96,agingIndex:46.2},2040:{population:20434.22,pctYoung:18.94,pctWorking:67.87,pctOld:13.2,agingIndex:69.7},2050:{population:21337.2375,pctYoung:17.03,pctWorking:65.73,pctOld:17.24,agingIndex:101.3},2060:{population:21719.868,pctYoung:15.29,pctWorking:62.79,pctOld:21.92,agingIndex:143.4},2070:{population:21625.452,pctYoung:14.24,pctWorking:59.46,pctOld:26.3,agingIndex:184.7},2080:{population:21074.0175,pctYoung:13.6,pctWorking:56.4,pctOld:29.99,agingIndex:220.5},2090:{population:20168.411,pctYoung:13.11,pctWorking:55.07,pctOld:31.83,agingIndex:242.8},2100:{population:19092.159,pctYoung:12.85,pctWorking:54.19,pctOld:32.95,agingIndex:256.4}},
+    "Perú": {1950:{population:7677.414,pctYoung:41.99,pctWorking:54.58,pctOld:3.43,agingIndex:8.2},1960:{population:10174.127,pctYoung:43.99,pctWorking:52.34,pctOld:3.67,agingIndex:8.3},1970:{population:13501.2365,pctYoung:44.05,pctWorking:51.72,pctOld:4.23,agingIndex:9.6},1980:{population:17360.9495,pctYoung:42.61,pctWorking:53.28,pctOld:4.1,agingIndex:9.6},1990:{population:22014.7715,pctYoung:39.43,pctWorking:57.01,pctOld:3.56,agingIndex:9},2000:{population:26598.331,pctYoung:34.72,pctWorking:60.97,pctOld:4.31,agingIndex:12.4},2010:{population:29086.0195,pctYoung:29.28,pctWorking:63.53,pctOld:7.19,agingIndex:24.6},2020:{population:32838.5795,pctYoung:25.5,pctWorking:65.78,pctOld:8.72,agingIndex:34.2},2026:{population:34922.148,pctYoung:23.27,pctWorking:67.02,pctOld:9.71,agingIndex:41.7},2030:{population:36193.88,pctYoung:22.07,pctWorking:67.2,pctOld:10.73,agingIndex:48.6},2040:{population:38794.6485,pctYoung:19.59,pctWorking:66.45,pctOld:13.96,agingIndex:71.3},2050:{population:40583.876,pctYoung:17.57,pctWorking:64.71,pctOld:17.71,agingIndex:100.8},2060:{population:41535.486,pctYoung:16.08,pctWorking:61.91,pctOld:22.01,agingIndex:136.9},2070:{population:41644.885,pctYoung:15.05,pctWorking:59.37,pctOld:25.59,agingIndex:170},2080:{population:40981.4745,pctYoung:14.31,pctWorking:57.17,pctOld:28.53,agingIndex:199.4},2090:{population:39736.4665,pctYoung:13.82,pctWorking:55.73,pctOld:30.45,agingIndex:220.3},2100:{population:38163.3185,pctYoung:13.48,pctWorking:54.57,pctOld:31.95,agingIndex:237}}
+  };
+
+  var COUNTRY_ORDER = ["Brasil","Colombia","Ecuador","Perú"];
+  var COUNTRY_COLORS = { "Brasil": "var(--chart-blue)", "Colombia": "var(--chart-orange)", "Ecuador": "var(--chart-aqua)", "Perú": "var(--chart-magenta)" };
+
+  function fmt1(n){ return n.toLocaleString('es-CO', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); }
+  function fmt2(n){ return n.toLocaleString('es-CO', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+
+  // ---------- (a) Population pyramids ----------
+  function renderPyramids(){
+    var container = document.getElementById('chartPyramids');
+    if (!container) return;
+    var years = [1990, 2026, 2050];
+    var perYear = {};
+    var maxPct = 0;
+    years.forEach(function(y){
+      var m = PYRAMIDS[y].male, f = PYRAMIDS[y].female;
+      var total = 0;
+      var i;
+      for (i = 0; i < m.length; i++) total += m[i] + f[i];
+      var rows = [];
+      for (i = 0; i < m.length; i++){
+        var mp = m[i] / total * 100, fp = f[i] / total * 100;
+        if (mp > maxPct) maxPct = mp;
+        if (fp > maxPct) maxPct = fp;
+        rows.push({ age: AGE_GROUPS[i], m: mp, f: fp, mAbs: m[i], fAbs: f[i] });
+      }
+      perYear[y] = { total: total, rows: rows };
+    });
+    var axisMax = Math.ceil(maxPct * 2) / 2;
+
+    var W = 300, gutter = 15, rowH = 12.5, top = 40, bottom = 22;
+    var H = top + rowH * AGE_GROUPS.length + bottom;
+    var half = (W / 2) - gutter;
+    var cx = W / 2;
+    function xScale(pct){ return pct / axisMax * half; }
+    var lbl = (Math.round(axisMax * 10) / 10) + '%';
+
+    var html = '';
+    years.forEach(function(y){
+      var d = perYear[y];
+      var rowsHtml = '';
+      d.rows.forEach(function(r, i){
+        var ry = top + i * rowH;
+        var mw = xScale(r.m), fw = xScale(r.f);
+        rowsHtml += '<rect x="' + (cx - gutter - mw) + '" y="' + ry + '" width="' + mw + '" height="' + (rowH - 2) + '" fill="var(--teal)"><title>' + r.age + ' años · Hombres: ' + fmt2(r.m) + '% (' + fmt1(r.mAbs) + ' mil personas)</title></rect>';
+        rowsHtml += '<rect x="' + (cx + gutter) + '" y="' + ry + '" width="' + fw + '" height="' + (rowH - 2) + '" fill="var(--ochre)"><title>' + r.age + ' años · Mujeres: ' + fmt2(r.f) + '% (' + fmt1(r.fAbs) + ' mil personas)</title></rect>';
+        rowsHtml += '<text x="' + cx + '" y="' + (ry + rowH - 3.5) + '" text-anchor="middle" font-size="6.6" font-family="var(--mono)" fill="var(--ink-faint)">' + r.age + '</text>';
+      });
+      var bodyBottom = top + rowH * AGE_GROUPS.length;
+      var axisY = bodyBottom + 15;
+      html += '<div class="chart-block">'
+        + '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Pirámide poblacional de Colombia, ' + y + '">'
+        + '<text class="chart-title" x="' + cx + '" y="14" text-anchor="middle" font-size="13" font-weight="700">' + y + '</text>'
+        + '<text x="' + cx + '" y="27" text-anchor="middle" font-size="8.3" fill="var(--ink-soft)">' + fmt1(d.total / 1000) + ' millones · ' + PYRAMID_LABELS[y] + '</text>'
+        + '<line x1="' + cx + '" y1="' + top + '" x2="' + cx + '" y2="' + bodyBottom + '" stroke="var(--line-strong)" stroke-width="0.6"/>'
+        + rowsHtml
+        + '<line x1="8" y1="' + (bodyBottom + 6) + '" x2="' + (W - 8) + '" y2="' + (bodyBottom + 6) + '" stroke="var(--line)" stroke-width="0.6"/>'
+        + '<text x="8" y="' + axisY + '" text-anchor="start" font-size="7" fill="var(--ink-faint)">' + lbl + '</text>'
+        + '<text x="' + (W - 8) + '" y="' + axisY + '" text-anchor="end" font-size="7" fill="var(--ink-faint)">' + lbl + '</text>'
+        + '<text x="' + cx + '" y="' + axisY + '" text-anchor="middle" font-size="7" fill="var(--ink-faint)">0%</text>'
+        + '</svg></div>';
+    });
+    container.innerHTML = html;
+  }
+
+  // ---------- (b) Colombia age-structure stacked area, 1950-2100 ----------
+  function renderEstructura(){
+    var container = document.getElementById('chartEstructura');
+    if (!container) return;
+    var W = 720, H = 300, marginL = 32, marginR = 14, marginT = 16, marginB = 34;
+    var plotW = W - marginL - marginR, plotH = H - marginT - marginB;
+    var y0 = 1950, y1 = 2100;
+    function xScale(y){ return marginL + (y - y0) / (y1 - y0) * plotW; }
+    function yScale(v){ return marginT + (100 - v) / 100 * plotH; }
+
+    var young = YEARS.map(function(y){ return REGIONAL.Colombia[y].pctYoung; });
+    var working = YEARS.map(function(y){ return REGIONAL.Colombia[y].pctWorking; });
+    var old = YEARS.map(function(y){ return REGIONAL.Colombia[y].pctOld; });
+    var zero = YEARS.map(function(){ return 0; });
+    var cum1 = young;
+    var cum2 = young.map(function(v, i){ return v + working[i]; });
+    var cum3 = cum2.map(function(v, i){ return v + old[i]; });
+
+    function band(lowerArr, upperArr, color){
+      var pts = YEARS.map(function(y, i){ return xScale(y) + ',' + yScale(lowerArr[i]); });
+      var topPts = YEARS.map(function(y, i){ return xScale(y) + ',' + yScale(upperArr[i]); }).reverse();
+      return '<polygon points="' + pts.concat(topPts).join(' ') + '" fill="' + color + '" fill-opacity="0.82"/>';
+    }
+
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Estructura por edades de Colombia, 1950 a 2100">';
+    [0, 25, 50, 75, 100].forEach(function(g){
+      svg += '<line x1="' + marginL + '" y1="' + yScale(g) + '" x2="' + (W - marginR) + '" y2="' + yScale(g) + '" stroke="var(--line)" stroke-width="0.6"/>';
+      svg += '<text x="' + (marginL - 6) + '" y="' + (yScale(g) + 3) + '" text-anchor="end" font-size="8.5" fill="var(--ink-faint)">' + g + '%</text>';
+    });
+    svg += band(zero, cum1, 'var(--ochre)');
+    svg += band(cum1, cum2, 'var(--teal)');
+    svg += band(cum2, cum3, 'var(--chart-magenta)');
+    YEARS.forEach(function(y, i){
+      var x = xScale(y);
+      svg += '<circle cx="' + x + '" cy="' + yScale(cum1[i]) + '" r="1.8" fill="var(--surface)" stroke="var(--ochre)" stroke-width="1"><title>Colombia ' + y + ' — Jóvenes (0-14 años): ' + fmt2(young[i]) + '%</title></circle>';
+      svg += '<circle cx="' + x + '" cy="' + yScale(cum2[i]) + '" r="1.8" fill="var(--surface)" stroke="var(--teal)" stroke-width="1"><title>Colombia ' + y + ' — En edad de trabajar (15-64 años): ' + fmt2(working[i]) + '%</title></circle>';
+      svg += '<circle cx="' + x + '" cy="' + yScale(cum3[i]) + '" r="1.8" fill="var(--surface)" stroke="var(--chart-magenta)" stroke-width="1"><title>Colombia ' + y + ' — Personas mayores (65 años y más): ' + fmt2(old[i]) + '%</title></circle>';
+    });
+    [1950, 1980, 2010, 2026, 2050, 2080, 2100].forEach(function(y){
+      svg += '<text x="' + xScale(y) + '" y="' + (H - marginB + 16) + '" text-anchor="middle" font-size="8.5" fill="var(--ink-faint)">' + y + '</text>';
+      svg += '<line x1="' + xScale(y) + '" y1="' + (H - marginB) + '" x2="' + xScale(y) + '" y2="' + (H - marginB + 4) + '" stroke="var(--line-strong)" stroke-width="0.6"/>';
+    });
+    svg += '</svg>';
+    container.innerHTML = svg
+      + '<div class="chart-legend">'
+      + '<span><span class="sw" style="background:var(--ochre);"></span>Jóvenes (0-14 años)</span>'
+      + '<span><span class="sw" style="background:var(--teal);"></span>En edad de trabajar (15-64 años)</span>'
+      + '<span><span class="sw" style="background:var(--chart-magenta);"></span>Personas mayores (65 años y más)</span>'
+      + '</div>';
+  }
+
+  // ---------- (c) Regional comparison line charts ----------
+  function renderLineChart(containerId, title, valueFn, yFmt, yDomain, niceStep, refValue, refLabel){
+    var container = document.getElementById(containerId);
+    if (!container) return;
+    var W = 360, H = 300, marginL = 30, marginR = 44, marginT = 28, marginB = 32;
+    var plotW = W - marginL - marginR, plotH = H - marginT - marginB;
+    var y0 = 1950, y1 = 2100;
+    function xScale(y){ return marginL + (y - y0) / (y1 - y0) * plotW; }
+    var yMin = yDomain[0], yMax = yDomain[1];
+    function yScale(v){ return marginT + (yMax - v) / (yMax - yMin) * plotH; }
+
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + title + '">';
+    svg += '<text class="chart-title" x="' + marginL + '" y="13" font-size="10.5" font-weight="700">' + title + '</text>';
+
+    var n = Math.round((yMax - yMin) / niceStep);
+    for (var s = 0; s <= n; s++){
+      var g = yMin + s * niceStep;
+      svg += '<line x1="' + marginL + '" y1="' + yScale(g) + '" x2="' + (W - marginR) + '" y2="' + yScale(g) + '" stroke="var(--line)" stroke-width="0.6"/>';
+      svg += '<text x="' + (marginL - 5) + '" y="' + (yScale(g) + 3) + '" text-anchor="end" font-size="7.3" fill="var(--ink-faint)">' + yFmt(g) + '</text>';
+    }
+    [1950, 1980, 2010, 2026, 2050, 2080, 2100].forEach(function(y){
+      svg += '<text x="' + xScale(y) + '" y="' + (H - marginB + 15) + '" text-anchor="middle" font-size="7.2" fill="var(--ink-faint)">' + y + '</text>';
+    });
+    if (refValue != null){
+      svg += '<line x1="' + marginL + '" y1="' + yScale(refValue) + '" x2="' + (W - marginR) + '" y2="' + yScale(refValue) + '" stroke="var(--ink-faint)" stroke-width="1" stroke-dasharray="3,3"/>';
+      svg += '<text x="' + marginL + '" y="' + (yScale(refValue) - 4) + '" text-anchor="start" font-size="6.8" fill="var(--ink-faint)">' + refLabel + '</text>';
+    }
+    COUNTRY_ORDER.forEach(function(country){
+      var color = COUNTRY_COLORS[country];
+      var pts = YEARS.map(function(y){ return xScale(y) + ',' + yScale(valueFn(country, y)); });
+      svg += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="' + color + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+      YEARS.forEach(function(y){
+        var v = valueFn(country, y);
+        svg += '<circle cx="' + xScale(y) + '" cy="' + yScale(v) + '" r="1.6" fill="' + color + '"><title>' + country + ' ' + y + ': ' + yFmt(v) + '</title></circle>';
+      });
+      var lastV = valueFn(country, 2100);
+      svg += '<text x="' + (xScale(2100) + 3) + '" y="' + (yScale(lastV) + 3) + '" font-size="7.3" fill="' + color + '" font-weight="700">' + country + '</text>';
+    });
+    svg += '</svg>';
+    container.innerHTML = svg;
+  }
+
+  function renderRegionLegend(){
+    var el = document.getElementById('chartRegionLegend');
+    if (!el) return;
+    el.innerHTML = COUNTRY_ORDER.map(function(c){
+      return '<span><span class="sw" style="background:' + COUNTRY_COLORS[c] + ';"></span>' + c + '</span>';
+    }).join('');
+  }
+
+  // ---------- Wire up ----------
+  renderPyramids();
+  renderEstructura();
+  renderRegionLegend();
+
+  var idxBase = {};
+  COUNTRY_ORDER.forEach(function(c){ idxBase[c] = REGIONAL[c][2026].population; });
+  function idxFn(country, y){ return REGIONAL[country][y].population / idxBase[country] * 100; }
+  var idxMax = 0;
+  COUNTRY_ORDER.forEach(function(c){ YEARS.forEach(function(y){ idxMax = Math.max(idxMax, idxFn(c, y)); }); });
+  idxMax = Math.ceil(idxMax / 10) * 10;
+
+  var agingMax = 0;
+  COUNTRY_ORDER.forEach(function(c){ YEARS.forEach(function(y){ agingMax = Math.max(agingMax, REGIONAL[c][y].agingIndex); }); });
+  agingMax = Math.ceil(agingMax / 50) * 50;
+
+  renderLineChart('chartIndexado', 'Población indexada (2026 = 100)', idxFn, function(v){ return v.toFixed(0); }, [0, idxMax], idxMax / 5, 100, '2026 = 100');
+  renderLineChart('chartEnvejecimiento', 'Índice de envejecimiento (mayores por 100 jóvenes)', function(c, y){ return REGIONAL[c][y].agingIndex; }, function(v){ return v.toFixed(0); }, [0, agingMax], agingMax / 6, null, null);
 })();
 </script>
 
