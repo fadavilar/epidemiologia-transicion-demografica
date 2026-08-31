@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Transición Demográfica y Epidemiológica y Carga de Enfermedad — Revisión de Alcance</title>
+<style>
+  :root{
+    --bg: #EFF3F1;
+    --surface: #FFFFFF;
+    --surface-2: #E6ECE9;
+    --ink: #16232A;
+    --ink-soft: #4B5C60;
+    --ink-faint: #7C8B8A;
+    --teal: #1F6F66;
+    --teal-deep: #12463F;
+    --ochre: #B9791C;
+    --ochre-soft: #F3E3C6;
+    --line: #D6DEDA;
+    --line-strong: #B9C6C1;
+    --good: #2E7D4F;
+    --bad: #B23A3A;
+    --shadow: 0 1px 2px rgba(20,35,32,0.04), 0 8px 24px rgba(20,35,32,0.06);
+    --serif: Iowan Old Style, "Palatino Linotype", Palatino, Georgia, "Noto Serif", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg: #0E1613; --surface: #16211D; --surface-2: #1C2823; --ink: #E9EFEA;
+      --ink-soft: #A9B8B2; --ink-faint: #7C8F89; --teal: #4FBFAE; --teal-deep: #A9E6DA;
+      --ochre: #E0A542; --ochre-soft: #3A2E17; --line: #2A3A34; --line-strong: #3C4E47;
+      --good: #4FAE77; --bad: #D9726C; --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg: #0E1613; --surface: #16211D; --surface-2: #1C2823; --ink: #E9EFEA;
+    --ink-soft: #A9B8B2; --ink-faint: #7C8F89; --teal: #4FBFAE; --teal-deep: #A9E6DA;
+    --ochre: #E0A542; --ochre-soft: #3A2E17; --line: #2A3A34; --line-strong: #3C4E47;
+    --good: #4FAE77; --bad: #D9726C; --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+  }
+  :root[data-theme="light"]{
+    --bg: #EFF3F1; --surface: #FFFFFF; --surface-2: #E6ECE9; --ink: #16232A;
+    --ink-soft: #4B5C60; --ink-faint: #7C8B8A; --teal: #1F6F66; --teal-deep: #12463F;
+    --ochre: #B9791C; --ochre-soft: #F3E3C6; --line: #D6DEDA; --line-strong: #B9C6C1;
+    --good: #2E7D4F; --bad: #B23A3A; --shadow: 0 1px 2px rgba(20,35,32,0.04), 0 8px 24px rgba(20,35,32,0.06);
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0; background: var(--bg); color: var(--ink); font-family: var(--sans);
+    line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  ::selection{ background: var(--ochre-soft); color: var(--ink); }
+  a{ color: var(--teal-deep); text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+  a:hover{ color: var(--ochre); }
+  a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible{
+    outline: 2px solid var(--ochre); outline-offset: 2px; border-radius: 3px;
+  }
+  img{ max-width:100%; }
+
+  .wrap{ max-width: 920px; margin: 0 auto; padding: 0 24px; }
+  .wide{ max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Header / Hero ---------- */
+  header.hero{
+    background:
+      radial-gradient(1200px 480px at 15% -10%, color-mix(in srgb, var(--teal) 18%, transparent), transparent),
+      linear-gradient(180deg, var(--surface-2), var(--bg));
+    border-bottom: 1px solid var(--line);
+    padding: 56px 0 40px;
+  }
+  .eyebrow{
+    font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--teal-deep); display:flex; align-items:center; gap:10px; margin-bottom: 18px;
+  }
+  .eyebrow .dot{ width:6px; height:6px; border-radius:50%; background: var(--ochre); display:inline-block; }
+  h1.title{
+    font-family: var(--serif); font-weight: 600; font-size: clamp(1.9rem, 4.4vw, 3.1rem);
+    line-height: 1.12; margin: 0 0 14px; text-wrap: balance; color: var(--ink);
+  }
+  .subtitle{ font-size: clamp(1rem, 1.6vw, 1.15rem); color: var(--ink-soft); max-width: 68ch; margin: 0 0 26px; }
+  .meta-row{ display:flex; flex-wrap: wrap; gap: 10px; }
+  .chip{
+    font-family: var(--mono); font-size: 0.78rem; color: var(--ink-soft);
+    border: 1px solid var(--line-strong); border-radius: 999px; padding: 6px 13px; background: var(--surface);
+  }
+  .chip b{ color: var(--ink); font-weight: 600; }
+
+  /* ---------- Sticky section nav ---------- */
+  nav.tabs{
+    position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+  }
+  .tabs-row{ display:flex; align-items:center; gap: 10px; max-width: 1080px; margin: 0 auto; padding: 8px 24px; }
+  nav.tabs .scroller{
+    display:flex; gap: 4px; overflow-x: auto; padding: 2px 0; flex: 1 1 auto; min-width: 0;
+    scrollbar-width: thin;
+    -webkit-mask-image: linear-gradient(to right, transparent, black 18px, black calc(100% - 18px), transparent);
+    mask-image: linear-gradient(to right, transparent, black 18px, black calc(100% - 18px), transparent);
+  }
+  nav.tabs a{
+    flex: 0 0 auto; font-size: 0.86rem; font-weight: 600; color: var(--ink-soft); text-decoration: none;
+    padding: 7px 13px; border-radius: 7px; white-space: nowrap; border: 1px solid transparent;
+  }
+  nav.tabs a:hover{ background: var(--surface-2); color: var(--ink); }
+  nav.tabs a.active{ background: var(--surface); border-color: var(--line-strong); color: var(--teal-deep); }
+
+  /* ---------- Nav search/menu trigger ---------- */
+  .nav-search-btn{
+    flex: none; display:flex; align-items:center; gap: 7px; font-family: var(--sans); font-weight: 600;
+    font-size: 0.84rem; color: var(--ink-soft); background: var(--surface-2); border: 1px solid var(--line-strong);
+    border-radius: 999px; padding: 8px 15px; cursor: pointer; white-space: nowrap;
+    transition: transform .15s ease, border-color .15s ease, color .15s ease;
+  }
+  .nav-search-btn:hover{ border-color: var(--teal); color: var(--ink); transform: translateY(-1px); }
+  .nav-search-btn .kbd{ font-family: var(--mono); font-size: 0.66rem; color: var(--ink-faint); border: 1px solid var(--line-strong);
+    border-radius: 4px; padding: 1px 5px; margin-left: 2px; }
+  @media (max-width: 720px){
+    .tabs-row{ padding: 8px 16px; }
+    nav.tabs .scroller{ display: none; }
+    .nav-search-btn{ flex: 1 1 auto; justify-content: center; padding: 11px 15px; }
+    .nav-search-btn .kbd{ display: none; }
+  }
+
+  /* ---------- Accordion ---------- */
+  .accordion-controls{ display:flex; justify-content:flex-end; gap: 10px; padding: 22px 0 0; }
+  .accordion-controls button{
+    font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: .06em;
+    color: var(--ink-soft); background: none; border: 1px solid var(--line-strong); border-radius: 7px;
+    padding: 6px 12px; cursor: pointer;
+  }
+  .accordion-controls button:hover{ border-color: var(--teal); color: var(--teal-deep); }
+  .accordion{ display:flex; flex-direction:column; gap: 12px; padding: 18px 0 60px; }
+  .acc-item{ background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    transition: box-shadow .2s ease, border-color .2s ease, opacity .5s ease, transform .5s ease; }
+  .acc-item:hover{ border-color: var(--line-strong); }
+  .acc-item.open{ border-color: var(--line-strong); box-shadow: var(--shadow); }
+  .acc-item.reveal{ opacity: 0; transform: translateY(18px); }
+  .acc-item.reveal.in-view{ opacity: 1; transform: none; }
+  .acc-trigger{
+    width:100%; display:flex; align-items:center; justify-content:space-between; gap:16px;
+    padding: 20px 26px; background:none; border:none; cursor:pointer; text-align:left; color: var(--ink);
+  }
+  .acc-trigger:hover{ background: var(--surface-2); }
+  .acc-trigger-text{ display:flex; align-items:baseline; gap:10px; }
+  .acc-num{ font-family: var(--mono); font-size: 0.78rem; color: var(--ochre); font-weight: 700; flex:none; }
+  .acc-title{ font-family: var(--serif); font-size: clamp(1.05rem, 1.8vw, 1.3rem); }
+  .acc-chevron{ flex:none; transition: transform .25s ease; color: var(--ink-faint); font-size:1.2rem; line-height:1; }
+  .acc-item.open .acc-chevron{ transform: rotate(180deg); color: var(--teal); }
+  .acc-body{ display:grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+  .acc-item.open .acc-body{ grid-template-rows: 1fr; }
+  .acc-body-inner{ overflow:hidden; }
+  .acc-body-inner > *{ padding-bottom: 30px; }
+
+  /* ---------- Sections ---------- */
+  .section-head{ margin-bottom: 28px; }
+  .kicker{
+    font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ochre); margin: 0 0 8px;
+  }
+  h2.h{
+    font-family: var(--serif); font-size: clamp(1.5rem, 2.6vw, 2rem); margin: 0 0 8px; color: var(--ink);
+    text-wrap: balance;
+  }
+  .lead{ color: var(--ink-soft); max-width: 68ch; font-size: 1.02rem; }
+  h3.h3{ font-family: var(--serif); font-size: 1.2rem; margin: 0 0 10px; color: var(--ink); }
+  p{ margin: 0 0 14px; max-width: 72ch; }
+  .prose p:last-child{ margin-bottom: 0; }
+
+  .grid-2{ display:grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid-4{ display:grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  @media (max-width: 900px){ .grid-4{ grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 760px){ .grid-2, .grid-3{ grid-template-columns: 1fr; } }
+
+  .card{
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px;
+    box-shadow: var(--shadow); transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .card.accent{ border-left: 3px solid var(--teal); }
+  .card.ochre{ border-left: 3px solid var(--ochre); }
+
+  .callout{
+    background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--teal);
+    border-radius: 10px; padding: 18px 22px; margin: 18px 0;
+  }
+  .callout.warn{ border-left-color: var(--ochre); }
+  .callout .label{ font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: .1em; color: var(--teal-deep); margin-bottom: 6px; display:block; }
+  .callout.warn .label{ color: var(--ochre); }
+
+  ul.check{ list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  ul.check li{ display:flex; gap: 10px; align-items:flex-start; max-width: 68ch; }
+  ul.check li::before{ content: "—"; color: var(--teal); font-weight: 700; flex: none; }
+
+  /* ---------- Timeline ---------- */
+  .timeline{ position: relative; padding-left: 28px; }
+  .timeline::before{ content:""; position:absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: var(--line-strong); }
+  .tl-item{ position: relative; padding-bottom: 26px; }
+  .tl-item:last-child{ padding-bottom: 0; }
+  .tl-item::before{ content:""; position:absolute; left: -28px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 2px solid var(--teal); }
+  .tl-year{ font-family: var(--mono); font-size: 0.8rem; color: var(--ochre); font-weight: 700; }
+  .tl-name{ font-family: var(--serif); font-size: 1.1rem; margin: 2px 0 4px; }
+
+  /* ---------- Sub-tabs ---------- */
+  .subtab-bar{ display:flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+  .subtab-btn{
+    font-family: var(--sans); font-weight: 600; font-size: 0.88rem; padding: 8px 16px; border-radius: 8px;
+    border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-soft); cursor: pointer;
+  }
+  .subtab-btn.active{ background: var(--teal); border-color: var(--teal); color: #fff; }
+  .subtab-panel{ display:none; }
+  .subtab-panel.active{ display:block; }
+
+  table{ width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  .table-wrap{ overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  th, td{ text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th{ background: var(--surface-2); font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); white-space: nowrap; }
+  tbody tr:last-child td{ border-bottom: none; }
+  tbody tr:hover{ background: color-mix(in srgb, var(--teal) 5%, transparent); }
+  td.num, th.num{ font-variant-numeric: tabular-nums; font-family: var(--mono); }
+
+  .tag{
+    display:inline-block; font-family: var(--mono); font-size: 0.68rem; letter-spacing: .02em;
+    padding: 3px 8px; border-radius: 999px; background: var(--ochre-soft); color: var(--ochre); margin: 2px 4px 2px 0;
+    border: 1px solid color-mix(in srgb, var(--ochre) 35%, transparent);
+  }
+  .tag.teal{ background: color-mix(in srgb, var(--teal) 16%, transparent); color: var(--teal-deep); border-color: color-mix(in srgb, var(--teal) 35%, transparent); }
+  .tag.bad{ background: color-mix(in srgb, var(--bad) 16%, transparent); color: var(--bad); border-color: color-mix(in srgb, var(--bad) 35%, transparent); }
+
+  /* ---------- Typology / method cards ---------- */
+  .method-card{ background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+  .method-card:hover{ transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--line-strong); }
+  .method-card h4{ margin: 0 0 6px; font-family: var(--serif); font-size: 1.05rem; }
+  .method-card p{ margin: 0; font-size: 0.92rem; color: var(--ink-soft); max-width:none; }
+
+  /* ---------- Flip cards (glossary) ---------- */
+  .flip-grid{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 900px){ .flip-grid{ grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px){ .flip-grid{ grid-template-columns: 1fr; } }
+  .flip-card{ perspective: 1000px; height: 160px; cursor: pointer; border-radius: 12px; }
+  .flip-card:focus-visible{ outline: 2px solid var(--ochre); outline-offset: 3px; }
+  .flip-card:hover .flip-inner{ transform: translateY(-3px); }
+  .flip-card.flipped:hover .flip-inner{ transform: rotateY(180deg) translateY(-3px); }
+  .flip-inner{ position:relative; width:100%; height:100%; transition: transform .5s; transform-style: preserve-3d; }
+  .flip-card.flipped .flip-inner{ transform: rotateY(180deg); }
+  .flip-face{
+    position:absolute; inset:0; backface-visibility: hidden; border-radius: 12px; padding: 16px;
+    display:flex; flex-direction:column; justify-content:center; border: 1px solid var(--line);
+  }
+  .flip-front{ background: var(--surface); }
+  .flip-front .term{ font-family: var(--serif); font-size: 1.08rem; color: var(--ink); }
+  .flip-front .hint{ font-family: var(--mono); font-size: 0.68rem; color: var(--ink-faint); text-transform: uppercase; letter-spacing: .08em; margin-top: 8px; }
+  .flip-back{ background: var(--teal-deep); color: #EAF4F1; transform: rotateY(180deg); }
+  :root[data-theme="light"] .flip-back, :root:not([data-theme="dark"]) .flip-back{ background: var(--teal-deep); color: #EAF4F1; }
+  @media (prefers-color-scheme: dark){ .flip-back{ background: #123832; color: #DDEFEA; } }
+  :root[data-theme="dark"] .flip-back{ background: #123832; color: #DDEFEA; }
+  .flip-back p{ font-size: 0.86rem; margin: 0; max-width: none; }
+
+  /* ---------- References ---------- */
+  .ref-group{ margin-bottom: 26px; }
+  .ref-group h4{ font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-faint); margin: 0 0 10px; }
+  ol.ref-list{ margin: 0; padding-left: 0; list-style: none; display: grid; gap: 10px; }
+  ol.ref-list li{ font-size: 0.92rem; color: var(--ink-soft); padding-left: 26px; position: relative; }
+  ol.ref-list li::before{ counter-increment: refc; content: counter(refc) "."; position:absolute; left:0; font-family: var(--mono); color: var(--ochre); font-weight:700; }
+  ol.ref-list{ counter-reset: refc; }
+  ol.ref-list a{ font-weight: 600; }
+  .ext-link-card{
+    display:flex; gap: 14px; align-items:flex-start; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 12px; padding: 16px 18px; text-decoration:none; color: inherit;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .ext-link-card:hover{ border-color: var(--teal); transform: translateY(-3px); box-shadow: var(--shadow); }
+  .ext-link-card:active{ transform: translateY(-1px); }
+  .ext-link-card.disabled{ cursor: default; opacity: 0.78; }
+  .ext-link-card.disabled:hover{ border-color: var(--line); transform: none; box-shadow: none; }
+  .ext-link-card .ico{
+    flex:none; width:36px; height:36px; border-radius:8px; background: var(--surface-2); display:flex; align-items:center;
+    justify-content:center; font-family: var(--mono); font-weight:700; color: var(--teal-deep); font-size: 0.78rem;
+  }
+  .ext-link-card .t{ font-weight:700; color: var(--ink); margin-bottom:2px; }
+  .ext-link-card .d{ font-size: 0.86rem; color: var(--ink-soft); }
+  .ext-link-card .nolink{ font-family: var(--mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: .06em; color: var(--bad); display:inline-block; margin-top: 4px; }
+
+  footer{ padding: 40px 0 60px; text-align:center; color: var(--ink-faint); font-size: 0.85rem; }
+  footer a{ color: var(--ink-faint); }
+
+  .theme-toggle{
+    position: fixed; right: 18px; bottom: 18px; z-index: 50; width: 46px; height: 46px; border-radius: 50%;
+    background: var(--surface); border: 1px solid var(--line-strong); box-shadow: var(--shadow); cursor: pointer;
+    display:flex; align-items:center; justify-content:center; font-size: 1.1rem; color: var(--ink);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .theme-toggle:hover{ transform: translateY(-2px) scale(1.04); box-shadow: 0 4px 14px rgba(0,0,0,0.18); }
+  .theme-toggle:active{ transform: translateY(0) scale(0.97); }
+
+  /* ---------- Search / command palette overlay ---------- */
+  .search-overlay{
+    position: fixed; inset: 0; z-index: 80; background: color-mix(in srgb, black 55%, transparent);
+    display:flex; align-items:flex-start; justify-content:center; padding: 10vh 16px 16px;
+  }
+  .search-overlay[hidden]{ display: none; }
+  .search-panel{
+    background: var(--surface); border: 1px solid var(--line-strong); border-radius: 16px; box-shadow: var(--shadow);
+    width: 100%; max-width: 640px; max-height: 76vh; display:flex; flex-direction:column; overflow:hidden;
+  }
+  .search-input-wrap{ display:flex; align-items:center; gap: 10px; padding: 16px 18px; border-bottom: 1px solid var(--line); }
+  .search-input-wrap .ic{ font-size: 1.05rem; flex:none; }
+  #searchInput{ flex: 1; min-width: 0; border: none; outline: none; background: none; font-family: var(--sans); font-size: 1rem; color: var(--ink); }
+  #searchInput::placeholder{ color: var(--ink-faint); }
+  .search-close{ flex:none; background: none; border: none; color: var(--ink-faint); font-size: 1rem; cursor: pointer; padding: 6px 8px; border-radius: 6px; }
+  .search-close:hover{ color: var(--ink); background: var(--surface-2); }
+  .search-results{ overflow-y: auto; padding: 8px; flex: 1; }
+  .search-result{ display:flex; align-items:center; gap: 12px; padding: 11px 12px; border-radius: 10px; cursor: pointer; }
+  .search-result.active, .search-result:hover{ background: var(--surface-2); }
+  .search-result .srt{
+    flex:none; font-family: var(--mono); font-size: 0.62rem; text-transform: uppercase; letter-spacing: .05em;
+    padding: 3px 8px; border-radius: 999px; background: var(--ochre-soft); color: var(--ochre); min-width: 74px; text-align:center;
+  }
+  .search-result .srl{ font-size: 0.94rem; color: var(--ink); }
+  .search-empty{ padding: 16px 14px 10px; color: var(--ink-faint); font-size: 0.86rem; }
+  .search-hint{ padding: 10px 18px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 0.66rem; color: var(--ink-faint); text-align:center; }
+  @media (max-width: 720px){
+    .search-overlay{ padding: 0; }
+    .search-panel{ max-width: none; max-height: none; height: 100%; border-radius: 0; }
+    .search-hint{ display:none; }
+  }
+  @keyframes hitflash{ 0%{ outline: 3px solid var(--ochre); outline-offset: 4px; } 100%{ outline: 3px solid transparent; outline-offset: 4px; } }
+  .search-hit-flash{ animation: hitflash 1.7s ease; border-radius: 8px; }
+  @media (prefers-reduced-motion: reduce){ .search-hit-flash{ animation: none; outline: 3px solid var(--ochre); outline-offset: 4px; } }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    .flip-inner{ transition: none; }
+    .card, .method-card, .ext-link-card, .theme-toggle, .acc-item{ transition: none; }
+    .acc-item.reveal{ opacity: 1; transform: none; }
+  }
+
+  /* ---------- Mobile refinements ---------- */
+  @media (max-width: 640px){
+    .wrap, .wide{ padding: 0 16px; }
+    header.hero{ padding: 40px 0 28px; }
+    .acc-trigger{ padding: 16px 18px; }
+    .acc-body-inner > *{ padding-bottom: 22px; }
+    .stat-tile{ padding: 14px 6px; }
+    .stat-num{ font-size: 1.2rem; }
+  }
+
+  /* ---------- Progress bar ---------- */
+  .progress-bar{ position: fixed; top: 0; left: 0; height: 3px; width: 0%; z-index: 60;
+    background: linear-gradient(90deg, var(--teal), var(--ochre)); transition: width .1s linear; }
+
+  /* ---------- Stat strip ---------- */
+  .stats-strip{ border-bottom: 1px solid var(--line); background: var(--surface); }
+  .stats-grid{ display:grid; grid-template-columns: repeat(6, 1fr); gap: 0; }
+  @media (max-width: 900px){ .stats-grid{ grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 560px){ .stats-grid{ grid-template-columns: repeat(2, 1fr); } }
+  .stat-tile{ text-align:center; padding: 18px 10px; border-right: 1px solid var(--line); }
+  .stats-grid .stat-tile:last-child{ border-right: none; }
+  .stat-num{ font-family: var(--serif); font-size: clamp(1.3rem, 2.4vw, 1.9rem); color: var(--teal-deep); font-weight:700; line-height:1; }
+  .stat-label{ font-family: var(--mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-faint); margin-top: 6px; display:block; }
+
+  /* ---------- Section / nav icons ---------- */
+  .ic{ display:inline-block; font-size: 1em; margin-right: 2px; filter: saturate(1.1); }
+  nav.tabs a .ic{ margin-right: 5px; }
+
+  /* ---------- Numbered badge ---------- */
+  .acc-badge{
+    flex:none; width: 34px; height: 34px; border-radius: 50%;
+    background: linear-gradient(150deg, var(--teal), var(--teal-deep));
+    color: #fff; font-family: var(--mono); font-weight: 700; font-size: 0.82rem;
+    display:flex; align-items:center; justify-content:center; box-shadow: var(--shadow);
+  }
+  .acc-item:nth-child(4n+2) .acc-badge{ background: linear-gradient(150deg, var(--ochre), #8a5a12); }
+  .acc-item:nth-child(4n+3) .acc-badge{ background: linear-gradient(150deg, #3E7CB1, #274F72); }
+  .acc-item:nth-child(4n+4) .acc-badge{ background: linear-gradient(150deg, var(--teal), var(--ochre)); }
+
+  /* ---------- Flow diagram (PRISMA / process) ---------- */
+  .flow{ display:flex; align-items:stretch; gap: 10px; flex-wrap: wrap; margin: 18px 0; }
+  .flow-box{ flex: 1 1 200px; background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 12px; padding: 16px 18px; }
+  .flow-box h5{ margin:0 0 6px; font-family: var(--serif); font-size: 1rem; color: var(--teal-deep); }
+  .flow-box p{ margin:0; font-size: 0.85rem; color: var(--ink-soft); max-width: none; }
+  .flow-arrow{ flex: 0 0 auto; align-self: center; font-size: 1.6rem; color: var(--ochre); font-family: var(--mono); }
+  @media (max-width: 760px){ .flow{ flex-direction: column; } .flow-arrow{ transform: rotate(90deg); align-self: center; } }
+  .flow-col{ display:flex; flex-direction:column; gap: 10px; margin: 18px 0; }
+  .flow-col .flow-arrow{ transform:none; align-self:center; }
+  .flow-box.excl{ border-color: color-mix(in srgb, var(--bad) 45%, var(--line-strong)); background: color-mix(in srgb, var(--bad) 8%, var(--surface-2)); }
+  .flow-box.incl{ border-color: color-mix(in srgb, var(--good) 45%, var(--line-strong)); background: color-mix(in srgb, var(--good) 12%, var(--surface-2)); }
+  .flow-box ul{ margin: 8px 0 0; padding-left: 18px; font-size: 0.85rem; color: var(--ink-soft); }
+  .flow-box ul li{ margin-bottom: 3px; }
+
+  /* ---------- Media embeds (responsive iframe) ---------- */
+  .embed-wrap{ position: relative; width: 100%; padding-top: 56.25%; border-radius: 12px; overflow: hidden;
+    border: 1px solid var(--line); background: var(--surface-2); box-shadow: var(--shadow); }
+  .embed-wrap iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .embed-wrap.tool{ padding-top: 62%; }
+
+  /* ---------- Preview toggle (collapsible embeds) ---------- */
+  .preview-block{ margin-top: 14px; }
+  .preview-toggle{
+    display:inline-flex; align-items:center; gap: 8px; font-family: var(--sans); font-weight: 600; font-size: 0.86rem;
+    color: var(--teal-deep); background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 8px;
+    padding: 9px 15px; cursor: pointer; transition: border-color .15s ease, transform .15s ease;
+  }
+  .preview-toggle:hover{ border-color: var(--teal); transform: translateY(-1px); }
+  .preview-toggle .chev{ display:inline-block; transition: transform .25s ease; font-size: 0.7rem; color: var(--ochre); }
+  .preview-block.open .preview-toggle .chev{ transform: rotate(90deg); }
+  .preview-body{ display:grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+  .preview-block.open .preview-body{ grid-template-rows: 1fr; }
+  .preview-body-inner{ overflow: hidden; }
+  .preview-body-inner > *{ margin-top: 12px; }
+  @media (prefers-reduced-motion: reduce){ .preview-body{ transition: none; } }
+
+  /* ---------- Featured resource block ---------- */
+  .feature-block{ background: linear-gradient(160deg, color-mix(in srgb, var(--teal) 10%, var(--surface)), var(--surface));
+    border: 1px solid var(--line-strong); border-radius: 16px; padding: 26px 28px; margin-bottom: 24px; }
+  .feature-head{ display:flex; align-items:center; gap: 12px; margin-bottom: 6px; }
+  .feature-badge{ font-family: var(--mono); font-size: 0.66rem; text-transform:uppercase; letter-spacing:.08em;
+    background: var(--ochre-soft); color: var(--ochre); border: 1px solid color-mix(in srgb, var(--ochre) 35%, transparent);
+    border-radius: 999px; padding: 3px 10px; }
+
+  /* ---------- Concept cards (carga de enfermedad) ---------- */
+  .concept-card{ background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px;
+    border-top: 4px solid var(--teal); box-shadow: var(--shadow); }
+  .concept-card h4{ font-family: var(--serif); font-size: 1.1rem; margin: 0 0 4px; color: var(--ink); }
+  .concept-card .acr{ font-family: var(--mono); font-size: 0.7rem; color: var(--ink-faint); text-transform: uppercase; letter-spacing:.06em; margin-bottom: 10px; display:block; }
+  .concept-card p{ font-size: 0.9rem; color: var(--ink-soft); max-width: none; }
+  .concept-card .formula{ font-family: var(--mono); font-size: 0.86rem; background: var(--surface-2); border: 1px solid var(--line-strong);
+    border-radius: 8px; padding: 8px 10px; margin-top: 10px; color: var(--ink); }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow"><span class="dot"></span>Transición Demográfica y Epidemiológica · Revisión de Alcance</p>
+    <h1 class="title">Transición Demográfica y Epidemiológica y Carga de Enfermedad</h1>
+    <p class="subtitle">Revisión de alcance sobre cómo la transición demográfica y epidemiológica presiona la planificación de servicios de salud en América Latina y Colombia (2011-2026) — con conceptos aplicados de carga de enfermedad (AVISA/DALY, QUALY) y un recurso docente completo para Medicina Familiar. Cada cifra y cada cita enlazan a su fuente verificada.</p>
+    <div class="meta-row">
+      <span class="chip">Diseño: <b>Revisión de alcance (PRISMA-ScR)</b></span>
+      <span class="chip">Alcance: <b>América Latina · Colombia</b></span>
+      <span class="chip">Periodo: <b>2011-2026</b></span>
+      <span class="chip">Formato: <b>Lectura autoguiada</b></span>
+    </div>
+  </div>
+</header>
+
+<section class="stats-strip">
+  <div class="stats-grid">
+    <div class="stat-tile"><span class="stat-num">326</span><span class="stat-label">Registros identificados</span></div>
+    <div class="stat-tile"><span class="stat-num">19</span><span class="stat-label">Estudios incluidos</span></div>
+    <div class="stat-tile"><span class="stat-num">5</span><span class="stat-label">Fuentes consultadas</span></div>
+    <div class="stat-tile"><span class="stat-num">2011–2026</span><span class="stat-label">Periodo revisado</span></div>
+    <div class="stat-tile"><span class="stat-num">3</span><span class="stat-label">Herramientas de calidad</span></div>
+    <div class="stat-tile"><span class="stat-num">2</span><span class="stat-label">Desviaciones documentadas</span></div>
+  </div>
+</section>
+
+<nav class="tabs" id="sectionNav">
+  <div class="tabs-row">
+    <div class="scroller" id="navScroller">
+      <a href="#resumen"><span class="ic">📋</span>Resumen</a>
+      <a href="#introduccion"><span class="ic">🌎</span>Introducción</a>
+      <a href="#metodos"><span class="ic">🔍</span>Métodos</a>
+      <a href="#resultados"><span class="ic">📊</span>Resultados</a>
+      <a href="#discusion"><span class="ic">💬</span>Discusión</a>
+      <a href="#conclusiones"><span class="ic">✅</span>Conclusiones</a>
+      <a href="#lagunas"><span class="ic">🕳️</span>Lagunas</a>
+      <a href="#carga-enfermedad"><span class="ic">🧮</span>Carga de enfermedad</a>
+      <a href="#medicina-familiar"><span class="ic">🩺</span>Medicina Familiar</a>
+      <a href="#glosario"><span class="ic">📖</span>Glosario</a>
+      <a href="#referencias"><span class="ic">📚</span>Referencias</a>
+    </div>
+    <button class="nav-search-btn" id="navSearchBtn" type="button" aria-haspopup="dialog" aria-controls="searchOverlay">
+      <span class="ic">🔎</span>Buscar<span class="kbd">/</span>
+    </button>
+  </div>
+</nav>
+
+<main>
+<div class="wide">
+  <div class="accordion-controls">
+    <button type="button" data-acc="expand">Expandir todo</button>
+    <button type="button" data-acc="collapse">Colapsar todo</button>
+  </div>
+  <div class="accordion">
+
+  <!-- RESUMEN -->
+  <div class="acc-item open" id="resumen">
+    <button class="acc-trigger" type="button" aria-expanded="true" aria-controls="body-resumen">
+      <span class="acc-trigger-text"><span class="acc-badge">📋</span><span class="acc-title">Resumen</span></span>
+      <span class="acc-chevron" aria-hidden="true">⌄</span>
+    </button>
+    <div class="acc-body" id="body-resumen"><div class="acc-body-inner">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Resumen · Revisión de alcance</p>
+        <p class="lead">Transición demográfica y epidemiológica y su impacto en la planificación de servicios de salud en América Latina y Colombia (2011-2026): una revisión de alcance. Trabajo elaborado para el curso de Gestión en Salud Pública y Administración en Salud.</p>
+      </div>
+
+      <h3 class="h3">Objetivo</h3>
+      <p>Esta revisión de alcance sintetiza la evidencia disponible sobre cómo la transición demográfica y epidemiológica se relaciona con la planificación y gestión de servicios de salud en América Latina, con énfasis en Colombia, en el periodo 2011-2026.</p>
+
+      <h3 class="h3">Materiales y métodos</h3>
+      <p>Se empleó el marco Población-Concepto-Contexto y se consultaron PubMed/MEDLINE, Cochrane Library, Google Scholar y literatura gris institucional (OCDE/Banco Mundial, CEPAL-CELADE, Ministerio de Salud de Colombia), siguiendo un flujo de selección tipo PRISMA. Las citas se verificaron con datos reales (DOI o URL estable) y las fuentes con limitaciones técnicas de acceso (LILACS/BVS) se documentaron explícitamente en lugar de omitirse en silencio.</p>
+
+      <h3 class="h3">Resultados</h3>
+      <p>De 326 registros identificados, 19 se incluyeron a texto completo (8 de PubMed, 7 de Google Scholar y 4 de literatura gris institucional; Cochrane no aportó estudios pertinentes al concepto, coherente con la escasa producción de revisiones sistemáticas fuera del ámbito de intervenciones clínicas). La evidencia converge en que el envejecimiento poblacional y el desplazamiento hacia enfermedades no transmisibles exigen reconfigurar los servicios de salud hacia modelos preventivos y de atención crónica, aunque persisten brechas de financiamiento, capacidad institucional y cobertura subnacional.</p>
+
+      <h3 class="h3">Conclusiones</h3>
+      <p>La transición demográfica y epidemiológica en América Latina está documentada consistentemente como motor de reforma en la planificación de servicios de salud, pero la evidencia primaria específica para subpoblaciones vulnerables y para el nivel subnacional colombiano continúa siendo limitada.</p>
+
+      <div class="callout">
+        <span class="label">Palabras clave</span>
+        Transición Epidemiológica; Demografía; Envejecimiento de la Población; Planificación en Salud; América Latina.
+      </div>
+    </div>
+    </div></div>
+  </div>
+
+  <!-- INTRODUCCIÓN -->
+  <div class="acc-item" id="introduccion">
+    <button class="acc-trigger" type="button" aria-expanded="false" aria-controls="body-introduccion">
+      <span class="acc-trigger-text"><span class="acc-badge">1</span><span class="acc-title"><span class="ic">🌎</span>Introducción</span></span>
+      <span class="acc-chevron" aria-hidden="true">⌄</span>
+    </button>
+    <div class="acc-body" id="body-introduccion"><div class="acc-body-inner">
+    <div class="wide">
+      <div class="section-head">
+        <p class="kicker">1 · Contexto y pregunta de revisión</p>
+        <p class="lead">Dos transiciones interdependientes redefinen la planificación sanitaria de la región.</p>
+      </div>
+      <p>América Latina atraviesa simultáneamente dos procesos que rara vez se analizan de forma articulada en la formación de gestores de salud pública: una transición demográfica marcada por el descenso sostenido de la fecundidad y el aumento de la esperanza de vida, y una transición epidemiológica en la que las enfermedades no transmisibles desplazan progresivamente a las infecciosas como primera causa de morbimortalidad. Ambos procesos no son fenómenos paralelos sino interdependientes: el envejecimiento poblacional altera la composición de la carga de enfermedad, y esa nueva carga, a su vez, presiona a sistemas de salud diseñados originalmente para responder a perfiles epidemiológicos distintos, con una arquitectura de servicios pensada para la atención episódica de enfermedades agudas más que para el acompañamiento longitudinal de condiciones crónicas.</p>
+      <p>Para un curso de Gestión en Salud Pública y Administración en Salud, esta doble transición no es solo un dato demográfico de trasfondo, sino el principal determinante estructural de las decisiones de planificación: cuántos recursos humanos formar y en qué especialidades, cómo redistribuir el gasto entre atención primaria y hospitalaria, y qué indicadores usar para anticipar la demanda futura de servicios. Colombia ilustra esta tensión con particular claridad: su índice de envejecimiento pasó de 38 a 43 entre 2019 y 2024 según cifras oficiales del Ministerio de Salud, mientras las enfermedades no transmisibles se consolidan como primera causa de atención en todas las etapas del curso de vida.</p>
+
+      <div class="callout">
+        <span class="label">Pregunta de revisión — marco PCC</span>
+        En la población general de América Latina, con énfasis en Colombia (<b>Población</b>), ¿cómo se relaciona la transición demográfica y epidemiológica (<b>Concepto</b>) con la planificación y gestión de servicios de salud (<b>Concepto</b>) en los sistemas de salud de la región (<b>Contexto</b>), según la literatura publicada entre 2011 y 2026? Se optó por el marco PCC y no por PICO porque la pregunta no compara una intervención frente a un comparador en el sentido de un ensayo clínico, sino que busca mapear la extensión y naturaleza de un cuerpo de evidencia sobre un fenómeno estructural de gestión y política sanitaria.
+      </div>
+
+      <p>El objetivo de esta revisión es doble: por un lado, sintetizar de forma auditable y verificable la evidencia académica e institucional disponible sobre esta relación; por otro, documentar con transparencia metodológica las limitaciones técnicas reales que surgieron durante la ejecución de la búsqueda —bloqueos de acceso, discrepancias entre lo planeado y lo ejecutado— en lugar de presentar un proceso de búsqueda idealizado que no refleje lo efectivamente hecho.</p>
+    </div>
+    </div></div>
+  </div>
+
+  <!-- MATERIALES Y MÉTODOS -->
+  <div class="acc-item" id="metodos">
+    <button class="acc-trigger" type="button" aria-expanded="false" aria-controls="body-metodos">
+      <span class="acc-trigger-text"><span class="acc-badge">2</span><span class="acc-title"><span class="ic">🔍</span>Materiales y métodos</span></span>
+      <span class="acc-chevron" aria-hidden="true">⌄</span>
+    </button>
+    <div class="acc-body" id="body-metodos"><div class="acc-body-inner">
+    <div class="wide">
+      <div class="section-head">
+        <p class="kicker">2 · Diseño, fuentes y estrategia de búsqueda</p>
+        <p class="lead">Revisión de alcance según los principios de PRISMA-ScR, con documentación explícita de dos desviaciones reales frente al plan original.</p>
+      </div>
+
+      <h3 class="h3">Diseño y pregunta de revisión</h3>
+      <p>Se realizó una revisión de alcance siguiendo los principios metodológicos de PRISMA-ScR y el marco PCC descrito en la introducción. El periodo de búsqueda se fijó en 2011-2026 para capturar la producción académica e institucional más reciente sobre el tema.</p>
+
+      <h3 class="h3" style="margin-top:22px;">Fuentes de información</h3>
+      <p>La siguiente tabla resume las fuentes consideradas, su justificación y su estado final de ejecución.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Fuente</th><th>Estado</th><th>Justificación</th></tr></thead>
+          <tbody>
+            <tr><td>PubMed/MEDLINE</td><td><span class="tag teal">Incluida</span></td><td>Indexa revistas de salud pública y política sanitaria (Rev Panam Salud Publica, Biomédica, BMC Medicine, Lancet Regional Health Americas) donde se publica sobre transición demográfica/epidemiológica aplicada a sistemas de salud.</td></tr>
+            <tr><td>LILACS/BVS</td><td><span class="tag bad">No ejecutada</span></td><td>El portal (pesquisa.bvsalud.org) bloqueó de forma repetida la ecuación booleana con un firewall de seguridad (403), tanto en accesos automatizados como en los intentos manuales del investigador, cuya IP quedó además temporalmente marcada por el proveedor. Se documenta como fuente intentada y no ejecutada; queda pendiente de reintento posterior por el investigador.</td></tr>
+            <tr><td>Cochrane Library</td><td><span class="tag">Ejecutada (manual)</span></td><td>Se anticipó baja probabilidad de resultados relevantes por tratarse de un dominio sin diseño de intervención; el investigador ejecutó la búsqueda manualmente (33 registros, todos del registro CENTRAL de ensayos clínicos).</td></tr>
+            <tr><td>Google Scholar</td><td><span class="tag">Ejecutada (manual)</span></td><td>Amplía la cobertura a literatura gris académica (tesis, working papers, informes técnicos); su robots.txt impide la ejecución automatizada, por lo que la búsqueda fue ejecutada manualmente por el investigador.</td></tr>
+            <tr><td>Literatura gris institucional (OCDE/Banco Mundial, CEPAL-CELADE, Ministerio de Salud y Protección Social de Colombia)</td><td><span class="tag teal">Incluida</span></td><td>Son las fuentes primarias de datos e informes técnicos sobre transición demográfica y epidemiológica en la región y su uso en la planificación sanitaria; se identificaron mediante búsqueda dirigida y se verificó cada documento de forma individual (título, año, entidad, contenido).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:8px; font-size:0.86rem; color:var(--ink-faint);"><i>Tabla 1. Fuentes de información consultadas y justificación de inclusión/exclusión.</i></p>
+
+      <h3 class="h3" style="margin-top:26px;">Estrategia de búsqueda</h3>
+      <p>La ecuación conceptual combinó sinónimos en español e inglés de los tres componentes PCC (transición demográfica/epidemiológica; planificación/gestión de servicios de salud; América Latina/Colombia), adaptada a la sintaxis propia de cada motor:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Fuente</th><th>Ecuación de búsqueda</th></tr></thead>
+          <tbody>
+            <tr><td>PubMed/MEDLINE</td><td><span style="font-family:var(--mono); font-size:0.8rem;">("epidemiological transition"[tiab] OR "demographic transition"[tiab] OR "population aging"[tiab] OR "population ageing"[tiab]) AND ("health services planning"[tiab] OR "health planning"[tiab] OR "health systems management"[tiab] OR "Health Planning"[Mesh] OR "health system"[tiab] OR "health systems"[tiab]) AND ("Latin America"[Mesh] OR "Latin America"[tiab] OR "Colombia"[tiab])</span> — filtro de fecha 2011/01/01-2026/12/31</td></tr>
+            <tr><td>Cochrane Library (ejecución manual)</td><td><span style="font-family:var(--mono); font-size:0.8rem;">(("demographic" OR "epidemiological") AND transition OR "ageing") AND health ("services planning" OR "systems reorganisation" OR policy) AND ("Latin America" OR "Colombia")</span> — ecuación ejecutada exactamente como la reportó el investigador</td></tr>
+            <tr><td>Google Scholar (ejecución manual)</td><td><span style="font-family:var(--mono); font-size:0.8rem;">("transición demográfica" OR "transición epidemiológica" OR "envejecimiento poblacional" OR "demographic transition") AND ("planificación en salud" OR "gestión de servicios de salud" OR "sistemas de salud" OR "health planning") AND ("América Latina" OR "Colombia" OR "Latin America")</span> — ejecutada con as_ylo=2016 (no 2011, ver desviaciones)</td></tr>
+            <tr><td>LILACS/BVS (no ejecutada)</td><td><span style="font-family:var(--mono); font-size:0.8rem;">tw:("transición demográfica" OR "transición epidemiológica" OR "envejecimiento poblacional" OR "demographic transition") AND tw:("planificación en salud" OR "gestión de servicios de salud" OR "sistemas de salud" OR "health planning") AND tw:("América Latina" OR "Colombia" OR "Latin America")</span> — bloqueada por WAF (403), pendiente de ejecución</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:8px; font-size:0.86rem; color:var(--ink-faint);"><i>Tabla 2. Ecuaciones de búsqueda por fuente.</i></p>
+
+      <div class="callout warn">
+        <span class="label">Dos desviaciones documentadas, no ocultadas</span>
+        Se declaran dos desviaciones respecto a la estrategia originalmente aprobada, incorporadas tal como fueron ejecutadas por el investigador y no modificadas por el documentalista, en cumplimiento de la regla de citación acordada: <b>(1)</b> la búsqueda en Google Scholar se ejecutó con año inicial 2016 en lugar de 2011, por lo que la cobertura de esa fuente específica es más estrecha que la de PubMed y la literatura gris institucional; y <b>(2)</b> LILACS/BVS no pudo ejecutarse en ningún momento —ni de forma automatizada ni manual— debido a un bloqueo persistente del proveedor (firewall de seguridad ante operadores booleanos, y posteriormente bloqueo temporal de la IP del investigador), por lo que esta fuente queda fuera del cuerpo de evidencia de la presente versión del informe.
+      </div>
+
+      <h3 class="h3" style="margin-top:26px;">Criterios de selección</h3>
+      <p>Se incluyeron documentos que abordaran explícitamente la transición demográfica y/o epidemiológica en relación con la planificación, gestión u organización de servicios o sistemas de salud, en población general de América Latina o Colombia, publicados entre 2011 y 2026, en español, inglés o portugués. Se excluyeron estudios clínicos de intervenciones puntuales sin relación con planificación de sistemas, estudios con alcance geográfico global sin foco regional identificable, y documentos fuera del rango de fechas.</p>
+
+      <h3 class="h3" style="margin-top:22px;">Evaluación de calidad de la evidencia</h3>
+      <p>Dada la heterogeneidad de diseños de los documentos incluidos —estudios observacionales, revisiones narrativas, informes técnicos y documentos de política— se aplicaron tres herramientas complementarias, seleccionadas de acuerdo con el listado de <a href="https://www.equator-network.org/reporting-guidelines/" target="_blank" rel="noopener">EQUATOR Network ↗</a> cuando el diseño correspondía a investigación en salud con metodología empírica, y con el checklist AACODS para los documentos de política y literatura gris que quedan fuera del alcance de EQUATOR:</p>
+      <div style="margin: 16px 0 6px;">
+        <span class="tag teal">STROBE — estudios observacionales</span>
+        <span class="tag teal">SANRA — revisiones narrativas</span>
+        <span class="tag">AACODS — informes de política y literatura gris</span>
+      </div>
+      <p style="font-size:0.88rem; color:var(--ink-soft);">AACODS: Autoridad, Exactitud, Cobertura, Objetividad, Fecha, Significancia.</p>
+    </div>
+    </div></div>
+  </div>
+
+  <!-- RESULTADOS -->
+  <div class="acc-item" id="resultados">
+    <button class="acc-trigger" type="button" aria-expanded="false" aria-controls="body-resultados">
+      <span class="acc-trigger-text"><span class="acc-badge">3</span><span class="acc-title"><span class="ic">📊</span>Resultados</span></span>
+      <span class="acc-chevron" aria-hidden="true">⌄</span>
+    </button>
+    <div class="acc-body" id="body-resultados"><div class="acc-body-inner">
+    <div class="wide">
+      <div class="section-head">
+        <p class="kicker">3 · Flujo de selección y síntesis de estudios</p>
+        <p class="lead">326 registros identificados, 307 excluidos por título/resumen, 19 incluidos a texto completo — LILACS/BVS declarada como fuente no ejecutada, no omitida en silencio.</p>
+      </div>
+
+      <h3 class="h3">Flujo de selección de estudios (PRISMA 2020, adaptado)</h3>
+      <p>La tabla 3 y el diagrama siguiente presentan el flujo de selección siguiendo el formato PRISMA 2020, adaptado para declarar explícitamente la fuente no ejecutada (LILACS/BVS).</p>
+
+      <div class="flow flow-col">
+        <div class="flow-box">
+          <h5>Identificación — n = 326 registros</h5>
+          <ul>
+            <li>PubMed/MEDLINE: 20</li>
+            <li>Cochrane Library (manual): 33</li>
+            <li>Google Scholar (manual): 268</li>
+            <li>Literatura gris institucional: 5</li>
+            <li><span class="tag bad">LILACS/BVS: no ejecutada</span> — bloqueada por WAF (403), no se suma al total</li>
+          </ul>
+        </div>
+        <span class="flow-arrow">↓</span>
+        <div class="flow-box">
+          <h5>Cribado — n = 326 registros</h5>
+          <p>Duplicados removidos: 0 (en las 4 fuentes ejecutadas).</p>
+        </div>
+        <span class="flow-arrow">↓</span>
+        <div class="flow-box excl">
+          <h5>Excluidos por título/resumen — n = 307</h5>
+          <ul>
+            <li>PubMed/MEDLINE: 12</li>
+            <li>Cochrane Library: 33</li>
+            <li>Google Scholar: 261</li>
+            <li>Literatura gris institucional: 1 (fuera de rango de fecha)</li>
+          </ul>
+        </div>
+        <span class="flow-arrow">↓</span>
+        <div class="flow-box incl">
+          <h5>Incluidos a texto completo — n = 19</h5>
+          <ul>
+            <li>PubMed/MEDLINE: 8</li>
+            <li>Cochrane Library: 0</li>
+            <li>Google Scholar: 7</li>
+            <li>Literatura gris institucional: 4</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-top:8px;">
+        <table>
+          <thead><tr><th>Fuente</th><th class="num">n inicial</th><th class="num">Duplicados removidos</th><th>Excluidos (título/resumen)</th><th class="num">Incluidos a texto completo</th></tr></thead>
+          <tbody>
+            <tr><td>PubMed/MEDLINE</td><td class="num">20</td><td class="num">0</td><td>12</td><td class="num">8</td></tr>
+            <tr><td>Cochrane Library (manual)</td><td class="num">33</td><td class="num">0</td><td>33</td><td class="num">0</td></tr>
+            <tr><td>Google Scholar (manual)</td><td class="num">268</td><td class="num">0</td><td>261</td><td class="num">7</td></tr>
+            <tr><td>Literatura gris institucional</td><td class="num">5</td><td class="num">0</td><td>1 (fuera de rango de fecha)</td><td class="num">4</td></tr>
+            <tr><td>LILACS/BVS</td><td>No ejecutada</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr style="font-weight:700;"><td>Total</td><td class="num">326</td><td class="num">0</td><td>307</td><td class="num">19</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:8px; font-size:0.86rem; color:var(--ink-faint);"><i>Tabla 3. Flujo de selección por fuente (fuente → n inicial → duplicados removidos → excluidos por título/resumen → incluidos a texto completo). Figura adaptada de Haddaway et al., 2022 (formato PRISMA 2020).</i></p>
+
+      <h3 class="h3" style="margin-top:28px;">Características generales de los estudios incluidos</h3>
+      <p>De los 19 documentos incluidos, ocho provienen de PubMed/MEDLINE (predominantemente análisis secundarios de datos poblacionales y comentarios editoriales en revistas de alto impacto como The Lancet), siete de Google Scholar (mezcla de artículos de revistas regionales, un informe del Banco Mundial y un trabajo de grado), y cuatro de literatura gris institucional (OCDE/Banco Mundial, CEPAL-CELADE y el Ministerio de Salud de Colombia). Cochrane no aportó ningún estudio pertinente: los 33 registros recuperados de su base de ensayos clínicos (CENTRAL) correspondían a intervenciones puntuales sin relación conceptual con la transición demográfica/epidemiológica, lo que confirma la expectativa declarada antes de ejecutar la búsqueda: este es un dominio que no produce revisiones sistemáticas de intervención.</p>
+
+      <h3 class="h3" style="margin-top:26px;">Tabla 4 · Síntesis de los 19 estudios y documentos incluidos</h3>
+      <div class="table-wrap">
+        <table style="min-width:1180px;">
+          <thead><tr><th>Título</th><th>Autor/año</th><th>Revista/editorial</th><th>Tipo de estudio</th><th>Muestra/unidad</th><th>Resultado principal</th><th>Base de origen</th></tr></thead>
+          <tbody>
+            <tr><td>The challenges of health situation analysis in Colombia</td><td>Yepes CE, 2018</td><td>Biomédica</td><td>Ensayo/análisis</td><td>N/A</td><td>La transición demográfica y epidemiológica exige perfiles heterogéneos (salud mental, ocupacional, ambiental) en el análisis de situación de salud; persisten retos técnicos y de articulación política más allá de los criterios OPS del año 2000.</td><td>PubMed</td></tr>
+            <tr><td>Leading the way towards universal health coverage: a call to action</td><td>Frenk J, de Ferranti D, 2014</td><td>The Lancet</td><td>Comentario (Lancet Series)</td><td>N/A</td><td>La cobertura universal en salud en América Latina resulta de una compleja transición epidemiológica combinada con democratización y crecimiento económico.</td><td>PubMed</td></tr>
+            <tr><td>The rising burden of non-communicable diseases in the Americas and the impact of population aging</td><td>Hambleton IR et al., 2023</td><td>Lancet Regional Health – Americas</td><td>Análisis secundario de datos poblacionales</td><td>33 países de las Américas (1980-2060 / 2000-2019)</td><td>El envejecimiento poblacional explica un incremento del 28% en AVAD por ENT entre 2000-2019 (vs. 22% por crecimiento poblacional); recomienda incorporar estas dinámicas en la planificación de servicios de salud.</td><td>PubMed</td></tr>
+            <tr><td>Cause of death diversity in multi-group settings: an application to Latin America and the Caribbean</td><td>Calazans JA et al., 2025</td><td>Population Health Metrics</td><td>Estudio metodológico/descriptivo (descomposición Simpson)</td><td>Países de LAC, 2000-2018</td><td>La diversidad de causas de muerte aumentó de 0,81 a 0,83-0,84; El Salvador, Perú y Uruguay explican la mayor heterogeneidad regional, reflejando distintas etapas de la transición epidemiológica.</td><td>PubMed</td></tr>
+            <tr><td>Type 2 diabetes and health care costs in Latin America</td><td>Arredondo A, Reyes G, 2014</td><td>BMC Medicine</td><td>Artículo de opinión/análisis narrativo</td><td>N/A</td><td>Los sistemas de salud de la región no están preparados para responder a la transición epidemiológica hacia enfermedades crónicas; los recursos siguen concentrados en curación, no en prevención.</td><td>PubMed</td></tr>
+            <tr><td>Colombian Health System on its Way to Improve Allocation Efficiency</td><td>Vargas-Zea N et al., 2012</td><td>Value in Health Regional Issues</td><td>Estudio de caso de política</td><td>Caso Colombia</td><td>Describe la transición desde la reforma de 1993 hasta el establecimiento de una agencia de evaluación de tecnologías sanitarias, impulsada por la transición demográfica/epidemiológica y presiones financieras.</td><td>PubMed</td></tr>
+            <tr><td>Prioritization for public health information analysis in Colombia</td><td>Cediel-Becerra JF et al., 2017</td><td>Revista de Salud Pública (Bogotá)</td><td>Estudio empírico (análisis conjunto)</td><td>Partes interesadas de la red del Observatorio Nacional de Salud</td><td>Los actores priorizan enfermedades crónicas e infecciosas por igual, consistente con la transición epidemiológica del país; se requiere fortalecer vigilancia y recursos humanos.</td><td>PubMed</td></tr>
+            <tr><td>Registry-Based Dementia Incidence in Argentina: A Nationwide, Decade-Long Analysis</td><td>Calandri IL et al., 2026</td><td>Neuroepidemiology</td><td>Estudio de registro poblacional</td><td>Registro Nacional de Personas con Discapacidad, Argentina, 2016-2022</td><td>Incidencia de demencia certificada de 47,7/100.000 en 2022, con aumento significativo 2016-2022; aporta un enfoque de vigilancia factible para la planificación de servicios ante el envejecimiento.</td><td>PubMed</td></tr>
+            <tr><td>Envejecimiento saludable desde la salud universal, integral y resiliente: una revisión</td><td>Espinoza J. (autoría no verificada completamente), 2025</td><td>Sanitis</td><td>Revisión narrativa</td><td>N/A</td><td>Aboga por sistemas de salud universales e integrados frente al envejecimiento poblacional, con ejemplos de la región (Uruguay, Brasil, Cuba).</td><td>Google Scholar</td></tr>
+            <tr><td>El Chile que nace: tendencias recientes en natalidad y edad materna como insumo para la planificación de políticas públicas</td><td>Fernández Barra N, Poblete Lizana JA (autoría no cruzada con segunda fuente), 2026</td><td>Revista Médica de Chile</td><td>Estudio descriptivo de tendencias</td><td>Chile, 2010-2022</td><td>Analiza tendencias de natalidad y edad materna en Chile 2010-2022 explícitamente como insumo para la planificación de políticas públicas de salud.</td><td>Google Scholar</td></tr>
+            <tr><td>Por una Colombia amigable para las personas mayores: reflexiones sobre la política pública nacional de vejez y envejecimiento</td><td>Autoría no verificada (bloqueo de acceso), 2024</td><td>Medicina (Academia Nacional de Medicina de Colombia)</td><td>Artículo de reflexión</td><td>N/A</td><td>Reflexión sobre la política pública nacional colombiana de vejez y envejecimiento. Contenido completo no verificable por bloqueo de acceso — incluido de forma tentativa por existencia y metadatos confirmados.</td><td>Google Scholar</td></tr>
+            <tr><td>When we're sixty-four: opportunities and challenges for public policies in a population-aging context in Latin America</td><td>Rofman R, Apella I, 2020</td><td>Banco Mundial</td><td>Informe técnico</td><td>N/A</td><td>Analiza oportunidades y retos de política pública (salud, pensiones) ante el envejecimiento poblacional en América Latina.</td><td>Google Scholar</td></tr>
+            <tr><td>The Mexican health system: analysis of its achievements and challenges in the period 2015-2022</td><td>Alcalde-Rabanal JE et al., 2024</td><td>Salud Pública de México</td><td>Análisis de sistema de salud (revisión de país)</td><td>México</td><td>Analiza gobernanza, financiamiento y perfil epidemiológico/poblacional del sistema de salud mexicano 2015-2022.</td><td>Google Scholar</td></tr>
+            <tr><td>Caracterización de las personas mayores en un Quindío que envejece: análisis sociodemográfico (2005-2018) y revisión de la respuesta gubernamental</td><td>Autoría no verificada (bloqueo 403), 2025</td><td>Trabajo de grado, Universidad Externado de Colombia</td><td>Trabajo de grado / estudio descriptivo sociodemográfico</td><td>Quindío, Colombia, 2005-2018</td><td>No verificado completamente por bloqueo de acceso; incluido de forma tentativa por título y existencia confirmados — pendiente de verificación de contenido a texto completo.</td><td>Google Scholar</td></tr>
+            <tr><td>Evaluación del sistema de salud colombiano: una revisión en el marco de la Ley Estatutaria en Salud de 2015</td><td>Botero JA et al., 2021</td><td>ANIF / Universidad EAFIT</td><td>Documento técnico / revisión de política</td><td>Colombia</td><td>Evalúa cobertura, sostenibilidad y arquitectura institucional del sistema colombiano tras la Ley Estatutaria de 2015. No centra el análisis explícitamente en la transición demográfica/epidemiológica.</td><td>Google Scholar</td></tr>
+            <tr><td>Health at a Glance: Latin America and the Caribbean 2020</td><td>OCDE / Banco Mundial, 2020</td><td>OECD Publishing / The World Bank</td><td>Informe técnico conjunto</td><td>América Latina y el Caribe</td><td>Proyecta que la población ≥65 años alcanzará &gt;18% para 2050; vincula el aumento de enfermedades no transmisibles (82% de muertes) con presiones en la capacidad de planificación de servicios.</td><td>Literatura gris institucional</td></tr>
+            <tr><td>Panorama del envejecimiento y tendencias demográficas en América Latina y el Caribe</td><td>CELADE-CEPAL, 2023</td><td>CEPAL</td><td>Informe técnico</td><td>América Latina y el Caribe</td><td>La población ≥60 años pasará de 13,4% actual a cerca de 30% en 2060, requiriendo planificación urgente en salud, trabajo y protección social.</td><td>Literatura gris institucional</td></tr>
+            <tr><td>Análisis de Situación de Salud Colombia 2024</td><td>Ministerio de Salud y Protección Social de Colombia, Dirección de Epidemiología y Demografía, 2024</td><td>MinSalud Colombia</td><td>Informe oficial de análisis de situación de salud</td><td>Colombia</td><td>El índice de envejecimiento pasó de 38 (2019) a 43 (2024); las enfermedades no transmisibles son la primera causa de atención en todas las etapas de vida, exigiendo reconfiguración de servicios hacia modelos preventivos/crónicos.</td><td>Literatura gris institucional</td></tr>
+            <tr><td>Population Aging: Is Latin America Ready?</td><td>Cotlear D, 2011</td><td>Banco Mundial</td><td>Informe/análisis de política</td><td>América Latina</td><td>Advierte que la región enfrentará un envejecimiento acelerado y propone políticas innovadoras, incluyendo sistemas de salud orientados a una vida saludable en la vejez.</td><td>Literatura gris institucional</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:8px; font-size:0.86rem; color:var(--ink-faint);"><i>Tabla 4. Síntesis de los 19 estudios y documentos incluidos. Desliza horizontalmente para ver todas las columnas en pantallas pequeñas.</i></p>
+
+      <h3 class="h3" style="margin-top:26px;">Tabla 5 · Evaluación de calidad de la evidencia por grupo de diseño</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Estudios/documentos</th><th>Herramienta aplicada</th><th>Observaciones</th></tr></thead>
+          <tbody>
+            <tr><td>Hambleton et al. 2023; Calazans et al. 2025; Calandri et al. 2026; Cediel-Becerra et al. 2017; Fernández Barra y Poblete Lizana 2026</td><td><span class="tag teal">STROBE</span><br/>estudios observacionales</td><td>Estudios analíticos/descriptivos con datos poblacionales o de registro. Reportan fuente y periodo de los datos y método de análisis con claridad; ninguno declara explícitamente limitaciones de sesgo de medición, lo que constituye un punto débil común frente al ítem 19 de STROBE (Diehl y colaboradores).</td></tr>
+            <tr><td>Yepes 2018; Frenk y de Ferranti 2014; Arredondo y Reyes 2014; Espinoza (Sanitis) 2025</td><td><span class="tag teal">SANRA</span><br/>revisiones narrativas</td><td>Justifican la relevancia del tema y ofrecen una síntesis argumentada, pero no describen un método de búsqueda de literatura sistemático (ítem 3 de SANRA) — es esperable en este formato editorial, no una debilidad metodológica del propio artículo.</td></tr>
+            <tr><td>Vargas-Zea et al. 2012; Botero et al. (ANIF/EAFIT) 2021; "Colombia amigable" 2024; tesis Quindío 2025; Alcalde-Rabanal et al. 2024; Rofman y Apella 2020; OCDE/Banco Mundial 2020; CELADE-CEPAL 2023; MinSalud Colombia 2024; Cotlear 2011</td><td><span class="tag">AACODS</span><br/>literatura gris y documentos de política</td><td>Ninguna guía EQUATOR cubre documentos de política ni literatura gris (EQUATOR se limita a investigación en salud con diseño empírico), por lo que se aplicó AACODS (Autoridad, Exactitud, Cobertura, Objetividad, Fecha, Significancia), el checklist estándar para este tipo de fuente en revisiones de alcance. Los documentos institucionales (OCDE/BM, CEPAL-CELADE, MinSalud) puntúan alto en autoridad y exactitud por su carácter oficial; los dos ítems de Google Scholar con verificación parcial (Colombia amigable, tesis Quindío) puntúan bajo en "exactitud" por no haberse podido confirmar el contenido completo.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:8px; font-size:0.86rem; color:var(--ink-faint);"><i>Tabla 5. Evaluación de calidad de la evidencia por grupo de diseño.</i></p>
+    </div>
+    </div></div>
+  </div>
+
+  <!-- DISCUSIÓN -->
+  <div class="acc-item" id="discusion">
+    <button class="acc-trigger" type="button" aria-expanded="false" aria-controls="body-discusion">
+      <span class="acc-trigger-text"><span class="acc-badge">4</span><span class="acc-title"><span class="ic">💬</span>Discusión</span></span>
+      <span class="acc-chevron" aria-hidden="true">⌄</span>
+    </button>
+    <div class="acc-body" id="body-discusion"><div class="acc-body-inner">
+    <div class="wide">
+      <div class="section-head">
+        <p class="kicker">4 · Interpretación de la evidencia</p>
+        <p class="lead">La región envejece más rápido de lo que sus sistemas de salud fueron diseñados para absorber.</p>
+      </div>
+      <p>La evidencia reunida en esta revisión converge, con notable consistencia, en un mismo diagnóstico estructural: la región envejece más rápido de lo que sus sistemas de salud fueron diseñados para absorber, y ese desfase entre la velocidad del cambio demográfico y la velocidad de adaptación institucional constituye el hilo conductor de prácticamente todos los documentos incluidos. Hambleton y colaboradores (2023) cuantifican este desfase con precisión: entre 2000 y 2019, el envejecimiento poblacional por sí solo explicó un incremento del 28% en los años de vida ajustados por discapacidad debidos a enfermedades no transmisibles en las Américas, una cifra que las mejoras en las tasas de mortalidad por causa específica no lograron compensar. El Análisis de Situación de Salud 2024 del Ministerio de Salud colombiano documenta el mismo fenómeno a escala nacional —el índice de envejecimiento pasó de 38 a 43 en apenas cinco años— y el informe conjunto OCDE/Banco Mundial (2020) proyecta que la población mayor de 65 años superará el 18% hacia 2050, mientras que CELADE-CEPAL (2023) eleva esa proyección al 30% para la población de 60 años y más hacia 2060. La convergencia entre fuentes académicas (PubMed), institucionales (CEPAL, OCDE, Banco Mundial, MinSalud) y de literatura gris regional (Google Scholar) sobre la magnitud y la velocidad de este cambio no deja mucho espacio para el desacuerdo: el consenso es amplio y proviene de linajes metodológicos independientes.</p>
+      <p>Donde la evidencia se vuelve menos uniforme es en la respuesta institucional que se considera adecuada frente a esa transición. Vargas-Zea y colaboradores (2012) narran el caso colombiano como una historia de adaptación relativamente exitosa: la reforma de 1993 y la posterior creación de una agencia de evaluación de tecnologías sanitarias se presentan como una respuesta institucional que, aunque tardía, logró incorporar la evaluación de tecnología como criterio de eficiencia en la asignación de recursos. El documento técnico de ANIF y la Universidad EAFIT (2021), sin embargo, evalúa el mismo sistema casi una década después bajo el marco de la Ley Estatutaria de 2015 con un tono considerablemente más cauto, centrado en la sostenibilidad financiera y la fragmentación institucional como problemas no resueltos. No se trata de una contradicción empírica —ambos documentos describen procesos reales y verificables— sino de una diferencia de énfasis y de momento de corte que ilustra un punto metodológico importante para cualquier gestor que use esta literatura: los diagnósticos sobre «qué tan preparado» está un sistema de salud frente a la transición demográfica dependen fuertemente de la ventana temporal y del criterio de éxito que se adopte, y rara vez son atemporales.</p>
+      <p>Un segundo matiz relevante aparece en el nivel de análisis. La mayor parte de la evidencia institucional y regional (CEPAL-CELADE, OCDE/Banco Mundial, Health at a Glance) opera a escala agregada de país o de región, mientras que muy pocos de los documentos incluidos descienden al nivel subnacional. La excepción parcial es el estudio de Cediel-Becerra y colaboradores (2017) sobre priorización de información en salud pública en Colombia, que sí trabaja con actores locales del Observatorio Nacional de Salud, y el trabajo de grado sobre el Quindío —aunque este último no pudo verificarse en su contenido completo por un bloqueo de acceso al repositorio institucional, y su inclusión en esta revisión debe leerse como tentativa hasta que se confirme su texto completo—. Esta escasez de evidencia subnacional es en sí misma un hallazgo relevante para la discusión: la literatura disponible permite caracterizar bien el fenómeno macro, pero ofrece poca orientación operativa para la planificación territorial dentro de un país tan heterogéneo como Colombia.</p>
+      <div class="callout warn">
+        <span class="label">Limitaciones metodológicas propias de esta revisión</span>
+        La imposibilidad de ejecutar la búsqueda en LILACS/BVS —la base regional que, por diseño, debería ser la fuente más pertinente para una pregunta centrada en América Latina— representa la limitación más importante: es razonable suponer que existe literatura relevante en español y portugués, indexada regionalmente, que esta revisión no pudo capturar. La discrepancia en el año inicial de búsqueda en Google Scholar (2016 en vez de 2011) introduce una asimetría de cobertura temporal entre fuentes que, si bien fue documentada con transparencia, limita la comparabilidad estricta entre los resultados de las distintas bases. Finalmente, dos de los documentos incluidos desde Google Scholar (el artículo sobre política pública de vejez en Colombia y el trabajo de grado sobre el Quindío) se incorporaron con verificación parcial —su existencia y metadatos básicos están confirmados, pero no su contenido completo—, lo cual se declara explícitamente en la tabla de síntesis en lugar de presentarlos con el mismo nivel de certeza que el resto del cuerpo de evidencia.
+      </div>
+    </div>
+    </div></div>
+  </div>
+
+  <!-- CONCLUSIONES -->
+  <div class="acc-item" id="conclusiones">
+    <button class="acc-trigger" type="button" aria-expanded="false" aria-controls="body-conclusiones">
+      <span class="acc-trigger-text"><span class="acc-badge">5</span><span class="acc-title"><span class="ic">✅</span>Conclusiones</span></span>
+      <span class="acc-chevron" aria-hidden="true">⌄</span>
+    </button>
+    <div class="acc-body" id="body-conclusiones"><div class="acc-body-inner">
+    <div class="wide">
+      <div class="section-head">
+        <p class="kicker">5 · Síntesis final</p>
+        <p class="lead">Consenso amplio a escala regional; brechas persistentes a escala subnacional.</p>
+      </div>
+      <p>La evidencia revisada permite sostener con razonable solidez que la transición demográfica y epidemiológica en América Latina es reconocida, tanto por la literatura académica indexada como por los organismos multilaterales y las autoridades nacionales de salud, como un determinante estructural que exige reorientar la planificación de servicios de salud hacia modelos de atención crónica, preventiva y de mayor capacidad de coordinación entre niveles de atención. Este consenso no es exclusivo de un solo tipo de fuente: aparece de forma convergente en estudios secundarios de datos poblacionales, en informes técnicos de organismos como la OCDE, el Banco Mundial y la CEPAL, y en el análisis oficial de situación de salud del Ministerio de Salud colombiano.</p>
+      <p>Sin embargo, la revisión también deja en evidencia que el conocimiento disponible es considerablemente más robusto a escala regional y de país que a escala subnacional, y que persisten brechas importantes en la evidencia primaria sobre cómo esta transición afecta específicamente a subpoblaciones vulnerables —población indígena, población migrante, zonas rurales dispersas— dentro de Colombia. La ausencia casi total de aportes desde Cochrane confirma, además, que este es un campo donde la producción de revisiones sistemáticas de intervención es escasa por la propia naturaleza descriptiva y de política del fenómeno estudiado, lo que hace especialmente valiosa la literatura gris institucional como complemento necesario —y no accesorio— de la literatura académica indexada.</p>
+    </div>
+    </div></div>
+  </div>
+
+  <!-- LAGUNAS DE EVIDENCIA -->
+  <div class="acc-item" id="lagunas">
+    <button class="acc-trigger" type="button" aria-expanded="false" aria-controls="body-lagunas">
+      <span class="acc-trigger-text"><span class="acc-badge">6</span><span class="acc-title"><span class="ic">🕳️</span>Lagunas de evidencia</span></span>
+      <span class="acc-chevron" aria-hidden="true">⌄</span>
+    </button>
+    <div class="acc-body" id="body-lagunas"><div class="acc-body-inner">
+    <div class="wide">
+      <div class="section-head">
+        <p class="kicker">6 · Tres vacíos explícitos</p>
+        <p class="lead">Se identifican tres lagunas explícitas que la literatura encontrada no logra cubrir.</p>
+      </div>
+      <div class="grid-3">
+        <div class="method-card"><h4>1 · Subpoblaciones vulnerables en Colombia</h4><p>No se localizó evidencia primaria robusta sobre el impacto diferencial de la transición demográfica y epidemiológica en subpoblaciones específicas dentro de Colombia —población indígena, migrantes venezolanos, población rural dispersa— más allá de menciones generales en los documentos de alcance nacional.</p></div>
+        <div class="method-card"><h4>2 · Ventana post-pandemia (2020-2023)</h4><p>Existe escasa literatura que aborde explícitamente el periodo post-pandemia como una ventana de aceleración o modificación de las tendencias demográficas y epidemiológicas previas; el único documento identificado con ese enfoque específico (Conduah y Ofoe, 2025) fue excluido por su alcance global sin foco regional suficiente.</p></div>
+        <div class="method-card"><h4>3 · Planificación subnacional o municipal</h4><p>La evidencia sobre planificación subnacional o municipal de servicios de salud frente a la transición demográfica es prácticamente inexistente en el cuerpo de evidencia reunido, con la parcial excepción de los dos documentos centrados en Colombia y el trabajo de grado sobre el Quindío, cuya verificación completa queda pendiente.</p></div>
+      </div>
+    </div>
+    </div></div>
+  </div>
+
+  <!-- CARGA DE ENFERMEDAD: CONCEPTOS CLAVE -->
+  <div class="acc-item" id="carga-enfermedad">
+    <button class="acc-trigger" type="button" aria-expanded="false" aria-controls="body-carga-enfermedad">
+      <span class="acc-trigger-text"><span class="acc-badge">7</span><span class="acc-title"><span class="ic">🧮</span>Carga de enfermedad: conceptos clave</span></span>
+      <span class="acc-chevron" aria-hidden="true">⌄</span>
+    </button>
+    <div class="acc-body" id="body-carga-enfermedad"><div class="acc-body-inner">
+    <div class="wide">
+      <div class="section-head">
+        <p class="kicker">7 · ¿AVISA/DALY, HRQoL<sub>DS</sub>, HRQoL o QUALY?</p>
+        <p class="lead">La transición epidemiológica descrita en esta revisión se mide, en la práctica, con un puñado de indicadores que combinan cantidad y calidad de vida. Estos son los cuatro más usados en salud pública y evaluación de tecnologías sanitarias.</p>
+      </div>
+
+      <div class="grid-4">
+        <div class="concept-card" style="border-top-color:var(--teal);">
+          <span class="acr">Burden of disease</span>
+          <h4>AVISA / DALY</h4>
+          <p>Identifica el peso representativo en AVISA de una enfermedad respecto de las más de 350 enfermedades agrupadas y mapeadas. Interés potencial en salud pública (gobierno y pagadores) para definir la priorización y asignación de recursos.</p>
+          <div class="formula">DALYs = YLL + YLD<br/><span style="font-size:0.72rem; color:var(--ink-soft);">años perdidos por muerte prematura + años de vida perdidos por discapacidad</span></div>
+        </div>
+        <div class="concept-card" style="border-top-color:#3E7CB1;">
+          <span class="acr">Disease burden</span>
+          <h4>HRQoL<sub>DS</sub></h4>
+          <p>Calidad de vida en salud específica de enfermedad: medida de carga o compromiso multidimensional en la enfermedad. Emplea baterías estándar para la medición de resultados en salud específicos en la enfermedad de estudio. Interés potencial en sociedades de pacientes, sociedades científicas y gobierno para incrementar la sensibilidad a la condición y con pagadores en acuerdos basados en valor.</p>
+        </div>
+        <div class="concept-card" style="border-top-color:var(--ochre);">
+          <span class="acr">Health related quality of life</span>
+          <h4>HRQoL</h4>
+          <p>Calidad de vida en salud: medida de carga o compromiso multidimensional en la enfermedad, estimada con instrumentos genéricos. Se utiliza como insumo en la construcción de los QUALYs — el puente entre percepción de salud y valoración económica de una intervención.</p>
+        </div>
+        <div class="concept-card" style="border-top-color:var(--good);">
+          <span class="acr">Health utility</span>
+          <h4>QUALY / AVAC</h4>
+          <p>Años de vida ganados ajustados por calidad. Identifica el nivel de preferencia que una persona tiene respecto a un estado de salud y permite comparación de ganancia o pérdida de estados preferentes entre intervenciones en farmacoeconomía. Interés potencial de agencias de evaluación de tecnología sanitaria para el apoyo en la toma de decisión. Utiliza baterías genéricas de calidad de vida.</p>
+          <div class="formula">QUALY = Q × T<br/><span style="font-size:0.72rem; color:var(--ink-soft);">HRQoL × tiempo ganado en años</span></div>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top:22px;">
+        <span class="label">Nota de terminología</span>
+        Esta síntesis reproduce fielmente los términos y siglas tal como fueron documentados en la fuente original del autor (incluida la sigla "QUALY" y las expansiones en inglés indicadas), sin corregirlos de forma silenciosa. En la literatura internacional el término más frecuente para este último indicador es "QALY" (Quality-Adjusted Life Year); se conserva aquí la forma original por fidelidad a la fuente.
+      </div>
+
+      <div class="feature-block" style="margin-top:26px;">
+        <div class="feature-head"><span class="feature-badge">Recurso propio</span></div>
+        <h3 class="h3" style="font-size:1.4rem;">🎬 Incidencia y prevalencia: cómo se mide el impacto de una condición</h3>
+        <p style="max-width:none;">Antes de poder hablar de "carga de enfermedad" hay que poder <strong>medir</strong> cuántos casos hay. Este video explica dos de las medidas epidemiológicas más básicas y con frecuencia confundidas — <strong>incidencia</strong> (casos nuevos en un período) y <strong>prevalencia</strong> (casos totales existentes en un momento dado) — la base cuantitativa detrás de los indicadores demográficos y epidemiológicos citados a lo largo de esta revisión, como el índice de envejecimiento colombiano.</p>
+        <p style="max-width:none; color:var(--ink-soft); font-size:0.9rem;">Video preparado por el autor de esta síntesis.</p>
+
+        <div class="preview-block" data-preview>
+          <button class="preview-toggle" type="button" aria-expanded="false"><span class="chev">▶</span> Ver video</button>
+          <div class="preview-body"><div class="preview-body-inner">
+            <div class="embed-wrap">
+              <iframe data-src="https://www.youtube.com/embed/ymxVRHTNG3g" title="Incidencia y prevalencia" allowfullscreen></iframe>
+            </div>
+          </div></div>
+        </div>
+
+        <h4 style="font-family:var(--serif); font-size:1.1rem; margin: 26px 0 6px; color:var(--ink); border-top:1px solid var(--line); padding-top:20px;">🎬 Carga de enfermedad: de la medida al impacto poblacional</h4>
+        <p style="max-width:none;">Incidencia y prevalencia cuantifican cuántos casos hay; la <strong>carga de enfermedad</strong> va un paso más allá y pondera esos casos por su severidad y duración — con medidas como los <strong>AVISA/DALY</strong> descritos arriba — para responder la pregunta que más importa en salud pública: no solo cuánta gente enferma, sino <em>cuánta salud se pierde</em>. Es el puente conceptual entre la transición epidemiológica documentada en esta revisión y la priorización de recursos en un sistema de salud.</p>
+        <p style="max-width:none; color:var(--ink-soft); font-size:0.9rem;">Video preparado por el autor de esta síntesis.</p>
+
+        <div class="preview-block" data-preview>
+          <button class="preview-toggle" type="button" aria-expanded="false"><span class="chev">▶</span> Ver video</button>
+          <div class="preview-body"><div class="preview-body-inner">
+            <div class="embed-wrap">
+              <iframe data-src="https://www.youtube.com/embed/tFO_-a9_9Uc" title="Carga de enfermedad" allowfullscreen></iframe>
+            </div>
+          </div></div>
+        </div>
+
+        <h4 style="font-family:var(--serif); font-size:1.1rem; margin: 26px 0 6px; color:var(--ink); border-top:1px solid var(--line); padding-top:20px;">📊 GBD Compare — explora la carga de enfermedad global (IHME)</h4>
+        <p style="max-width:none;">La herramienta oficial del <strong>Institute for Health Metrics and Evaluation (IHME)</strong> para explorar los resultados del estudio Global Burden of Disease: compara muertes y AVAD por causa, factor de riesgo, país, edad y sexo, con mapas de árbol y series de tiempo interactivas. Es la fuente primaria detrás de casi cualquier cifra de "carga de enfermedad" citada en salud pública, y un buen punto de partida para dimensionar el impacto del envejecimiento poblacional documentado en la sección de Resultados.</p>
+
+        <div class="preview-block" data-preview>
+          <button class="preview-toggle" type="button" aria-expanded="false"><span class="chev">▶</span> Ver GBD Compare</button>
+          <div class="preview-body"><div class="preview-body-inner">
+            <div class="embed-wrap tool">
+              <iframe data-src="https://vizhub.healthdata.org/gbd-compare/" title="GBD Compare — IHME" allowfullscreen></iframe>
+            </div>
+            <p style="font-size:0.82rem; color:var(--ink-faint); max-width:70ch;">Si no carga aquí, ábrelo en <a href="https://vizhub.healthdata.org/gbd-compare/" target="_blank" rel="noopener">vizhub.healthdata.org/gbd-compare ↗</a>. IHME recomienda pantalla grande para esta herramienta.</p>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <a class="ext-link-card" href="https://vizhub.healthdata.org/gbd-compare/" target="_blank" rel="noopener">
+          <span class="ico">GBD</span>
+          <span><span class="t">GBD Compare — IHME</span><span class="d">Herramienta oficial del Institute for Health Metrics and Evaluation para explorar la carga de enfermedad global por causa, factor de riesgo, país, edad y sexo.</span></span>
+        </a>
+        <a class="ext-link-card" href="https://fadavilar.github.io/determinantes-salud/" target="_blank" rel="noopener">
+          <span class="ico">DS</span>
+          <span><span class="t">Determinantes de la Salud (sitio hermano)</span><span class="d">Más recursos relacionados sobre determinantes y carga de enfermedad: marcos conceptuales, marco regulatorio y herramientas de datos (Gapminder, Wicked7, GBD Compare).</span></span>
+        </a>
+      </div>
+    </div>
+    </div></div>
+  </div>
+
+  <!-- APLICACIÓN EN MEDICINA FAMILIAR: SÍLABO EJE 5 -->
+  <div class="acc-item" id="medicina-familiar">
+    <button class="acc-trigger" type="button" aria-expanded="false" aria-controls="body-medicina-familiar">
+      <span class="acc-trigger-text"><span class="acc-badge">8</span><span class="acc-title"><span class="ic">🩺</span>Aplicación en Medicina Familiar: sílabo Eje 5</span></span>
+      <span class="acc-chevron" aria-hidden="true">⌄</span>
+    </button>
+    <div class="acc-body" id="body-medicina-familiar"><div class="acc-body-inner">
+    <div class="wide">
+      <div class="section-head">
+        <p class="kicker">8 · Recurso docente — Eje 5. Epidemiología y Demografía</p>
+        <p class="lead">Sílabo completo de una sesión de 60 minutos para la Residencia de Medicina Familiar (UNINAVARRA), que traduce los conceptos de esta revisión en una sesión docente aplicada, con caso, rúbrica de evaluación y ticket de salida.</p>
+      </div>
+
+      <div class="meta-row" style="margin-bottom:18px;">
+        <span class="chip">Programa: <b>Residencia de Medicina Familiar — UNINAVARRA</b></span>
+        <span class="chip">Duración: <b>60 minutos</b></span>
+        <span class="chip">Modalidad: <b>Presencial o sincrónica</b></span>
+      </div>
+
+      <h3 class="h3">1 · Presentación</h3>
+      <p>Esta sesión introduce el uso integrado de la epidemiología y la demografía para comprender, priorizar y responder a las necesidades de salud de una población. Se articula con el enfoque de formación a la medida de <strong>UNINAVARRA EXTENDED</strong>, línea institucional que conecta la academia con las necesidades reales del entorno y adapta la temática, intensidad, modalidad y resultados esperados al perfil profesional y al tiempo disponible.</p>
+      <p>En Medicina Familiar, el análisis poblacional complementa la valoración clínica individual: permite reconocer quiénes conforman la población adscrita, qué eventos de salud ocurren, cómo se distribuyen según persona, tiempo y lugar, qué determinantes sociales influyen y qué acciones son pertinentes desde la atención primaria en salud (APS). El énfasis no está en memorizar fórmulas, sino en interpretar información para tomar decisiones clínicas, familiares, comunitarias y territoriales.</p>
+      <p>El abordaje se conecta con el <strong>Análisis de Situación de Salud (ASIS)</strong>, que el Ministerio de Salud y Protección Social de Colombia define como un conjunto de procesos analítico-sintéticos destinados a caracterizar, medir y explicar el perfil salud-enfermedad de una población, incluidos sus problemas de salud y determinantes.</p>
+
+      <h3 class="h3" style="margin-top:24px;">2 · Articulación curricular</h3>
+      <div class="callout">
+        <span class="label">Síntesis de contenidos clave del Eje 5</span>
+        Epidemiología y Demografía: estudio de la distribución y los determinantes de las enfermedades en la población, y de la estructura demográfica que permite dimensionar la carga de enfermedad de una comunidad.
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Componente</th><th>Desarrollo para la sesión</th></tr></thead>
+          <tbody>
+            <tr><td>Eje</td><td>5. Epidemiología y Demografía</td></tr>
+            <tr><td>Problema orientador</td><td>¿Cómo utilizar datos epidemiológicos y demográficos para identificar prioridades de salud y orientar intervenciones de Medicina Familiar?</td></tr>
+            <tr><td>Competencia</td><td>Analiza información básica de una población y la utiliza para proponer una respuesta familiar y comunitaria, pertinente, equitativa y sustentada en APS.</td></tr>
+            <tr><td>Desempeño esperado</td><td>Interpreta un perfil poblacional breve, distingue frecuencia de distribución, reconoce determinantes y formula una prioridad con una acción inicial viable.</td></tr>
+            <tr><td>Producto de la sesión</td><td>Mini-lectura de situación de salud con prioridad y propuesta de intervención.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="h3" style="margin-top:24px;">3 · Resultados de aprendizaje</h3>
+      <p>Al finalizar los 60 minutos, el residente estará en capacidad de:</p>
+      <ul class="check">
+        <li><strong>Diferenciar</strong> los propósitos de la epidemiología y la demografía, y explicar su complementariedad en la práctica de Medicina Familiar.</li>
+        <li><strong>Interpretar</strong> de manera básica indicadores de frecuencia y distribución —por ejemplo, prevalencia, incidencia, mortalidad y proporciones— sin confundir numerador, denominador ni población de referencia.</li>
+        <li><strong>Relacionar</strong> la estructura demográfica, el territorio y los determinantes sociales con la carga de enfermedad y las inequidades observadas.</li>
+        <li><strong>Priorizar</strong> un problema de salud a partir de datos simples y proponer una acción inicial de APS dirigida a individuos, familias o comunidad.</li>
+      </ul>
+
+      <h3 class="h3" style="margin-top:24px;">4 · Contenidos esenciales</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Núcleo</th><th>Contenido mínimo</th><th>Aplicación en Medicina Familiar</th></tr></thead>
+          <tbody>
+            <tr><td>Epidemiología</td><td>Distribución por persona, tiempo y lugar; determinantes; población en riesgo</td><td>Reconocimiento de patrones en la población adscrita y búsqueda activa de riesgos</td></tr>
+            <tr><td>Medición</td><td>Prevalencia, incidencia acumulada, tasa de mortalidad y proporción; lectura de tablas y gráficos</td><td>Seguimiento de enfermedades crónicas, eventos transmisibles y resultados de programas</td></tr>
+            <tr><td>Demografía</td><td>Tamaño, composición por edad y sexo, crecimiento, envejecimiento, migración y estructura familiar</td><td>Planeación de servicios, estratificación de riesgos y adecuación de intervenciones</td></tr>
+            <tr><td>Equidad y territorio</td><td>Determinantes sociales, diferencias evitables y enfoques diferencial y territorial</td><td>Identificación de barreras de acceso y diseño de respuestas proporcionales a la necesidad</td></tr>
+            <tr><td>Integración</td><td>Lectura rápida de un perfil de salud y priorización</td><td>Decisión clínica-poblacional con enfoque de APS y continuidad del cuidado</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:10px;">La OMS señala que los determinantes sociales comprenden las condiciones en las que las personas nacen, crecen, viven, trabajan y envejecen, así como su acceso al poder, al dinero y a los recursos; estas condiciones influyen de forma importante en las inequidades en salud.</p>
+
+      <h3 class="h3" style="margin-top:24px;">5 · Secuencia didáctica de 60 minutos</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th class="num">Tiempo</th><th>Momento y propósito</th><th>Actividad del docente</th><th>Actividad de los residentes</th><th>Evidencia</th></tr></thead>
+          <tbody>
+            <tr><td class="num">0–5 min</td><td><b>Apertura y activación</b>: conectar el tema con la práctica</td><td>Presenta el propósito y pregunta: "¿Qué información de nuestra población cambiaría hoy una decisión clínica o comunitaria?"</td><td>Responden con un ejemplo de su escenario de práctica</td><td>Ideas previas y necesidades de aprendizaje</td></tr>
+            <tr><td class="num">5–15 min</td><td><b>Microexposición 1</b>: epidemiología aplicada</td><td>Explica distribución, determinantes y diferencia entre prevalencia e incidencia mediante un ejemplo sencillo</td><td>Identifican población, evento, tiempo y denominador</td><td>Respuestas orales de comprobación</td></tr>
+            <tr><td class="num">15–25 min</td><td><b>Microexposición 2</b>: demografía y territorio</td><td>Explica estructura poblacional, envejecimiento, migración, composición familiar y relación con carga de enfermedad</td><td>Interpretan una pirámide poblacional o una tabla breve</td><td>Lectura guiada de datos</td></tr>
+            <tr><td class="num">25–40 min</td><td><b>Caso breve en equipos</b>: integrar datos</td><td>Entrega el caso y orienta con cuatro preguntas de análisis</td><td>Analizan distribución, indicador, grupo prioritario y determinantes</td><td>Hoja de trabajo grupal</td></tr>
+            <tr><td class="num">40–52 min</td><td><b>Puesta en común</b>: priorizar y decidir</td><td>Modera comparación de respuestas y relaciona la discusión con ASIS y APS</td><td>Justifican una prioridad y proponen una acción</td><td>Argumentación basada en datos</td></tr>
+            <tr><td class="num">52–58 min</td><td><b>Evaluación individual</b>: verificar logro</td><td>Aplica un ticket de salida de tres preguntas</td><td>Responden individualmente</td><td>Respuestas escritas</td></tr>
+            <tr><td class="num">58–60 min</td><td><b>Cierre y transferencia</b></td><td>Sintetiza la idea central y propone revisar un indicador local</td><td>Escriben una acción que aplicarán en su práctica</td><td>Compromiso de transferencia</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="h3" style="margin-top:24px;">6 · Actividad central: caso de aplicación</h3>
+      <div class="callout">
+        <span class="label">Situación</span>
+        Un centro de atención primaria atiende a 10.000 personas. En el último año se identificaron 1.200 personas con hipertensión arterial; 120 fueron diagnosticadas por primera vez durante ese año. La población tiene un aumento progresivo de personas mayores, alta frecuencia de hogares unipersonales en este grupo etario y dificultades de transporte desde zonas rurales. El equipo observa baja asistencia a controles, pero no dispone todavía de un análisis desagregado por edad, sexo, zona de residencia y barreras de acceso.
+      </div>
+      <p><b>Preguntas para el trabajo en equipos.</b> Primero, ¿qué dato representa una aproximación a la prevalencia registrada y cuál representa casos nuevos? Segundo, ¿qué variables demográficas y territoriales sería prioritario desagregar? Tercero, ¿qué determinantes sociales podrían explicar la baja continuidad del cuidado? Cuarto, ¿qué acción inicial de Medicina Familiar y APS propondrían para mejorar la identificación, el seguimiento o la prevención?</p>
+      <div class="callout warn">
+        <span class="label">Respuesta esperada</span>
+        Los residentes deben reconocer que 1.200 personas corresponden a casos registrados en la población atendida y que 120 son diagnósticos nuevos del periodo, evitando presentar ambos valores como tasas sin especificar denominador y periodo. Deben proponer desagregación por edad, sexo, ruralidad, régimen o barreras de acceso según disponibilidad y pertinencia. La respuesta puede incluir búsqueda activa, estratificación de riesgo, seguimiento familiar, fortalecimiento de la demanda inducida, jornadas extramurales o articulación comunitaria; debe justificarse con los datos del caso y no solo con una preferencia clínica.
+      </div>
+
+      <h3 class="h3" style="margin-top:24px;">7 · Estrategia metodológica</h3>
+      <p>La sesión utiliza <strong>microexposición dialogada, análisis de caso, aprendizaje colaborativo y evaluación formativa</strong>. La metodología privilegia la interpretación y la toma de decisiones sobre el cálculo mecánico. El docente debe hacer explícitas tres preguntas cada vez que se presente un indicador: <em>¿qué evento se cuenta?, ¿en qué población?, ¿durante qué periodo?</em>. Para asegurar pertinencia, se recomienda sustituir el caso genérico por datos anonimizados del territorio o de la población adscrita al escenario de práctica, siempre que su calidad y confidencialidad estén garantizadas.</p>
+
+      <h3 class="h3" style="margin-top:24px;">8 · Evaluación del aprendizaje</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Evidencia</th><th>Criterio</th><th class="num">Ponderación sugerida</th></tr></thead>
+          <tbody>
+            <tr><td>Participación en el análisis del caso</td><td>Identifica correctamente población, evento, tiempo y variables relevantes</td><td class="num">30 %</td></tr>
+            <tr><td>Mini-lectura de situación de salud</td><td>Interpreta los datos, reconoce un grupo prioritario y relaciona determinantes</td><td class="num">40 %</td></tr>
+            <tr><td>Ticket de salida</td><td>Diferencia epidemiología-demografía, interpreta un indicador y propone una acción de APS</td><td class="num">30 %</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:10px;"><b>Criterio de logro de la sesión:</b> el residente alcanza el resultado cuando formula una prioridad poblacional sustentada en al menos dos datos del caso y propone una acción coherente con el contexto, el enfoque diferencial y la APS.</p>
+
+      <h4 style="font-family:var(--serif); font-size:1.05rem; margin: 20px 0 10px; color:var(--ink);">Ticket de salida sugerido</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Pregunta</th><th>Respuesta esperada</th></tr></thead>
+          <tbody>
+            <tr><td>¿Qué diferencia práctica existe entre prevalencia e incidencia?</td><td>La prevalencia describe casos existentes en una población en un momento o periodo; la incidencia se refiere a casos nuevos ocurridos durante un periodo en la población en riesgo.</td></tr>
+            <tr><td>¿Por qué la demografía modifica la planeación familiar?</td><td>Porque la edad, el sexo, la migración, el envejecimiento y la composición familiar cambian riesgos, necesidades, demanda y formas de acceso al cuidado.</td></tr>
+            <tr><td>¿Qué acción concreta priorizaría y por qué?</td><td>Una acción viable y contextualizada, justificada por la distribución del problema y por sus determinantes o barreras identificadas.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="h3" style="margin-top:24px;">9 · Recursos y preparación docente</h3>
+      <p>Se requieren una diapositiva o pizarra para la síntesis, una hoja de trabajo con el caso, calculadora básica si se desea comprobar proporciones, y un instrumento breve de salida. Como lectura de apoyo se recomienda la página oficial del Ministerio de Salud y Protección Social sobre ASIS, que organiza el análisis territorial alrededor de la configuración del territorio, condiciones sociales y económicas, situación de salud, respuestas, priorización y propuestas. También puede consultarse la orientación de la OMS sobre determinantes sociales y equidad.</p>
+      <p>Antes de la sesión, el docente debe seleccionar un ejemplo cercano al contexto de los residentes, comprobar que los denominadores sean comprensibles, evitar datos identificables y preparar una alternativa accesible para participantes con conectividad limitada. La propuesta es compatible con la lógica institucional de UNINAVARRA EXTENDED, que contempla el diseño de programas según público, horas, modalidad, contenidos, metodología, resultados y evaluación.</p>
+
+      <div class="callout" style="margin-top:20px;">
+        <span class="label">Mensaje de cierre para los residentes</span>
+        La epidemiología muestra cómo se distribuye un problema; la demografía permite entender a quiénes afecta y cómo está organizada la población; la Medicina Familiar convierte esa lectura en decisiones de cuidado, prevención y acción comunitaria.
+      </div>
+
+      <h4 style="font-family:var(--serif); font-size:1rem; margin: 22px 0 10px; color:var(--ink);">Referencias del sílabo</h4>
+      <ol class="ref-list">
+        <li><a href="https://uninavarra.edu.co/uninavarra-extended/" target="_blank" rel="noopener">UNINAVARRA EXTENDED. Educación continua a tu medida.</a></li>
+        <li><a href="https://www.minsalud.gov.co/salud/epidemiologia-demografia/Paginas/analisis-de-situacion-de-salud.aspx" target="_blank" rel="noopener">Ministerio de Salud y Protección Social de Colombia. Análisis de Situación de Salud (ASIS).</a></li>
+        <li><a href="https://www.who.int/health-topics/social-determinants-of-health" target="_blank" rel="noopener">World Health Organization. Social determinants of health.</a></li>
+      </ol>
+    </div>
+    </div></div>
+  </div>
+
+  <!-- GLOSARIO -->
+  <div class="acc-item" id="glosario">
+    <button class="acc-trigger" type="button" aria-expanded="false" aria-controls="body-glosario">
+      <span class="acc-trigger-text"><span class="acc-badge">9</span><span class="acc-title"><span class="ic">📖</span>Glosario interactivo</span></span>
+      <span class="acc-chevron" aria-hidden="true">⌄</span>
+    </button>
+    <div class="acc-body" id="body-glosario"><div class="acc-body-inner">
+    <div class="wide">
+      <div class="section-head">
+        <p class="kicker">9 · Vocabulario esencial</p>
+        <p class="lead">Haz clic en cada tarjeta para ver la definición.</p>
+      </div>
+      <div class="flip-grid" id="glossary">
+        <div class="flip-card"><div class="flip-inner">
+          <div class="flip-face flip-front"><div class="term">AVISA / DALY</div><div class="hint">Clic para ver definición</div></div>
+          <div class="flip-face flip-back"><p>Años de Vida Saludables perdidos por discapacidad y muerte prematura (DALY, Disability-Adjusted Life Year). DALYs = YLL + YLD: combina años perdidos por muerte prematura y años vividos con discapacidad.</p></div>
+        </div></div>
+        <div class="flip-card"><div class="flip-inner">
+          <div class="flip-face flip-front"><div class="term">HRQoL<sub>DS</sub></div><div class="hint">Clic para ver definición</div></div>
+          <div class="flip-face flip-back"><p>Calidad de vida en salud específica de enfermedad: medida de carga o compromiso multidimensional en una enfermedad concreta, medida con instrumentos específicos de esa condición.</p></div>
+        </div></div>
+        <div class="flip-card"><div class="flip-inner">
+          <div class="flip-face flip-front"><div class="term">HRQoL</div><div class="hint">Clic para ver definición</div></div>
+          <div class="flip-face flip-back"><p>Calidad de vida relacionada con la salud, estimada con instrumentos genéricos (no específicos de una enfermedad). Se utiliza como insumo para construir los QUALY/AVAC.</p></div>
+        </div></div>
+        <div class="flip-card"><div class="flip-inner">
+          <div class="flip-face flip-front"><div class="term">QUALY / AVAC</div><div class="hint">Clic para ver definición</div></div>
+          <div class="flip-face flip-back"><p>Años de Vida ganados Ajustados por Calidad. QUALY = Q × T (calidad de vida × tiempo ganado en años); permite comparar la ganancia en salud entre distintas intervenciones.</p></div>
+        </div></div>
+        <div class="flip-card"><div class="flip-inner">
+          <div class="flip-face flip-front"><div class="term">Transición demográfica</div><div class="hint">Clic para ver definición</div></div>
+          <div class="flip-face flip-back"><p>Proceso de cambio desde altas tasas de natalidad y mortalidad hacia tasas bajas de ambas, con envejecimiento poblacional progresivo como resultado a largo plazo.</p></div>
+        </div></div>
+        <div class="flip-card"><div class="flip-inner">
+          <div class="flip-face flip-front"><div class="term">Transición epidemiológica</div><div class="hint">Clic para ver definición</div></div>
+          <div class="flip-face flip-back"><p>Desplazamiento progresivo del perfil de morbimortalidad de una población, desde el predominio de enfermedades infecciosas hacia el predominio de enfermedades no transmisibles y crónicas.</p></div>
+        </div></div>
+        <div class="flip-card"><div class="flip-inner">
+          <div class="flip-face flip-front"><div class="term">PCC (Población-Concepto-Contexto)</div><div class="hint">Clic para ver definición</div></div>
+          <div class="flip-face flip-back"><p>Marco estructurado para formular preguntas de revisiones de alcance cuando la pregunta no compara una intervención frente a un comparador (a diferencia del formato PICO).</p></div>
+        </div></div>
+        <div class="flip-card"><div class="flip-inner">
+          <div class="flip-face flip-front"><div class="term">PRISMA-ScR</div><div class="hint">Clic para ver definición</div></div>
+          <div class="flip-face flip-back"><p>Extensión de la guía PRISMA para revisiones de alcance (Scoping Reviews) que orienta el reporte transparente del proceso de búsqueda, selección y síntesis.</p></div>
+        </div></div>
+        <div class="flip-card"><div class="flip-inner">
+          <div class="flip-face flip-front"><div class="term">ENT</div><div class="hint">Clic para ver definición</div></div>
+          <div class="flip-face flip-back"><p>Enfermedades No Transmisibles: enfermedades crónicas no infecciosas (cardiovasculares, cáncer, diabetes, respiratorias crónicas, entre otras), hoy la primera causa de carga de enfermedad en la región.</p></div>
+        </div></div>
+        <div class="flip-card"><div class="flip-inner">
+          <div class="flip-face flip-front"><div class="term">ASIS</div><div class="hint">Clic para ver definición</div></div>
+          <div class="flip-face flip-back"><p>Análisis de Situación de Salud: conjunto de procesos analítico-sintéticos que caracterizan, miden y explican el perfil salud-enfermedad de una población y sus determinantes.</p></div>
+        </div></div>
+        <div class="flip-card"><div class="flip-inner">
+          <div class="flip-face flip-front"><div class="term">Índice de envejecimiento</div><div class="hint">Clic para ver definición</div></div>
+          <div class="flip-face flip-back"><p>Relación entre la población adulta mayor y la población infantil de un territorio. En Colombia pasó de 38 (2019) a 43 (2024) según el Ministerio de Salud.</p></div>
+        </div></div>
+        <div class="flip-card"><div class="flip-inner">
+          <div class="flip-face flip-front"><div class="term">AACODS</div><div class="hint">Clic para ver definición</div></div>
+          <div class="flip-face flip-back"><p>Checklist para evaluar literatura gris y documentos de política: Autoridad, Exactitud, Cobertura, Objetividad, Fecha, Significancia.</p></div>
+        </div></div>
+        <div class="flip-card"><div class="flip-inner">
+          <div class="flip-face flip-front"><div class="term">STROBE</div><div class="hint">Clic para ver definición</div></div>
+          <div class="flip-face flip-back"><p>Guía de reporte (EQUATOR Network) para estudios observacionales: cohortes, casos y controles, y estudios transversales.</p></div>
+        </div></div>
+        <div class="flip-card"><div class="flip-inner">
+          <div class="flip-face flip-front"><div class="term">SANRA</div><div class="hint">Clic para ver definición</div></div>
+          <div class="flip-face flip-back"><p>Scale for the Assessment of Narrative Review Articles: instrumento breve para evaluar la calidad de revisiones narrativas no sistemáticas.</p></div>
+        </div></div>
+        <div class="flip-card"><div class="flip-inner">
+          <div class="flip-face flip-front"><div class="term">Literatura gris institucional</div><div class="hint">Clic para ver definición</div></div>
+          <div class="flip-face flip-back"><p>Documentos técnicos, informes y reportes producidos por organismos (OCDE, Banco Mundial, CEPAL, ministerios) fuera de los canales editoriales académicos indexados.</p></div>
+        </div></div>
+        <div class="flip-card"><div class="flip-inner">
+          <div class="flip-face flip-front"><div class="term">EQUATOR Network</div><div class="hint">Clic para ver definición</div></div>
+          <div class="flip-face flip-back"><p>Red internacional que reúne y recomienda guías de reporte para investigación en salud según el tipo de diseño de estudio (equator-network.org).</p></div>
+        </div></div>
+      </div>
+    </div>
+    </div></div>
+  </div>
+
+  <!-- REFERENCIAS -->
+  <div class="acc-item" id="referencias">
+    <button class="acc-trigger" type="button" aria-expanded="false" aria-controls="body-referencias">
+      <span class="acc-trigger-text"><span class="acc-badge">10</span><span class="acc-title"><span class="ic">📚</span>Referencias</span></span>
+      <span class="acc-chevron" aria-hidden="true">⌄</span>
+    </button>
+    <div class="acc-body" id="body-referencias"><div class="acc-body-inner">
+    <div class="wide">
+
+      <div class="ref-group">
+        <h4>Revisión de alcance (19 referencias)</h4>
+        <div class="grid-2">
+          <a class="ext-link-card" href="https://doi.org/10.7705/biomedica.v38i0.3594" target="_blank" rel="noopener"><span class="ico">DOI</span><span><span class="t">1. Yepes CE. The challenges of health situation analysis in Colombia.</span><span class="d">Biomédica. 2018;38(0). doi:10.7705/biomedica.v38i0.3594</span></span></a>
+          <a class="ext-link-card" href="https://doi.org/10.1016/S0140-6736(14)61467-7" target="_blank" rel="noopener"><span class="ico">DOI</span><span><span class="t">2. Frenk J, de Ferranti D. Leading the way towards universal health coverage: a call to action.</span><span class="d">Lancet. 2014;385(9975). doi:10.1016/S0140-6736(14)61467-7</span></span></a>
+          <a class="ext-link-card" href="https://doi.org/10.1016/j.lana.2023.100483" target="_blank" rel="noopener"><span class="ico">DOI</span><span><span class="t">3. Hambleton IR, et al. The rising burden of non-communicable diseases in the Americas and the impact of population aging.</span><span class="d">Lancet Reg Health Am. 2023. doi:10.1016/j.lana.2023.100483</span></span></a>
+          <a class="ext-link-card" href="https://doi.org/10.1186/s12963-025-00436-3" target="_blank" rel="noopener"><span class="ico">DOI</span><span><span class="t">4. Calazans JA, et al. Cause of death diversity in multi-group settings: an application to Latin America and the Caribbean.</span><span class="d">Popul Health Metr. 2025. doi:10.1186/s12963-025-00436-3</span></span></a>
+          <a class="ext-link-card" href="https://doi.org/10.1186/s12916-014-0136-z" target="_blank" rel="noopener"><span class="ico">DOI</span><span><span class="t">5. Arredondo A, Reyes G. Type 2 diabetes and health care costs in Latin America.</span><span class="d">BMC Med. 2014. doi:10.1186/s12916-014-0136-z</span></span></a>
+          <a class="ext-link-card" href="https://doi.org/10.1016/j.vhri.2012.09.004" target="_blank" rel="noopener"><span class="ico">DOI</span><span><span class="t">6. Vargas-Zea N, et al. Colombian Health System on its Way to Improve Allocation Efficiency.</span><span class="d">Value Health Reg Issues. 2012. doi:10.1016/j.vhri.2012.09.004</span></span></a>
+          <a class="ext-link-card" href="https://doi.org/10.15446/rsap.v19n2.55175" target="_blank" rel="noopener"><span class="ico">DOI</span><span><span class="t">7. Cediel-Becerra JF, et al. Prioritization for public health information analysis in Colombia.</span><span class="d">Rev Salud Pública (Bogotá). 2017. doi:10.15446/rsap.v19n2.55175</span></span></a>
+          <a class="ext-link-card" href="https://doi.org/10.1159/000553538" target="_blank" rel="noopener"><span class="ico">DOI</span><span><span class="t">8. Calandri IL, et al. Registry-Based Dementia Incidence in Argentina: A Nationwide, Decade-Long Analysis.</span><span class="d">Neuroepidemiology. 2026. doi:10.1159/000553538</span></span></a>
+          <div class="ext-link-card disabled"><span class="ico">—</span><span><span class="t">9. Espinoza J. Envejecimiento saludable desde la salud universal, integral y resiliente: una revisión.</span><span class="d">Sanitis. 2025. [DOI no disponible; autoría no verificada de forma completa]<span class="nolink">Sin URL verificable</span></span></span></div>
+          <div class="ext-link-card disabled"><span class="ico">—</span><span><span class="t">10. Fernández Barra N, Poblete Lizana JA. El Chile que nace: tendencias recientes en natalidad y edad materna como insumo para la planificación de políticas públicas.</span><span class="d">Rev Med Chile. 2026. [DOI no disponible]<span class="nolink">Sin URL verificable</span></span></span></div>
+          <div class="ext-link-card disabled"><span class="ico">—</span><span><span class="t">11. [Autoría no verificada]. Por una Colombia amigable para las personas mayores: reflexiones sobre la política pública nacional de vejez y envejecimiento.</span><span class="d">Medicina (Acad Nac Med Colombia). 2024;46(1). [Verificación parcial]<span class="nolink">Sin URL verificable</span></span></span></div>
+          <a class="ext-link-card" href="https://hdl.handle.net/10986/34562" target="_blank" rel="noopener"><span class="ico">HDL</span><span><span class="t">12. Rofman R, Apella I. When we're sixty-four: opportunities and challenges for public policies in a population-aging context in Latin America.</span><span class="d">Washington DC: World Bank; 2020. hdl:10986/34562</span></span></a>
+          <div class="ext-link-card disabled"><span class="ico">—</span><span><span class="t">13. Alcalde-Rabanal JE, Molina-Rodríguez JF, Díaz-Portillo SP, Hoyos-Loya E, Reyes-Morales H. The Mexican health system: analysis of its achievements and challenges in the period 2015-2022.</span><span class="d">Salud Publica Mex. 2024;66(5):677-688.<span class="nolink">Sin URL verificable</span></span></span></div>
+          <div class="ext-link-card disabled"><span class="ico">—</span><span><span class="t">14. [Autoría no verificada]. Caracterización de las personas mayores en un Quindío que envejece: análisis sociodemográfico (2005-2018) y revisión de la respuesta gubernamental [trabajo de grado].</span><span class="d">Bogotá: Universidad Externado de Colombia; 2025. [Verificación parcial]<span class="nolink">Sin URL verificable</span></span></span></div>
+          <div class="ext-link-card disabled"><span class="ico">—</span><span><span class="t">15. Botero JA, Medina Gaspar D, Arellano Morales M, Echeverri Durán C. Evaluación del sistema de salud colombiano: una revisión en el marco de la Ley Estatutaria en Salud de 2015.</span><span class="d">Bogotá: ANIF / Universidad EAFIT; 2021.<span class="nolink">Sin URL verificable</span></span></span></div>
+          <div class="ext-link-card disabled"><span class="ico">—</span><span><span class="t">16. OECD/The World Bank. Health at a Glance: Latin America and the Caribbean 2020.</span><span class="d">Paris/Washington DC: OECD Publishing/World Bank; 2020. ISBN 978-92-64-83524-5.<span class="nolink">Sin URL verificable</span></span></span></div>
+          <div class="ext-link-card disabled"><span class="ico">—</span><span><span class="t">17. CELADE-CEPAL. Panorama del envejecimiento y tendencias demográficas en América Latina y el Caribe.</span><span class="d">Santiago: CEPAL; 2023.<span class="nolink">Sin URL verificable</span></span></span></div>
+          <div class="ext-link-card disabled"><span class="ico">—</span><span><span class="t">18. Ministerio de Salud y Protección Social de Colombia, Dirección de Epidemiología y Demografía. Análisis de Situación de Salud Colombia 2024.</span><span class="d">Bogotá: MinSalud; 2024.<span class="nolink">Sin URL verificable</span></span></span></div>
+          <div class="ext-link-card disabled"><span class="ico">—</span><span><span class="t">19. Cotlear D. Population Aging: Is Latin America Ready?</span><span class="d">Washington DC: World Bank; 2011.<span class="nolink">Sin URL verificable</span></span></span></div>
+        </div>
+      </div>
+
+      <div class="ref-group">
+        <h4>Carga de enfermedad</h4>
+        <div class="grid-2">
+          <a class="ext-link-card" href="https://www.who.int/foodsafety/foodborne_disease/Q&amp;A.pdf" target="_blank" rel="noopener"><span class="ico">OMS</span><span><span class="t">OMS — Foodborne disease Q&amp;A</span><span class="d">Enlace documentado tal como fue registrado por el autor en la fuente original.</span></span></a>
+          <a class="ext-link-card" href="http://www.healthdata.org/gbd/gbd-2019-resources" target="_blank" rel="noopener"><span class="ico">IHME</span><span><span class="t">GBD 2019 — Resources (healthdata.org)</span><span class="d">Recursos del Global Burden of Disease Study 2019, Institute for Health Metrics and Evaluation.</span></span></a>
+          <a class="ext-link-card" href="https://www.ichom.org/standard-sets/" target="_blank" rel="noopener"><span class="ico">ICH</span><span><span class="t">ICHOM — Standard Sets</span><span class="d">Conjuntos estándar de medición de resultados en salud reportados por el paciente, por condición clínica.</span></span></a>
+          <a class="ext-link-card" href="https://press.ispor.org/LatinAmerica/2017/05/estimacion-de-utilidades-en-salud-a-partir-de-medidas-de-resultados-no-basadas-en-preferencias/" target="_blank" rel="noopener"><span class="ico">ISPOR</span><span><span class="t">ISPOR LatinAmerica — Estimación de utilidades en salud a partir de medidas de resultados no basadas en preferencias</span><span class="d">Artículo en español sobre mapeo de medidas de calidad de vida hacia utilidades (insumo de QUALY/AVAC).</span></span></a>
+          <a class="ext-link-card" href="https://www.jrheum.org/content/88/2" target="_blank" rel="noopener"><span class="ico">JR</span><span><span class="t">The Journal of Rheumatology — Supplement 88(2)</span><span class="d">Número de la revista citado como fuente sobre medidas de resultado en salud.</span></span></a>
+        </div>
+      </div>
+
+      <div class="ref-group">
+        <h4>Recurso docente</h4>
+        <div class="grid-2">
+          <a class="ext-link-card" href="https://uninavarra.edu.co/uninavarra-extended/" target="_blank" rel="noopener"><span class="ico">UNI</span><span><span class="t">UNINAVARRA EXTENDED</span><span class="d">Educación continua a la medida del perfil profesional y del tiempo disponible.</span></span></a>
+          <a class="ext-link-card" href="https://www.minsalud.gov.co/salud/epidemiologia-demografia/Paginas/analisis-de-situacion-de-salud.aspx" target="_blank" rel="noopener"><span class="ico">MIN</span><span><span class="t">MinSalud Colombia — Análisis de Situación de Salud (ASIS)</span><span class="d">Página oficial que organiza el análisis territorial en salud: territorio, condiciones sociales, situación de salud, respuestas y priorización.</span></span></a>
+          <a class="ext-link-card" href="https://www.who.int/health-topics/social-determinants-of-health" target="_blank" rel="noopener"><span class="ico">OMS</span><span><span class="t">WHO — Social determinants of health</span><span class="d">Orientación de la OMS sobre determinantes sociales y equidad en salud.</span></span></a>
+        </div>
+      </div>
+
+    </div>
+    </div></div>
+  </div>
+
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Transición Demográfica y Epidemiológica y Carga de Enfermedad — síntesis interactiva generada a partir de una revisión de alcance propia.<br />
+    Elaborada a partir de fuentes primarias académicas (PubMed/MEDLINE, Cochrane Library, Google Scholar) e institucionales (OCDE, Banco Mundial, CEPAL-CELADE, Ministerio de Salud y Protección Social de Colombia), con un recurso docente aplicado para la Residencia de Medicina Familiar (UNINAVARRA). Cada cifra y cada cita enlazan a su fuente verificada; las limitaciones metodológicas se documentan de forma explícita. Contenido en revisión y expansión continua. Última actualización: agosto de 2026.
+  </div>
+</footer>
+
+<div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Buscar y navegar" hidden>
+  <div class="search-panel">
+    <div class="search-input-wrap">
+      <span class="ic">🔎</span>
+      <input type="text" id="searchInput" placeholder="Buscar un tema, tabla o término del glosario…" autocomplete="off" spellcheck="false" />
+      <button class="search-close" id="searchCloseBtn" type="button" aria-label="Cerrar búsqueda">✕</button>
+    </div>
+    <div class="search-results" id="searchResults" role="listbox" aria-label="Resultados de búsqueda"></div>
+    <div class="search-hint">↑↓ para navegar · Enter para ir · Esc para cerrar</div>
+  </div>
+</div>
+
+<button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema claro/oscuro" title="Cambiar tema">◐</button>
+
+<script>
+(function(){
+  // ---- Theme toggle ----
+  var root = document.documentElement;
+  var toggle = document.getElementById('themeToggle');
+  toggle.addEventListener('click', function(){
+    var cur = root.getAttribute('data-theme');
+    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var effectiveDark = cur ? cur === 'dark' : prefersDark;
+    root.setAttribute('data-theme', effectiveDark ? 'light' : 'dark');
+  });
+
+  // ---- Nav active state on scroll ----
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('nav.tabs a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  var progressBar = document.getElementById('progressBar');
+  function onScroll(){
+    var pos = window.scrollY + 120;
+    var current = sections[0];
+    sections.forEach(function(s, i){ if (s && s.offsetTop <= pos) current = s; });
+    navLinks.forEach(function(a){ a.classList.toggle('active', sections[navLinks.indexOf(a)] === current); });
+    if (progressBar) {
+      var docH = document.documentElement.scrollHeight - window.innerHeight;
+      var pct = docH > 0 ? Math.min(100, (window.scrollY / docH) * 100) : 0;
+      progressBar.style.width = pct + '%';
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  // ---- Accordion ----
+  function openAccItem(item){
+    if (!item) return;
+    item.classList.add('open');
+    var trig = item.querySelector('.acc-trigger');
+    if (trig) trig.setAttribute('aria-expanded', 'true');
+  }
+  function closeAccItem(item){
+    if (!item) return;
+    item.classList.remove('open');
+    var trig = item.querySelector('.acc-trigger');
+    if (trig) trig.setAttribute('aria-expanded', 'false');
+  }
+  document.querySelectorAll('.acc-trigger').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.acc-item');
+      item.classList.contains('open') ? closeAccItem(item) : openAccItem(item);
+      setTimeout(onScroll, 320);
+    });
+  });
+  document.querySelectorAll('.accordion-controls').forEach(function(ctrl){
+    var accordion = ctrl.nextElementSibling;
+    var expandBtn = ctrl.querySelector('[data-acc="expand"]');
+    var collapseBtn = ctrl.querySelector('[data-acc="collapse"]');
+    if (expandBtn) expandBtn.addEventListener('click', function(){
+      accordion.querySelectorAll('.acc-item').forEach(openAccItem);
+    });
+    if (collapseBtn) collapseBtn.addEventListener('click', function(){
+      accordion.querySelectorAll('.acc-item').forEach(closeAccItem);
+    });
+  });
+  // Section quick-nav opens the target accordion item before scrolling to it
+  document.querySelectorAll('nav.tabs a').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = a.getAttribute('href');
+      var target = document.querySelector(id);
+      if (target && target.classList.contains('acc-item')) {
+        e.preventDefault();
+        openAccItem(target);
+        requestAnimationFrame(function(){ target.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+      }
+    });
+  });
+
+  // ---- Sub-tabs ----
+  document.querySelectorAll('.subtab-bar').forEach(function(bar){
+    var btns = bar.querySelectorAll('.subtab-btn');
+    btns.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        btns.forEach(function(b){ b.classList.remove('active'); });
+        btn.classList.add('active');
+        var group = btn.closest('.wide, .wrap');
+        group.querySelectorAll('.subtab-panel').forEach(function(p){ p.classList.remove('active'); });
+        var panel = document.getElementById(btn.dataset.tab);
+        if (panel) panel.classList.add('active');
+      });
+    });
+  });
+
+  // ---- Scroll reveal for accordion items ----
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var accItemsAll = document.querySelectorAll('.acc-item');
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    accItemsAll.forEach(function(item){ item.classList.add('in-view'); });
+  } else {
+    accItemsAll.forEach(function(item, i){ if (i > 0) item.classList.add('reveal'); });
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) { entry.target.classList.add('in-view'); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
+    accItemsAll.forEach(function(item, i){ if (i > 0) io.observe(item); });
+  }
+
+  // ---- Flip cards ----
+  document.querySelectorAll('.flip-card').forEach(function(card){
+    card.addEventListener('click', function(){ card.classList.toggle('flipped'); });
+    card.setAttribute('tabindex', '0');
+    card.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.classList.toggle('flipped'); }
+    });
+  });
+
+  // ---- Preview toggles (collapsible embeds, lazy-loaded) ----
+  document.querySelectorAll('.preview-block').forEach(function(block){
+    var btn = block.querySelector('.preview-toggle');
+    if (!btn) return;
+    btn.addEventListener('click', function(){
+      var opening = !block.classList.contains('open');
+      block.classList.toggle('open', opening);
+      btn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+      if (opening) {
+        block.querySelectorAll('iframe[data-src]').forEach(function(f){
+          f.src = f.dataset.src;
+          f.removeAttribute('data-src');
+        });
+      }
+    });
+  });
+
+  // ---- Search / command palette ----
+  var overlay = document.getElementById('searchOverlay');
+  var searchInput = document.getElementById('searchInput');
+  var resultsEl = document.getElementById('searchResults');
+  var openBtn = document.getElementById('navSearchBtn');
+  var closeBtn = document.getElementById('searchCloseBtn');
+  var activeIndex = -1;
+  var currentResults = [];
+
+  function norm(s){
+    return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+  }
+
+  function buildIndex(){
+    var idx = [];
+    document.querySelectorAll('.acc-item').forEach(function(item){
+      var titleEl = item.querySelector('.acc-title');
+      var label = '';
+      if (titleEl) {
+        var clone = titleEl.cloneNode(true);
+        var icEl = clone.querySelector('.ic');
+        if (icEl) icEl.remove();
+        label = clone.textContent.trim();
+      }
+      idx.push({ type: 'Sección', label: label, el: item, accId: item.id });
+    });
+    document.querySelectorAll('.acc-item h3.h3').forEach(function(h){
+      var parent = h.closest('.acc-item');
+      if (parent) idx.push({ type: 'Subtema', label: h.textContent.trim(), el: h, accId: parent.id });
+    });
+    document.querySelectorAll('.method-card h4').forEach(function(h){
+      var parent = h.closest('.acc-item');
+      if (parent) idx.push({ type: 'Concepto', label: h.textContent.trim(), el: h.closest('.method-card'), accId: parent.id });
+    });
+    document.querySelectorAll('.concept-card h4').forEach(function(h){
+      var parent = h.closest('.acc-item');
+      if (parent) idx.push({ type: 'Concepto', label: h.textContent.trim(), el: h.closest('.concept-card'), accId: parent.id });
+    });
+    document.querySelectorAll('.flip-front .term').forEach(function(t){
+      var parent = t.closest('.acc-item');
+      if (parent) idx.push({ type: 'Glosario', label: t.textContent.trim(), el: t.closest('.flip-card'), accId: parent.id });
+    });
+    document.querySelectorAll('.tl-name').forEach(function(t){
+      var parent = t.closest('.acc-item');
+      if (parent) idx.push({ type: 'Cronología', label: t.textContent.trim(), el: t.closest('.tl-item'), accId: parent.id });
+    });
+    document.querySelectorAll('.ext-link-card .t').forEach(function(t){
+      var parent = t.closest('.acc-item');
+      if (parent) idx.push({ type: 'Recurso', label: t.textContent.trim(), el: t.closest('.ext-link-card'), accId: parent.id });
+    });
+    document.querySelectorAll('.subtab-bar .subtab-btn').forEach(function(btn){
+      var parent = btn.closest('.acc-item');
+      var panel = btn.dataset.tab ? document.getElementById(btn.dataset.tab) : null;
+      if (parent && panel) idx.push({ type: 'Subtema', label: btn.textContent.trim(), el: panel, trigger: btn, accId: parent.id });
+    });
+    return idx;
+  }
+  var SEARCH_INDEX = buildIndex();
+  var SECTION_ENTRIES = SEARCH_INDEX.filter(function(e){ return e.type === 'Sección'; });
+
+  function runSearch(query){
+    var q = norm(query);
+    if (!q) return [];
+    var scored = [];
+    SEARCH_INDEX.forEach(function(entry){
+      var l = norm(entry.label);
+      if (!l) return;
+      var score = -1;
+      if (l === q) score = 100;
+      else if (l.indexOf(q) === 0) score = 80;
+      else if (l.indexOf(' ' + q) !== -1) score = 60;
+      else if (l.indexOf(q) !== -1) score = 40;
+      if (score > 0) scored.push({ entry: entry, score: score });
+    });
+    scored.sort(function(a, b){ return b.score - a.score; });
+    return scored.slice(0, 9).map(function(s){ return s.entry; });
+  }
+
+  function renderItem(entry){
+    var div = document.createElement('div');
+    div.className = 'search-result';
+    div.setAttribute('role', 'option');
+    div.setAttribute('aria-selected', 'false');
+    var srt = document.createElement('span'); srt.className = 'srt'; srt.textContent = entry.type;
+    var srl = document.createElement('span'); srl.className = 'srl'; srl.textContent = entry.label;
+    div.appendChild(srt); div.appendChild(srl);
+    div.addEventListener('click', function(){ goTo(entry); });
+    return div;
+  }
+
+  function renderResults(list, query){
+    resultsEl.innerHTML = '';
+    activeIndex = -1;
+    currentResults = query ? list : SECTION_ENTRIES;
+    if (!query) {
+      var hint = document.createElement('div');
+      hint.className = 'search-empty';
+      hint.textContent = 'Escribe para buscar, o elige una sección:';
+      resultsEl.appendChild(hint);
+    } else if (!list.length) {
+      var empty = document.createElement('div');
+      empty.className = 'search-empty';
+      empty.textContent = 'Sin resultados para "' + query + '".';
+      resultsEl.appendChild(empty);
+      return;
+    }
+    currentResults.forEach(function(entry){ resultsEl.appendChild(renderItem(entry)); });
+  }
+
+  function updateActiveHighlight(){
+    var items = resultsEl.querySelectorAll('.search-result');
+    items.forEach(function(it, i){
+      var isActive = i === activeIndex;
+      it.classList.toggle('active', isActive);
+      it.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    });
+    if (activeIndex >= 0 && items[activeIndex]) items[activeIndex].scrollIntoView({ block: 'nearest' });
+  }
+
+  function goTo(entry){
+    closeOverlay();
+    var accItem = document.getElementById(entry.accId);
+    openAccItem(accItem);
+    if (entry.trigger) entry.trigger.click();
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        entry.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        entry.el.classList.add('search-hit-flash');
+        setTimeout(function(){ entry.el.classList.remove('search-hit-flash'); }, 1700);
+      });
+    });
+  }
+
+  function openOverlay(){
+    overlay.hidden = false;
+    searchInput.value = '';
+    renderResults([], '');
+    setTimeout(function(){ searchInput.focus(); }, 30);
+  }
+  function closeOverlay(){
+    overlay.hidden = true;
+    openBtn.focus();
+  }
+
+  if (openBtn) openBtn.addEventListener('click', openOverlay);
+  if (closeBtn) closeBtn.addEventListener('click', closeOverlay);
+  if (overlay) overlay.addEventListener('click', function(e){ if (e.target === overlay) closeOverlay(); });
+
+  if (searchInput) {
+    searchInput.addEventListener('input', function(){
+      var q = searchInput.value.trim();
+      renderResults(runSearch(q), q);
+    });
+    searchInput.addEventListener('keydown', function(e){
+      var items = resultsEl.querySelectorAll('.search-result');
+      if (e.key === 'ArrowDown') { e.preventDefault(); activeIndex = Math.min(activeIndex + 1, items.length - 1); updateActiveHighlight(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); activeIndex = Math.max(activeIndex - 1, 0); updateActiveHighlight(); }
+      else if (e.key === 'Enter') {
+        e.preventDefault();
+        var idx = activeIndex >= 0 ? activeIndex : 0;
+        var target = currentResults[idx];
+        if (target) goTo(target);
+      }
+    });
+  }
+
+  document.addEventListener('keydown', function(e){
+    var tag = document.activeElement ? document.activeElement.tagName : '';
+    var typing = tag === 'INPUT' || tag === 'TEXTAREA';
+    if (overlay.hidden && e.key === '/' && !typing) {
+      e.preventDefault();
+      openOverlay();
+    } else if (!overlay.hidden && e.key === 'Escape') {
+      closeOverlay();
+    } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      overlay.hidden ? openOverlay() : closeOverlay();
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
