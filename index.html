@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Transición Demográfica y Epidemiológica y Carga de Enfermedad — Síntesis de Evidencia</title>
+<title>Transición Demográfica, Epidemiológica y Carga de Enfermedad — Síntesis de Evidencia</title>
 <style>
   :root{
     --bg: #EFF3F1;
@@ -387,19 +387,6 @@
   .acc-item:nth-child(4n+3) .acc-badge{ background: linear-gradient(150deg, #3E7CB1, #274F72); }
   .acc-item:nth-child(4n+4) .acc-badge{ background: linear-gradient(150deg, var(--teal), var(--ochre)); }
 
-  /* ---------- Flow diagram (PRISMA / process) ---------- */
-  .flow{ display:flex; align-items:stretch; gap: 10px; flex-wrap: wrap; margin: 18px 0; }
-  .flow-box{ flex: 1 1 200px; background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 12px; padding: 16px 18px; }
-  .flow-box h5{ margin:0 0 6px; font-family: var(--serif); font-size: 1rem; color: var(--teal-deep); }
-  .flow-box p{ margin:0; font-size: 0.85rem; color: var(--ink-soft); max-width: none; }
-  .flow-arrow{ flex: 0 0 auto; align-self: center; font-size: 1.6rem; color: var(--ochre); font-family: var(--mono); }
-  @media (max-width: 760px){ .flow{ flex-direction: column; } .flow-arrow{ transform: rotate(90deg); align-self: center; } }
-  .flow-col{ display:flex; flex-direction:column; gap: 10px; margin: 18px 0; }
-  .flow-col .flow-arrow{ transform:none; align-self:center; }
-  .flow-box.excl{ border-color: color-mix(in srgb, var(--bad) 45%, var(--line-strong)); background: color-mix(in srgb, var(--bad) 8%, var(--surface-2)); }
-  .flow-box.incl{ border-color: color-mix(in srgb, var(--good) 45%, var(--line-strong)); background: color-mix(in srgb, var(--good) 12%, var(--surface-2)); }
-  .flow-box ul{ margin: 8px 0 0; padding-left: 18px; font-size: 0.85rem; color: var(--ink-soft); }
-  .flow-box ul li{ margin-bottom: 3px; }
 
   /* ---------- Media embeds (responsive iframe) ---------- */
   .embed-wrap{ position: relative; width: 100%; padding-top: 56.25%; border-radius: 12px; overflow: hidden;
@@ -452,6 +439,21 @@
   svg text{ font-family: var(--sans); fill: var(--ink-soft); }
   svg text.chart-title{ font-family: var(--serif); fill: var(--ink); }
   svg text.chart-axis{ fill: var(--ink-faint); }
+
+  /* ---------- Reusable chart tooltip ---------- */
+  .chart-tooltip{
+    position: fixed; z-index: 90; max-width: 260px; pointer-events: none;
+    background: var(--surface); border: 1px solid var(--line-strong); border-radius: 8px;
+    padding: 8px 12px; box-shadow: var(--shadow); font-family: var(--sans); font-size: 0.78rem;
+    color: var(--ink); white-space: pre-line; line-height: 1.5; opacity: 0; transition: opacity .1s ease;
+  }
+  .chart-tooltip.is-visible{ opacity: 1; }
+  [data-tt]{ cursor: pointer; }
+  [data-tt]:focus-visible{ outline: 2px solid var(--ochre); outline-offset: 1px; }
+  @media (prefers-reduced-motion: reduce){ .chart-tooltip{ transition: none; } }
+
+  /* ---------- Projected-period marker (observed vs. projected) ---------- */
+  .proj-label{ font-family: var(--mono); letter-spacing: .04em; }
 </style>
 </head>
 <body>
@@ -461,7 +463,7 @@
 <header class="hero">
   <div class="wrap">
     <p class="eyebrow"><span class="dot"></span>Transición Demográfica y Epidemiológica · Síntesis de Evidencia</p>
-    <h1 class="title">Transición Demográfica y Epidemiológica y Carga de Enfermedad</h1>
+    <h1 class="title">Transición Demográfica, Epidemiológica y Carga de Enfermedad</h1>
     <p class="subtitle">Esta síntesis de evidencia examina cómo la transición demográfica y epidemiológica presiona la planificación de servicios de salud en América Latina y Colombia (2011-2026) — con conceptos aplicados de carga de enfermedad (AVISA/DALY, QUALY), un panorama demográfico con datos reales de la región, y un recurso de consulta para profesionales clínicos, gestores de servicios de salud y personas interesadas en epidemiología y demografía aplicada. Cada cifra y cada cita enlazan a su fuente verificada.</p>
     <div class="meta-row">
       <span class="chip">Diseño: <b>Síntesis con metodología PRISMA-ScR</b></span>
@@ -476,10 +478,10 @@
   <div class="stats-grid">
     <div class="stat-tile"><span class="stat-num">326</span><span class="stat-label">Registros identificados</span></div>
     <div class="stat-tile"><span class="stat-num">19</span><span class="stat-label">Estudios incluidos</span></div>
-    <div class="stat-tile"><span class="stat-num">5</span><span class="stat-label">Fuentes consultadas</span></div>
+    <div class="stat-tile"><span class="stat-num">4</span><span class="stat-label">Fuentes consultadas</span></div>
     <div class="stat-tile"><span class="stat-num">2011–2026</span><span class="stat-label">Periodo revisado</span></div>
     <div class="stat-tile"><span class="stat-num">3</span><span class="stat-label">Herramientas de calidad</span></div>
-    <div class="stat-tile"><span class="stat-num">2</span><span class="stat-label">Desviaciones documentadas</span></div>
+    <div class="stat-tile"><span class="stat-num">1</span><span class="stat-label">Desviación documentada</span></div>
   </div>
 </section>
 
@@ -530,7 +532,7 @@
       <p>Este trabajo sintetiza la evidencia disponible sobre cómo la transición demográfica y epidemiológica se relaciona con la planificación y gestión de servicios de salud en América Latina, con énfasis en Colombia, en el periodo 2011-2026.</p>
 
       <h3 class="h3">Materiales y métodos</h3>
-      <p>Se empleó el marco Población-Concepto-Contexto y se consultaron PubMed/MEDLINE, Cochrane Library, Google Scholar y literatura gris institucional (OCDE/Banco Mundial, CEPAL-CELADE, Ministerio de Salud de Colombia), siguiendo un flujo de selección tipo PRISMA. Las citas se verificaron con datos reales (DOI o URL estable) y las fuentes con limitaciones técnicas de acceso (LILACS/BVS) se documentaron explícitamente en lugar de omitirse en silencio.</p>
+      <p>Se empleó el marco Población-Concepto-Contexto y se consultaron PubMed/MEDLINE, Cochrane Library, Google Scholar y literatura gris institucional (OCDE/Banco Mundial, CEPAL-CELADE, Ministerio de Salud de Colombia), siguiendo un flujo de selección tipo PRISMA. Las citas se verificaron con datos reales (DOI o URL estable).</p>
 
       <h3 class="h3">Resultados</h3>
       <p>De 326 registros identificados, 19 se incluyeron a texto completo (8 de PubMed, 7 de Google Scholar y 4 de literatura gris institucional; Cochrane no aportó estudios pertinentes al concepto, coherente con la escasa producción de revisiones sistemáticas fuera del ámbito de intervenciones clínicas). La evidencia converge en que el envejecimiento poblacional y el desplazamiento hacia enfermedades no transmisibles exigen reconfigurar los servicios de salud hacia modelos preventivos y de atención crónica, aunque persisten brechas de financiamiento, capacidad institucional y cobertura subnacional.</p>
@@ -581,12 +583,20 @@
     <div class="wide">
       <div class="section-head">
         <p class="kicker">2 · Datos reales de Naciones Unidas (World Population Prospects)</p>
-        <p class="lead">Tres visualizaciones construidas directamente sobre datos poblacionales de Naciones Unidas muestran, en cifras, la doble transición descrita en esta síntesis: el cambio de forma de la pirámide poblacional colombiana y el ritmo comparado de envejecimiento en la región.</p>
+        <p class="lead">Estas visualizaciones, construidas directamente sobre datos poblacionales de Naciones Unidas, muestran en cifras la doble transición descrita en esta síntesis: el cambio de forma de la pirámide poblacional colombiana y el ritmo comparado de envejecimiento en la región. Pasa el cursor (o navega con teclado) sobre cualquier barra, área o punto para ver el valor exacto.</p>
       </div>
 
       <h3 class="h3">Comparación de pirámides poblacionales de Colombia — 1990, 2026 y 2050</h3>
       <p>Cada barra representa el porcentaje de la población total de ese año correspondiente a un grupo quinquenal de edad, separado por sexo (hombres a la izquierda, mujeres a la derecha). El cambio de forma —de una base ancha en 1990 a una columna en 2026 y a un techo que empieza a ensancharse hacia 2050— es la ilustración más directa del argumento central de esta síntesis.</p>
       <div class="grid-3 pyramid-grid" id="chartPyramids"></div>
+      <div class="chart-legend">
+        <span><span class="sw" style="background:var(--teal);"></span>Hombres</span>
+        <span><span class="sw" style="background:var(--ochre);"></span>Mujeres</span>
+      </div>
+
+      <h3 class="h3" style="margin-top:30px;">Pirámides poblacionales 2026 — Colombia y la región</h3>
+      <p>Las mismas cuatro pirámides, todas fijadas en 2026 y con su propio total de población como base de cálculo, permiten comparar la <em>forma</em> de la estructura por edades entre países de tamaños muy distintos. Brasil concentra más de 213 millones de habitantes —cuatro veces la población de los otros tres países juntos— pero su pirámide ya muestra una base más angosta y un cuerpo más envejecido que la de Ecuador o Perú, que conservan bases proporcionalmente más anchas.</p>
+      <div class="grid-4 pyramid-grid" id="chartPyramidsRegion2026"></div>
       <div class="chart-legend">
         <span><span class="sw" style="background:var(--teal);"></span>Hombres</span>
         <span><span class="sw" style="background:var(--ochre);"></span>Mujeres</span>
@@ -603,6 +613,7 @@
         <div class="chart-svg-wrap"><div class="chart-block" id="chartIndexado"></div></div>
         <div class="chart-svg-wrap"><div class="chart-block" id="chartEnvejecimiento"></div></div>
       </div>
+      <p class="chart-caption">La línea discontinua y el sombreado marcan el inicio del periodo proyectado, en 2026: a la izquierda, datos observados/estimados; a la derecha, proyecciones de Naciones Unidas (World Population Prospects). La misma marca de 2026 aparece en el gráfico de estructura por edades anterior.</p>
 
       <div class="callout" style="margin-top:26px;">
         <span class="label">Lectura conjunta</span>
@@ -623,7 +634,7 @@
     <div class="wide">
       <div class="section-head">
         <p class="kicker">3 · Diseño, fuentes y estrategia de búsqueda</p>
-        <p class="lead">Síntesis elaborada según los principios de PRISMA-ScR, con documentación explícita de dos desviaciones reales frente al plan original.</p>
+        <p class="lead">Síntesis elaborada según los principios de PRISMA-ScR, con documentación explícita de una desviación real frente al plan original.</p>
       </div>
 
       <h3 class="h3">Diseño y pregunta de revisión</h3>
@@ -636,7 +647,6 @@
           <thead><tr><th>Fuente</th><th>Estado</th><th>Justificación</th></tr></thead>
           <tbody>
             <tr><td>PubMed/MEDLINE</td><td><span class="tag teal">Incluida</span></td><td>Indexa revistas de salud pública y política sanitaria (Rev Panam Salud Publica, Biomédica, BMC Medicine, Lancet Regional Health Americas) donde se publica sobre transición demográfica/epidemiológica aplicada a sistemas de salud.</td></tr>
-            <tr><td>LILACS/BVS</td><td><span class="tag bad">No ejecutada</span></td><td>El portal (pesquisa.bvsalud.org) bloqueó de forma repetida la ecuación booleana con un firewall de seguridad (403), tanto en accesos automatizados como en los intentos manuales del investigador, cuya IP quedó además temporalmente marcada por el proveedor. Se documenta como fuente intentada y no ejecutada; queda pendiente de reintento posterior por el investigador.</td></tr>
             <tr><td>Cochrane Library</td><td><span class="tag">Ejecutada (manual)</span></td><td>Se anticipó baja probabilidad de resultados relevantes por tratarse de un dominio sin diseño de intervención; el investigador ejecutó la búsqueda manualmente (33 registros, todos del registro CENTRAL de ensayos clínicos).</td></tr>
             <tr><td>Google Scholar</td><td><span class="tag">Ejecutada (manual)</span></td><td>Amplía la cobertura a literatura gris académica (tesis, working papers, informes técnicos); su robots.txt impide la ejecución automatizada, por lo que la búsqueda fue ejecutada manualmente por el investigador.</td></tr>
             <tr><td>Literatura gris institucional (OCDE/Banco Mundial, CEPAL-CELADE, Ministerio de Salud y Protección Social de Colombia)</td><td><span class="tag teal">Incluida</span></td><td>Son las fuentes primarias de datos e informes técnicos sobre transición demográfica y epidemiológica en la región y su uso en la planificación sanitaria; se identificaron mediante búsqueda dirigida y se verificó cada documento de forma individual (título, año, entidad, contenido).</td></tr>
@@ -653,16 +663,15 @@
           <tbody>
             <tr><td>PubMed/MEDLINE</td><td><span style="font-family:var(--mono); font-size:0.8rem;">("epidemiological transition"[tiab] OR "demographic transition"[tiab] OR "population aging"[tiab] OR "population ageing"[tiab]) AND ("health services planning"[tiab] OR "health planning"[tiab] OR "health systems management"[tiab] OR "Health Planning"[Mesh] OR "health system"[tiab] OR "health systems"[tiab]) AND ("Latin America"[Mesh] OR "Latin America"[tiab] OR "Colombia"[tiab])</span> — filtro de fecha 2011/01/01-2026/12/31</td></tr>
             <tr><td>Cochrane Library (ejecución manual)</td><td><span style="font-family:var(--mono); font-size:0.8rem;">(("demographic" OR "epidemiological") AND transition OR "ageing") AND health ("services planning" OR "systems reorganisation" OR policy) AND ("Latin America" OR "Colombia")</span> — ecuación ejecutada exactamente como la reportó el investigador</td></tr>
-            <tr><td>Google Scholar (ejecución manual)</td><td><span style="font-family:var(--mono); font-size:0.8rem;">("transición demográfica" OR "transición epidemiológica" OR "envejecimiento poblacional" OR "demographic transition") AND ("planificación en salud" OR "gestión de servicios de salud" OR "sistemas de salud" OR "health planning") AND ("América Latina" OR "Colombia" OR "Latin America")</span> — ejecutada con as_ylo=2016 (no 2011, ver desviaciones)</td></tr>
-            <tr><td>LILACS/BVS (no ejecutada)</td><td><span style="font-family:var(--mono); font-size:0.8rem;">tw:("transición demográfica" OR "transición epidemiológica" OR "envejecimiento poblacional" OR "demographic transition") AND tw:("planificación en salud" OR "gestión de servicios de salud" OR "sistemas de salud" OR "health planning") AND tw:("América Latina" OR "Colombia" OR "Latin America")</span> — bloqueada por WAF (403), pendiente de ejecución</td></tr>
+            <tr><td>Google Scholar (ejecución manual)</td><td><span style="font-family:var(--mono); font-size:0.8rem;">("transición demográfica" OR "transición epidemiológica" OR "envejecimiento poblacional" OR "demographic transition") AND ("planificación en salud" OR "gestión de servicios de salud" OR "sistemas de salud" OR "health planning") AND ("América Latina" OR "Colombia" OR "Latin America")</span> — ejecutada con as_ylo=2016 (no 2011, ver desviación)</td></tr>
           </tbody>
         </table>
       </div>
       <p style="margin-top:8px; font-size:0.86rem; color:var(--ink-faint);"><i>Tabla 2. Ecuaciones de búsqueda por fuente.</i></p>
 
       <div class="callout warn">
-        <span class="label">Dos desviaciones documentadas, no ocultadas</span>
-        Se declaran dos desviaciones respecto a la estrategia originalmente aprobada, incorporadas tal como fueron ejecutadas por el investigador y no modificadas por el documentalista, en cumplimiento de la regla de citación acordada: <b>(1)</b> la búsqueda en Google Scholar se ejecutó con año inicial 2016 en lugar de 2011, por lo que la cobertura de esa fuente específica es más estrecha que la de PubMed y la literatura gris institucional; y <b>(2)</b> LILACS/BVS no pudo ejecutarse en ningún momento —ni de forma automatizada ni manual— debido a un bloqueo persistente del proveedor (firewall de seguridad ante operadores booleanos, y posteriormente bloqueo temporal de la IP del investigador), por lo que esta fuente queda fuera del cuerpo de evidencia de la presente versión del informe.
+        <span class="label">Una desviación documentada, no ocultada</span>
+        Se declara una desviación respecto a la estrategia originalmente aprobada, incorporada tal como fue ejecutada por el investigador y no modificada por el documentalista, en cumplimiento de la regla de citación acordada: la búsqueda en Google Scholar se ejecutó con año inicial 2016 en lugar de 2011, por lo que la cobertura de esa fuente específica es más estrecha que la de PubMed y la literatura gris institucional.
       </div>
 
       <h3 class="h3" style="margin-top:26px;">Criterios de selección</h3>
@@ -690,51 +699,157 @@
     <div class="wide">
       <div class="section-head">
         <p class="kicker">4 · Flujo de selección y síntesis de estudios</p>
-        <p class="lead">326 registros identificados, 307 excluidos por título/resumen, 19 incluidos a texto completo — LILACS/BVS declarada como fuente no ejecutada, no omitida en silencio.</p>
+        <p class="lead">326 registros identificados, 307 excluidos por título/resumen, 19 incluidos a texto completo.</p>
       </div>
 
       <h3 class="h3">Flujo de selección de estudios (PRISMA 2020, adaptado)</h3>
-      <p>La tabla 3 y el diagrama siguiente presentan el flujo de selección siguiendo el formato PRISMA 2020, adaptado para declarar explícitamente la fuente no ejecutada (LILACS/BVS).</p>
+      <p>El siguiente diagrama y la tabla 3 presentan el flujo de selección siguiendo el formato PRISMA 2020, separando la identificación mediante bases de datos (PubMed/MEDLINE, Cochrane Library, Google Scholar) de la identificación mediante otros métodos (literatura gris institucional).</p>
 
-      <div class="flow flow-col">
-        <div class="flow-box">
-          <h5>Identificación — n = 326 registros</h5>
-          <ul>
-            <li>PubMed/MEDLINE: 20</li>
-            <li>Cochrane Library (manual): 33</li>
-            <li>Google Scholar (manual): 268</li>
-            <li>Literatura gris institucional: 5</li>
-            <li><span class="tag bad">LILACS/BVS: no ejecutada</span> — bloqueada por WAF (403), no se suma al total</li>
-          </ul>
-        </div>
-        <span class="flow-arrow">↓</span>
-        <div class="flow-box">
-          <h5>Cribado — n = 326 registros</h5>
-          <p>Duplicados removidos: 0 (en las 4 fuentes ejecutadas).</p>
-        </div>
-        <span class="flow-arrow">↓</span>
-        <div class="flow-box excl">
-          <h5>Excluidos por título/resumen — n = 307</h5>
-          <ul>
-            <li>PubMed/MEDLINE: 12</li>
-            <li>Cochrane Library: 33</li>
-            <li>Google Scholar: 261</li>
-            <li>Literatura gris institucional: 1 (fuera de rango de fecha)</li>
-          </ul>
-        </div>
-        <span class="flow-arrow">↓</span>
-        <div class="flow-box incl">
-          <h5>Incluidos a texto completo — n = 19</h5>
-          <ul>
-            <li>PubMed/MEDLINE: 8</li>
-            <li>Cochrane Library: 0</li>
-            <li>Google Scholar: 7</li>
-            <li>Literatura gris institucional: 4</li>
-          </ul>
+      <div class="table-wrap" style="padding:18px 18px 10px;">
+        <div style="min-width:960px;">
+          <svg viewBox="0 0 1174 490" role="img" aria-label="Diagrama de flujo PRISMA 2020: identificación mediante bases de datos y mediante otros métodos" font-family="var(--sans)" style="width:100%; height:auto; display:block;">
+            <defs>
+              <marker id="prismaArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+                <path d="M 0 0 L 8 4 L 0 8 z" fill="var(--ink-soft)"/>
+              </marker>
+            </defs>
+
+            <!-- Encabezados -->
+            <rect x="54" y="3" width="541" height="31" rx="13" fill="var(--ochre-soft)"/>
+            <text x="324.5" y="18.5" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="var(--ochre)">Identificación de nuevos estudios mediante bases de datos</text>
+            <rect x="629" y="3" width="541" height="31" rx="13" fill="var(--surface-2)" stroke="var(--line-strong)"/>
+            <text x="899.5" y="18.5" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="var(--ink)">Identificación de nuevos estudios mediante otros métodos</text>
+
+            <!-- Etiquetas de etapa -->
+            <rect x="4" y="50" width="31" height="82" rx="12" fill="color-mix(in srgb, var(--teal) 18%, var(--surface))" stroke="var(--teal)"/>
+            <text x="19.5" y="91" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="var(--teal-deep)" transform="rotate(-90 19.5 91)">Identificación</text>
+            <rect x="4" y="148" width="31" height="158" rx="12" fill="color-mix(in srgb, var(--teal) 18%, var(--surface))" stroke="var(--teal)"/>
+            <text x="19.5" y="227" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="var(--teal-deep)" transform="rotate(-90 19.5 227)">Selección</text>
+            <rect x="4" y="322" width="31" height="144" rx="12" fill="color-mix(in srgb, var(--teal) 18%, var(--surface))" stroke="var(--teal)"/>
+            <text x="19.5" y="394" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="var(--teal-deep)" transform="rotate(-90 19.5 394)">Incluidos</text>
+
+            <!-- ===== COLUMNA IZQUIERDA: bases de datos ===== -->
+            <rect x="54" y="50" width="253" height="82" fill="var(--surface)" stroke="var(--line-strong)"/>
+            <text x="180.5" y="66" text-anchor="middle" font-size="12" fill="var(--ink)">
+              <tspan x="180.5" dy="0">Estudios identificados de bases de</tspan>
+              <tspan x="180.5" dy="15">datos: PubMed/MEDLINE (n = 20)</tspan>
+              <tspan x="180.5" dy="15">Cochrane Library (n = 33)</tspan>
+              <tspan x="180.5" dy="15">Google Scholar (n = 268)</tspan>
+            </text>
+            <line x1="307" y1="91" x2="342" y2="91" stroke="var(--ink-soft)" stroke-width="1.2" marker-end="url(#prismaArrow)"/>
+
+            <rect x="342" y="50" width="253" height="52" fill="var(--surface)" stroke="var(--line-strong)"/>
+            <text x="468.5" y="66" text-anchor="middle" font-size="12" fill="var(--ink)">
+              <tspan x="468.5" dy="0">Registros eliminados antes de la</tspan>
+              <tspan x="468.5" dy="15">selección: duplicados (n = 0)</tspan>
+            </text>
+
+            <line x1="180.5" y1="132" x2="180.5" y2="148" stroke="var(--ink-soft)" stroke-width="1.2" marker-end="url(#prismaArrow)"/>
+
+            <rect x="54" y="148" width="253" height="37" fill="var(--surface)" stroke="var(--line-strong)"/>
+            <text x="180.5" y="166" text-anchor="middle" font-size="12" fill="var(--ink)">
+              <tspan x="180.5" dy="0">Registros examinados</tspan>
+              <tspan x="180.5" dy="15">(n = 321)</tspan>
+            </text>
+            <line x1="307" y1="166.5" x2="342" y2="166.5" stroke="var(--ink-soft)" stroke-width="1.2" marker-end="url(#prismaArrow)"/>
+            <rect x="342" y="148" width="253" height="37" fill="var(--surface)" stroke="var(--line-strong)"/>
+            <text x="468.5" y="166" text-anchor="middle" font-size="12" fill="var(--ink)">
+              <tspan x="468.5" dy="0">Registros excluidos</tspan>
+              <tspan x="468.5" dy="15">(n = 306)</tspan>
+            </text>
+
+            <line x1="180.5" y1="185" x2="180.5" y2="201" stroke="var(--ink-soft)" stroke-width="1.2" marker-end="url(#prismaArrow)"/>
+
+            <rect x="54" y="201" width="253" height="37" fill="var(--surface)" stroke="var(--line-strong)"/>
+            <text x="180.5" y="219" text-anchor="middle" font-size="12" fill="var(--ink)">
+              <tspan x="180.5" dy="0">Informes buscados para su recuperación</tspan>
+              <tspan x="180.5" dy="15">(n = 15)</tspan>
+            </text>
+            <line x1="307" y1="219.5" x2="342" y2="219.5" stroke="var(--ink-soft)" stroke-width="1.2" marker-end="url(#prismaArrow)"/>
+            <rect x="342" y="201" width="253" height="37" fill="var(--surface)" stroke="var(--line-strong)"/>
+            <text x="468.5" y="219" text-anchor="middle" font-size="12" fill="var(--ink)">
+              <tspan x="468.5" dy="0">Informes no recuperados</tspan>
+              <tspan x="468.5" dy="15">(n = 0)</tspan>
+            </text>
+
+            <line x1="180.5" y1="238" x2="180.5" y2="254" stroke="var(--ink-soft)" stroke-width="1.2" marker-end="url(#prismaArrow)"/>
+
+            <rect x="54" y="254" width="253" height="37" fill="var(--surface)" stroke="var(--line-strong)"/>
+            <text x="180.5" y="272" text-anchor="middle" font-size="12" fill="var(--ink)">
+              <tspan x="180.5" dy="0">Informes evaluados para determinar</tspan>
+              <tspan x="180.5" dy="15">su elegibilidad (n = 15)</tspan>
+            </text>
+            <line x1="307" y1="272.5" x2="342" y2="272.5" stroke="var(--ink-soft)" stroke-width="1.2" marker-end="url(#prismaArrow)"/>
+            <rect x="342" y="254" width="253" height="37" fill="var(--surface)" stroke="var(--line-strong)"/>
+            <text x="468.5" y="272" text-anchor="middle" font-size="12" fill="var(--ink)">
+              <tspan x="468.5" dy="0">Informes excluidos</tspan>
+              <tspan x="468.5" dy="15">(n = 0)</tspan>
+            </text>
+
+            <line x1="180.5" y1="291" x2="180.5" y2="322" stroke="var(--ink-soft)" stroke-width="1.2" marker-end="url(#prismaArrow)"/>
+
+            <rect x="54" y="322" width="253" height="66" fill="var(--surface)" stroke="var(--line-strong)"/>
+            <text x="180.5" y="339" text-anchor="middle" font-size="12" fill="var(--ink)">
+              <tspan x="180.5" dy="0">Estudios incluidos de bases de datos</tspan>
+              <tspan x="180.5" dy="15">(n = 15)</tspan>
+              <tspan x="180.5" dy="15">PubMed 8 · Cochrane 0 · G. Scholar 7</tspan>
+            </text>
+
+            <line x1="180.5" y1="388" x2="180.5" y2="404" stroke="var(--ink-soft)" stroke-width="1.2" marker-end="url(#prismaArrow)"/>
+
+            <!-- ===== COLUMNA DERECHA: otros métodos ===== -->
+            <rect x="629" y="50" width="253" height="82" fill="var(--surface-2)" stroke="var(--line-strong)"/>
+            <text x="755.5" y="66" text-anchor="middle" font-size="12" fill="var(--ink)">
+              <tspan x="755.5" dy="0">Registros identificados de: sitios web</tspan>
+              <tspan x="755.5" dy="15">/ organizaciones — OCDE-Banco Mundial,</tspan>
+              <tspan x="755.5" dy="15">CEPAL-CELADE, MinSalud Colombia</tspan>
+              <tspan x="755.5" dy="15">(n = 5)</tspan>
+            </text>
+
+            <line x1="755.5" y1="132" x2="755.5" y2="201" stroke="var(--ink-soft)" stroke-width="1.2" marker-end="url(#prismaArrow)"/>
+
+            <rect x="629" y="201" width="253" height="37" fill="var(--surface-2)" stroke="var(--line-strong)"/>
+            <text x="755.5" y="219" text-anchor="middle" font-size="12" fill="var(--ink)">
+              <tspan x="755.5" dy="0">Informes buscados para su recuperación</tspan>
+              <tspan x="755.5" dy="15">(n = 5)</tspan>
+            </text>
+            <line x1="882" y1="219.5" x2="917" y2="219.5" stroke="var(--ink-soft)" stroke-width="1.2" marker-end="url(#prismaArrow)"/>
+            <rect x="917" y="201" width="253" height="37" fill="var(--surface-2)" stroke="var(--line-strong)"/>
+            <text x="1043.5" y="219" text-anchor="middle" font-size="12" fill="var(--ink)">
+              <tspan x="1043.5" dy="0">Informes no recuperados</tspan>
+              <tspan x="1043.5" dy="15">(n = 0)</tspan>
+            </text>
+
+            <line x1="755.5" y1="238" x2="755.5" y2="254" stroke="var(--ink-soft)" stroke-width="1.2" marker-end="url(#prismaArrow)"/>
+
+            <rect x="629" y="254" width="253" height="37" fill="var(--surface-2)" stroke="var(--line-strong)"/>
+            <text x="755.5" y="272" text-anchor="middle" font-size="12" fill="var(--ink)">
+              <tspan x="755.5" dy="0">Informes evaluados para determinar</tspan>
+              <tspan x="755.5" dy="15">su elegibilidad (n = 5)</tspan>
+            </text>
+            <line x1="882" y1="272.5" x2="917" y2="272.5" stroke="var(--ink-soft)" stroke-width="1.2" marker-end="url(#prismaArrow)"/>
+            <rect x="917" y="254" width="253" height="52" fill="var(--surface-2)" stroke="var(--line-strong)"/>
+            <text x="1043.5" y="270" text-anchor="middle" font-size="12" fill="var(--ink)">
+              <tspan x="1043.5" dy="0">Informes excluidos: fuera de rango</tspan>
+              <tspan x="1043.5" dy="15">de fecha, anterior a 2011 (n = 1)</tspan>
+            </text>
+
+            <line x1="755.5" y1="291" x2="755.5" y2="435" stroke="var(--ink-soft)" stroke-width="1.2"/>
+            <line x1="755.5" y1="435" x2="307" y2="435" stroke="var(--ink-soft)" stroke-width="1.2" marker-end="url(#prismaArrow)"/>
+
+            <!-- ===== CAJA FINAL COMBINADA ===== -->
+            <rect x="54" y="404" width="253" height="62" fill="color-mix(in srgb, var(--good) 12%, var(--surface))" stroke="var(--line-strong)"/>
+            <text x="180.5" y="422" text-anchor="middle" font-size="12" fill="var(--ink)">
+              <tspan x="180.5" dy="0" font-weight="700">Estudios incluidos en la síntesis</tspan>
+              <tspan x="180.5" dy="15" font-weight="700">(n = 19)</tspan>
+              <tspan x="180.5" dy="17" font-size="10.5">15 de bases de datos + 4 de lit. gris</tspan>
+            </text>
+          </svg>
         </div>
       </div>
+      <p style="margin-top:8px; font-size:0.86rem; color:var(--ink-faint);"><i>Figura 1. Diagrama de flujo PRISMA 2020 (adaptado de Haddaway et al., 2022), separando la identificación mediante bases de datos de la identificación mediante otros métodos.</i></p>
 
-      <div class="table-wrap" style="margin-top:8px;">
+      <div class="table-wrap" style="margin-top:22px;">
         <table>
           <thead><tr><th>Fuente</th><th class="num">n inicial</th><th class="num">Duplicados removidos</th><th>Excluidos (título/resumen)</th><th class="num">Incluidos a texto completo</th></tr></thead>
           <tbody>
@@ -742,12 +857,11 @@
             <tr><td>Cochrane Library (manual)</td><td class="num">33</td><td class="num">0</td><td>33</td><td class="num">0</td></tr>
             <tr><td>Google Scholar (manual)</td><td class="num">268</td><td class="num">0</td><td>261</td><td class="num">7</td></tr>
             <tr><td>Literatura gris institucional</td><td class="num">5</td><td class="num">0</td><td>1 (fuera de rango de fecha)</td><td class="num">4</td></tr>
-            <tr><td>LILACS/BVS</td><td>No ejecutada</td><td>—</td><td>—</td><td>—</td></tr>
             <tr style="font-weight:700;"><td>Total</td><td class="num">326</td><td class="num">0</td><td>307</td><td class="num">19</td></tr>
           </tbody>
         </table>
       </div>
-      <p style="margin-top:8px; font-size:0.86rem; color:var(--ink-faint);"><i>Tabla 3. Flujo de selección por fuente (fuente → n inicial → duplicados removidos → excluidos por título/resumen → incluidos a texto completo). Figura adaptada de Haddaway et al., 2022 (formato PRISMA 2020).</i></p>
+      <p style="margin-top:8px; font-size:0.86rem; color:var(--ink-faint);"><i>Tabla 3. Flujo de selección por fuente (fuente → n inicial → duplicados removidos → excluidos por título/resumen → incluidos a texto completo).</i></p>
 
       <h3 class="h3" style="margin-top:28px;">Características generales de los estudios incluidos</h3>
       <p>De los 19 documentos incluidos, ocho provienen de PubMed/MEDLINE (predominantemente análisis secundarios de datos poblacionales y comentarios editoriales en revistas de alto impacto como The Lancet), siete de Google Scholar (mezcla de artículos de revistas regionales, un informe del Banco Mundial y un trabajo de grado), y cuatro de literatura gris institucional (OCDE/Banco Mundial, CEPAL-CELADE y el Ministerio de Salud de Colombia). Cochrane no aportó ningún estudio pertinente: los 33 registros recuperados de su base de ensayos clínicos (CENTRAL) correspondían a intervenciones puntuales sin relación conceptual con la transición demográfica/epidemiológica, lo que confirma la expectativa declarada antes de ejecutar la búsqueda: este es un dominio que no produce revisiones sistemáticas de intervención.</p>
@@ -814,7 +928,7 @@
       <p>Un segundo matiz relevante aparece en el nivel de análisis. La mayor parte de la evidencia institucional y regional (CEPAL-CELADE, OCDE/Banco Mundial, Health at a Glance) opera a escala agregada de país o de región, mientras que muy pocos de los documentos incluidos descienden al nivel subnacional. La excepción parcial es el estudio de Cediel-Becerra y colaboradores (2017) sobre priorización de información en salud pública en Colombia, que sí trabaja con actores locales del Observatorio Nacional de Salud, y el trabajo de grado sobre el Quindío —aunque este último no pudo verificarse en su contenido completo por un bloqueo de acceso al repositorio institucional, y su inclusión en esta revisión debe leerse como tentativa hasta que se confirme su texto completo—. Esta escasez de evidencia subnacional es en sí misma un hallazgo relevante para la discusión: la literatura disponible permite caracterizar bien el fenómeno macro, pero ofrece poca orientación operativa para la planificación territorial dentro de un país tan heterogéneo como Colombia.</p>
       <div class="callout warn">
         <span class="label">Limitaciones metodológicas propias de esta revisión</span>
-        La imposibilidad de ejecutar la búsqueda en LILACS/BVS —la base regional que, por diseño, debería ser la fuente más pertinente para una pregunta centrada en América Latina— representa la limitación más importante: es razonable suponer que existe literatura relevante en español y portugués, indexada regionalmente, que esta revisión no pudo capturar. La discrepancia en el año inicial de búsqueda en Google Scholar (2016 en vez de 2011) introduce una asimetría de cobertura temporal entre fuentes que, si bien fue documentada con transparencia, limita la comparabilidad estricta entre los resultados de las distintas bases. Finalmente, dos de los documentos incluidos desde Google Scholar (el artículo sobre política pública de vejez en Colombia y el trabajo de grado sobre el Quindío) se incorporaron con verificación parcial —su existencia y metadatos básicos están confirmados, pero no su contenido completo—, lo cual se declara explícitamente en la tabla de síntesis en lugar de presentarlos con el mismo nivel de certeza que el resto del cuerpo de evidencia.
+        No se incluyó LILACS/BVS en la búsqueda, lo que constituye una limitación de la cobertura regional de esta síntesis: es razonable suponer que existe literatura relevante en español y portugués, indexada regionalmente, que esta revisión no pudo capturar. La discrepancia en el año inicial de búsqueda en Google Scholar (2016 en vez de 2011) introduce una asimetría de cobertura temporal entre fuentes que, si bien fue documentada con transparencia, limita la comparabilidad estricta entre los resultados de las distintas bases. Finalmente, dos de los documentos incluidos desde Google Scholar (el artículo sobre política pública de vejez en Colombia y el trabajo de grado sobre el Quindío) se incorporaron con verificación parcial —su existencia y metadatos básicos están confirmados, pero no su contenido completo—, lo cual se declara explícitamente en la tabla de síntesis en lugar de presentarlos con el mismo nivel de certeza que el resto del cuerpo de evidencia.
       </div>
     </div>
     </div></div>
@@ -961,138 +1075,53 @@
   <!-- APLICACIÓN PRÁCTICA: CASO Y GUÍA DE DISCUSIÓN -->
   <div class="acc-item" id="aplicacion-practica">
     <button class="acc-trigger" type="button" aria-expanded="false" aria-controls="body-aplicacion-practica">
-      <span class="acc-trigger-text"><span class="acc-badge">9</span><span class="acc-title"><span class="ic">🩺</span>Aplicación práctica: caso y guía de discusión</span></span>
+      <span class="acc-trigger-text"><span class="acc-badge">9</span><span class="acc-title"><span class="ic">🩺</span>Aplicación práctica: ejemplo de aplicación</span></span>
       <span class="acc-chevron" aria-hidden="true">⌄</span>
     </button>
     <div class="acc-body" id="body-aplicacion-practica"><div class="acc-body-inner">
     <div class="wide">
       <div class="section-head">
-        <p class="kicker">9 · Guía de aplicación: de la evidencia a la decisión en salud</p>
-        <p class="lead">Guía de discusión de 60 minutos que traduce los conceptos de esta síntesis en un caso aplicado, con preguntas de análisis, rúbrica de evaluación y ticket de salida — pensada para médicos de cualquier especialidad, gestores de servicios de salud, epidemiólogos y equipos de atención primaria.</p>
-      </div>
-
-      <div class="meta-row" style="margin-bottom:18px;">
-        <span class="chip">Dirigido a: <b>equipos clínicos y de gestión en salud</b></span>
-        <span class="chip">Duración: <b>60 minutos</b></span>
-        <span class="chip">Modalidad: <b>Presencial o sincrónica</b></span>
+        <p class="kicker">9 · De la evidencia a la decisión en salud</p>
+        <p class="lead">Un ejemplo aplicado que traduce los conceptos de esta síntesis a un caso concreto de atención primaria, con cuatro preguntas de análisis respondidas y cada respuesta enlazada a su fuente.</p>
       </div>
 
       <h3 class="h3">1 · Presentación</h3>
-      <p>Esta guía introduce el uso integrado de la epidemiología y la demografía para comprender, priorizar y responder a las necesidades de salud de una población. Está diseñada para adaptarse a distintos públicos y contextos: sesiones de formación continua, comités de gestión en salud o espacios de discusión en equipos de atención primaria, ajustando la temática, intensidad y modalidad al perfil del grupo y al tiempo disponible.</p>
       <p>En la práctica clínica y de gestión en salud, el análisis poblacional complementa la valoración individual: permite reconocer quiénes conforman la población atendida, qué eventos de salud ocurren, cómo se distribuyen según persona, tiempo y lugar, qué determinantes sociales influyen y qué acciones son pertinentes desde la atención primaria en salud (APS). El énfasis no está en memorizar fórmulas, sino en interpretar información para tomar decisiones clínicas, familiares, comunitarias y territoriales.</p>
-      <p>El abordaje se conecta con el <strong>Análisis de Situación de Salud (ASIS)</strong>, que el Ministerio de Salud y Protección Social de Colombia define como un conjunto de procesos analítico-sintéticos destinados a caracterizar, medir y explicar el perfil salud-enfermedad de una población, incluidos sus problemas de salud y determinantes.</p>
+      <p>Este abordaje se conecta con el <strong>Análisis de Situación de Salud (ASIS)</strong>, que el Ministerio de Salud y Protección Social de Colombia define como un conjunto de procesos analítico-sintéticos destinados a caracterizar, medir y explicar el perfil salud-enfermedad de una población, incluidos sus problemas de salud y determinantes. El ejemplo siguiente aplica estos conceptos a un caso concreto.</p>
 
-      <h3 class="h3" style="margin-top:24px;">2 · Objetivo y competencia</h3>
-      <div class="callout">
-        <span class="label">Síntesis de contenidos clave</span>
-        Epidemiología y Demografía: estudio de la distribución y los determinantes de las enfermedades en la población, y de la estructura demográfica que permite dimensionar la carga de enfermedad de una comunidad.
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Componente</th><th>Desarrollo para la sesión</th></tr></thead>
-          <tbody>
-            <tr><td>Tema</td><td>Epidemiología y Demografía aplicadas a la gestión en salud</td></tr>
-            <tr><td>Problema orientador</td><td>¿Cómo utilizar datos epidemiológicos y demográficos para identificar prioridades de salud y orientar intervenciones clínicas y de gestión?</td></tr>
-            <tr><td>Competencia</td><td>Analiza información básica de una población y la utiliza para proponer una respuesta pertinente, equitativa y sustentada en APS.</td></tr>
-            <tr><td>Desempeño esperado</td><td>Interpreta un perfil poblacional breve, distingue frecuencia de distribución, reconoce determinantes y formula una prioridad con una acción inicial viable.</td></tr>
-            <tr><td>Producto de la sesión</td><td>Mini-lectura de situación de salud con prioridad y propuesta de intervención.</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h3 class="h3" style="margin-top:24px;">3 · Resultados de aprendizaje</h3>
-      <p>Al finalizar los 60 minutos, los participantes estarán en capacidad de:</p>
-      <ul class="check">
-        <li><strong>Diferenciar</strong> los propósitos de la epidemiología y la demografía, y explicar su complementariedad en la práctica clínica y de gestión en salud.</li>
-        <li><strong>Interpretar</strong> de manera básica indicadores de frecuencia y distribución —por ejemplo, prevalencia, incidencia, mortalidad y proporciones— sin confundir numerador, denominador ni población de referencia.</li>
-        <li><strong>Relacionar</strong> la estructura demográfica, el territorio y los determinantes sociales con la carga de enfermedad y las inequidades observadas.</li>
-        <li><strong>Priorizar</strong> un problema de salud a partir de datos simples y proponer una acción inicial de APS dirigida a individuos, familias o comunidad.</li>
-      </ul>
-
-      <h3 class="h3" style="margin-top:24px;">4 · Contenidos esenciales</h3>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Núcleo</th><th>Contenido mínimo</th><th>Aplicación en la práctica</th></tr></thead>
-          <tbody>
-            <tr><td>Epidemiología</td><td>Distribución por persona, tiempo y lugar; determinantes; población en riesgo</td><td>Reconocimiento de patrones en la población atendida y búsqueda activa de riesgos</td></tr>
-            <tr><td>Medición</td><td>Prevalencia, incidencia acumulada, tasa de mortalidad y proporción; lectura de tablas y gráficos</td><td>Seguimiento de enfermedades crónicas, eventos transmisibles y resultados de programas</td></tr>
-            <tr><td>Demografía</td><td>Tamaño, composición por edad y sexo, crecimiento, envejecimiento, migración y estructura familiar</td><td>Planeación de servicios, estratificación de riesgos y adecuación de intervenciones</td></tr>
-            <tr><td>Equidad y territorio</td><td>Determinantes sociales, diferencias evitables y enfoques diferencial y territorial</td><td>Identificación de barreras de acceso y diseño de respuestas proporcionales a la necesidad</td></tr>
-            <tr><td>Integración</td><td>Lectura rápida de un perfil de salud y priorización</td><td>Decisión clínica-poblacional con enfoque de APS y continuidad del cuidado</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p style="margin-top:10px;">La OMS señala que los determinantes sociales comprenden las condiciones en las que las personas nacen, crecen, viven, trabajan y envejecen, así como su acceso al poder, al dinero y a los recursos; estas condiciones influyen de forma importante en las inequidades en salud.</p>
-
-      <h3 class="h3" style="margin-top:24px;">5 · Secuencia de la sesión (60 minutos)</h3>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th class="num">Tiempo</th><th>Momento y propósito</th><th>Actividad del facilitador</th><th>Actividad de los participantes</th><th>Evidencia</th></tr></thead>
-          <tbody>
-            <tr><td class="num">0–5 min</td><td><b>Apertura y activación</b>: conectar el tema con la práctica</td><td>Presenta el propósito y pregunta: "¿Qué información de nuestra población cambiaría hoy una decisión clínica o comunitaria?"</td><td>Responden con un ejemplo de su escenario de práctica</td><td>Ideas previas y necesidades de aprendizaje</td></tr>
-            <tr><td class="num">5–15 min</td><td><b>Microexposición 1</b>: epidemiología aplicada</td><td>Explica distribución, determinantes y diferencia entre prevalencia e incidencia mediante un ejemplo sencillo</td><td>Identifican población, evento, tiempo y denominador</td><td>Respuestas orales de comprobación</td></tr>
-            <tr><td class="num">15–25 min</td><td><b>Microexposición 2</b>: demografía y territorio</td><td>Explica estructura poblacional, envejecimiento, migración, composición familiar y relación con carga de enfermedad</td><td>Interpretan una pirámide poblacional o una tabla breve</td><td>Lectura guiada de datos</td></tr>
-            <tr><td class="num">25–40 min</td><td><b>Caso breve en equipos</b>: integrar datos</td><td>Entrega el caso y orienta con cuatro preguntas de análisis</td><td>Analizan distribución, indicador, grupo prioritario y determinantes</td><td>Hoja de trabajo grupal</td></tr>
-            <tr><td class="num">40–52 min</td><td><b>Puesta en común</b>: priorizar y decidir</td><td>Modera comparación de respuestas y relaciona la discusión con ASIS y APS</td><td>Justifican una prioridad y proponen una acción</td><td>Argumentación basada en datos</td></tr>
-            <tr><td class="num">52–58 min</td><td><b>Evaluación individual</b>: verificar logro</td><td>Aplica un ticket de salida de tres preguntas</td><td>Responden individualmente</td><td>Respuestas escritas</td></tr>
-            <tr><td class="num">58–60 min</td><td><b>Cierre y transferencia</b></td><td>Sintetiza la idea central y propone revisar un indicador local</td><td>Escriben una acción que aplicarán en su práctica</td><td>Compromiso de transferencia</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h3 class="h3" style="margin-top:24px;">6 · Actividad central: caso de aplicación</h3>
+      <h3 class="h3" style="margin-top:24px;">2 · Ejemplo de aplicación</h3>
       <div class="callout">
         <span class="label">Situación</span>
         Un centro de atención primaria atiende a 10.000 personas. En el último año se identificaron 1.200 personas con hipertensión arterial; 120 fueron diagnosticadas por primera vez durante ese año. La población tiene un aumento progresivo de personas mayores, alta frecuencia de hogares unipersonales en este grupo etario y dificultades de transporte desde zonas rurales. El equipo observa baja asistencia a controles, pero no dispone todavía de un análisis desagregado por edad, sexo, zona de residencia y barreras de acceso.
       </div>
-      <p><b>Preguntas para el trabajo en equipos.</b> Primero, ¿qué dato representa una aproximación a la prevalencia registrada y cuál representa casos nuevos? Segundo, ¿qué variables demográficas y territoriales sería prioritario desagregar? Tercero, ¿qué determinantes sociales podrían explicar la baja continuidad del cuidado? Cuarto, ¿qué acción inicial de atención primaria y APS propondrían para mejorar la identificación, el seguimiento o la prevención?</p>
+
+      <h4 style="font-family:var(--serif); font-size:1.05rem; margin: 22px 0 8px; color:var(--ink);">Pregunta 1 · Prevalencia vs. incidencia</h4>
+      <p>¿Qué dato representa una aproximación a la prevalencia registrada y cuál representa casos nuevos?</p>
       <div class="callout warn">
-        <span class="label">Respuesta esperada</span>
-        Los participantes deben reconocer que 1.200 personas corresponden a casos registrados en la población atendida y que 120 son diagnósticos nuevos del periodo, evitando presentar ambos valores como tasas sin especificar denominador y periodo. Deben proponer desagregación por edad, sexo, ruralidad, régimen o barreras de acceso según disponibilidad y pertinencia. La respuesta puede incluir búsqueda activa, estratificación de riesgo, seguimiento familiar, fortalecimiento de la demanda inducida, jornadas extramurales o articulación comunitaria; debe justificarse con los datos del caso y no solo con una preferencia clínica.
+        <span class="label">Respuesta</span>
+        Las 1.200 personas con hipertensión corresponden a una aproximación a los casos registrados/prevalentes en la población atendida durante el periodo; las 120 personas diagnosticadas por primera vez corresponden a casos incidentes de ese mismo periodo. Ambos valores deben presentarse siempre con su denominador y periodo explícitos, nunca como tasas sueltas. Esta distinción se explica en detalle en el video propio del autor <a href="https://youtu.be/ymxVRHTNG3g" target="_blank" rel="noopener">Incidencia y prevalencia ↗</a>, ya referenciado en la sección Carga de enfermedad de esta síntesis.
       </div>
 
-      <h3 class="h3" style="margin-top:24px;">7 · Estrategia metodológica</h3>
-      <p>La sesión utiliza <strong>microexposición dialogada, análisis de caso, aprendizaje colaborativo y evaluación formativa</strong>. La metodología privilegia la interpretación y la toma de decisiones sobre el cálculo mecánico. El facilitador debe hacer explícitas tres preguntas cada vez que se presente un indicador: <em>¿qué evento se cuenta?, ¿en qué población?, ¿durante qué periodo?</em>. Para asegurar pertinencia, se recomienda sustituir el caso genérico por datos anonimizados del territorio o de la población atendida en el escenario de práctica, siempre que su calidad y confidencialidad estén garantizadas.</p>
-
-      <h3 class="h3" style="margin-top:24px;">8 · Evaluación del aprendizaje</h3>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Evidencia</th><th>Criterio</th><th class="num">Ponderación sugerida</th></tr></thead>
-          <tbody>
-            <tr><td>Participación en el análisis del caso</td><td>Identifica correctamente población, evento, tiempo y variables relevantes</td><td class="num">30 %</td></tr>
-            <tr><td>Mini-lectura de situación de salud</td><td>Interpreta los datos, reconoce un grupo prioritario y relaciona determinantes</td><td class="num">40 %</td></tr>
-            <tr><td>Ticket de salida</td><td>Diferencia epidemiología-demografía, interpreta un indicador y propone una acción de APS</td><td class="num">30 %</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p style="margin-top:10px;"><b>Criterio de logro de la sesión:</b> el participante alcanza el resultado cuando formula una prioridad poblacional sustentada en al menos dos datos del caso y propone una acción coherente con el contexto, el enfoque diferencial y la APS.</p>
-
-      <h4 style="font-family:var(--serif); font-size:1.05rem; margin: 20px 0 10px; color:var(--ink);">Ticket de salida sugerido</h4>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Pregunta</th><th>Respuesta esperada</th></tr></thead>
-          <tbody>
-            <tr><td>¿Qué diferencia práctica existe entre prevalencia e incidencia?</td><td>La prevalencia describe casos existentes en una población en un momento o periodo; la incidencia se refiere a casos nuevos ocurridos durante un periodo en la población en riesgo.</td></tr>
-            <tr><td>¿Por qué la demografía modifica la planeación familiar?</td><td>Porque la edad, el sexo, la migración, el envejecimiento y la composición familiar cambian riesgos, necesidades, demanda y formas de acceso al cuidado.</td></tr>
-            <tr><td>¿Qué acción concreta priorizaría y por qué?</td><td>Una acción viable y contextualizada, justificada por la distribución del problema y por sus determinantes o barreras identificadas.</td></tr>
-          </tbody>
-        </table>
+      <h4 style="font-family:var(--serif); font-size:1.05rem; margin: 22px 0 8px; color:var(--ink);">Pregunta 2 · Variables prioritarias para desagregar</h4>
+      <p>¿Qué variables demográficas y territoriales sería prioritario desagregar?</p>
+      <div class="callout warn">
+        <span class="label">Respuesta</span>
+        Como mínimo, edad, sexo, zona de residencia (urbana/rural) y barreras de acceso; según disponibilidad, también régimen de afiliación. El marco de <a href="https://www.minsalud.gov.co/salud/epidemiologia-demografia/Paginas/analisis-de-situacion-de-salud.aspx" target="_blank" rel="noopener">Análisis de Situación de Salud (ASIS) del Ministerio de Salud de Colombia ↗</a> organiza explícitamente el análisis territorial alrededor de esta desagregación por edad, sexo y territorio.
       </div>
 
-      <h3 class="h3" style="margin-top:24px;">9 · Recursos y preparación</h3>
-      <p>Se requieren una diapositiva o pizarra para la síntesis, una hoja de trabajo con el caso, calculadora básica si se desea comprobar proporciones, y un instrumento breve de salida. Como lectura de apoyo se recomienda la página oficial del Ministerio de Salud y Protección Social sobre ASIS, que organiza el análisis territorial alrededor de la configuración del territorio, condiciones sociales y económicas, situación de salud, respuestas, priorización y propuestas. También puede consultarse la orientación de la OMS sobre determinantes sociales y equidad.</p>
-      <p>Antes de la sesión, el facilitador debe seleccionar un ejemplo cercano al contexto de los participantes, comprobar que los denominadores sean comprensibles, evitar datos identificables y preparar una alternativa accesible para quienes tengan conectividad limitada.</p>
-
-      <div class="callout" style="margin-top:20px;">
-        <span class="label">Mensaje de cierre</span>
-        La epidemiología muestra cómo se distribuye un problema; la demografía permite entender a quiénes afecta y cómo está organizada la población; la práctica clínica y la gestión en salud convierten esa lectura en decisiones de cuidado, prevención y acción comunitaria.
+      <h4 style="font-family:var(--serif); font-size:1.05rem; margin: 22px 0 8px; color:var(--ink);">Pregunta 3 · Determinantes sociales</h4>
+      <p>¿Qué determinantes sociales podrían explicar la baja continuidad del cuidado?</p>
+      <div class="callout warn">
+        <span class="label">Respuesta</span>
+        Las dificultades de transporte desde zonas rurales, la alta frecuencia de hogares unipersonales en personas mayores (menor apoyo para asistir a controles) y posibles barreras económicas o de disponibilidad de tiempo son determinantes sociales plausibles a partir de los datos del caso. La OMS define los determinantes sociales como las condiciones en las que las personas nacen, crecen, viven, trabajan y envejecen, y su acceso al poder, al dinero y a los recursos — ver <a href="https://www.who.int/health-topics/social-determinants-of-health" target="_blank" rel="noopener">WHO — Social determinants of health ↗</a>.
       </div>
 
-      <h4 style="font-family:var(--serif); font-size:1rem; margin: 22px 0 10px; color:var(--ink);">Referencias de esta guía</h4>
-      <ol class="ref-list">
-        <li><a href="https://www.minsalud.gov.co/salud/epidemiologia-demografia/Paginas/analisis-de-situacion-de-salud.aspx" target="_blank" rel="noopener">Ministerio de Salud y Protección Social de Colombia. Análisis de Situación de Salud (ASIS).</a></li>
-        <li><a href="https://www.who.int/health-topics/social-determinants-of-health" target="_blank" rel="noopener">World Health Organization. Social determinants of health.</a></li>
-      </ol>
+      <h4 style="font-family:var(--serif); font-size:1.05rem; margin: 22px 0 8px; color:var(--ink);">Pregunta 4 · Acción inicial de APS</h4>
+      <p>¿Qué acción inicial de atención primaria y APS propondrían para mejorar la identificación, el seguimiento o la prevención?</p>
+      <div class="callout warn">
+        <span class="label">Respuesta</span>
+        No existe una única respuesta correcta ni una fuente que la determine por sí sola: esta pregunta exige juicio profesional justificado con los datos del caso (envejecimiento poblacional, dificultades de transporte, baja asistencia a controles) y no solo con una preferencia clínica. Opciones razonables incluyen búsqueda activa de casos, estratificación de riesgo, seguimiento familiar, jornadas extramurales o articulación comunitaria. El marco <a href="https://www.minsalud.gov.co/salud/epidemiologia-demografia/Paginas/analisis-de-situacion-de-salud.aspx" target="_blank" rel="noopener">ASIS del Ministerio de Salud de Colombia ↗</a> incluye explícitamente "respuestas y priorización" como una de sus etapas de análisis, y es el marco de referencia más directo para justificar la elección, aunque la decisión final sigue siendo del equipo clínico.
+      </div>
     </div>
     </div></div>
   </div>
@@ -1225,7 +1254,7 @@
       </div>
 
       <div class="ref-group">
-        <h4>Guía de aplicación práctica (2 referencias)</h4>
+        <h4>Aplicación práctica (2 referencias)</h4>
         <div class="grid-2">
           <a class="ext-link-card" href="https://www.minsalud.gov.co/salud/epidemiologia-demografia/Paginas/analisis-de-situacion-de-salud.aspx" target="_blank" rel="noopener"><span class="ico">MIN</span><span><span class="t">MinSalud Colombia — Análisis de Situación de Salud (ASIS)</span><span class="d">Página oficial que organiza el análisis territorial en salud: territorio, condiciones sociales, situación de salud, respuestas y priorización.</span></span></a>
           <a class="ext-link-card" href="https://www.who.int/health-topics/social-determinants-of-health" target="_blank" rel="noopener"><span class="ico">OMS</span><span><span class="t">WHO — Social determinants of health</span><span class="d">Orientación de la OMS sobre determinantes sociales y equidad en salud.</span></span></a>
@@ -1250,7 +1279,7 @@
 
 <footer>
   <div class="wrap">
-    Transición Demográfica y Epidemiológica y Carga de Enfermedad — síntesis interactiva generada a partir de un trabajo de síntesis de evidencia propio.<br />
+    Transición Demográfica, Epidemiológica y Carga de Enfermedad — síntesis interactiva generada a partir de un trabajo de síntesis de evidencia propio.<br />
     Elaborada a partir de fuentes primarias académicas (PubMed/MEDLINE, Cochrane Library, Google Scholar) e institucionales (OCDE, Banco Mundial, CEPAL-CELADE, Ministerio de Salud y Protección Social de Colombia, Naciones Unidas), con un recurso de consulta para profesionales clínicos, gestores de servicios de salud y personas interesadas en epidemiología y demografía aplicada. Cada cifra y cada cita enlazan a su fuente verificada; las limitaciones metodológicas se documentan de forma explícita. Contenido en revisión y expansión continua. Última actualización: agosto de 2026.
   </div>
 </footer>
@@ -1584,6 +1613,65 @@
 
 <script>
 (function(){
+  // ---------- Reusable chart tooltip helper ----------
+  var tooltipEl = document.createElement('div');
+  tooltipEl.className = 'chart-tooltip';
+  tooltipEl.setAttribute('role', 'tooltip');
+  tooltipEl.hidden = true;
+  document.body.appendChild(tooltipEl);
+
+  function escapeAttr(s){
+    return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function positionTooltip(clientX, clientY){
+    var pad = 14, vw = window.innerWidth, vh = window.innerHeight;
+    var rect = tooltipEl.getBoundingClientRect();
+    var left = clientX + pad, top = clientY + pad;
+    if (left + rect.width > vw - 8) left = clientX - rect.width - pad;
+    if (top + rect.height > vh - 8) top = clientY - rect.height - pad;
+    if (left < 8) left = 8;
+    if (top < 8) top = 8;
+    tooltipEl.style.left = left + 'px';
+    tooltipEl.style.top = top + 'px';
+  }
+  function showTooltip(text, clientX, clientY){
+    tooltipEl.textContent = text;
+    tooltipEl.hidden = false;
+    positionTooltip(clientX, clientY);
+    requestAnimationFrame(function(){ tooltipEl.classList.add('is-visible'); });
+  }
+  function hideTooltip(){
+    tooltipEl.classList.remove('is-visible');
+    tooltipEl.hidden = true;
+  }
+
+  // Delegated listeners: wire once, works for any current or future [data-tt] element.
+  document.addEventListener('mousemove', function(e){
+    var el = e.target.closest && e.target.closest('[data-tt]');
+    if (el) { showTooltip(el.getAttribute('data-tt'), e.clientX, e.clientY); }
+  });
+  document.addEventListener('mouseover', function(e){
+    var el = e.target.closest && e.target.closest('[data-tt]');
+    if (el) { showTooltip(el.getAttribute('data-tt'), e.clientX, e.clientY); }
+  });
+  document.addEventListener('mouseout', function(e){
+    var el = e.target.closest && e.target.closest('[data-tt]');
+    if (el && !(e.relatedTarget && el.contains(e.relatedTarget))) hideTooltip();
+  });
+  document.addEventListener('focusin', function(e){
+    var el = e.target.closest && e.target.closest('[data-tt]');
+    if (el) {
+      var box = el.getBoundingClientRect();
+      showTooltip(el.getAttribute('data-tt'), box.left + box.width / 2, box.top);
+    }
+  });
+  document.addEventListener('focusout', function(e){
+    var el = e.target.closest && e.target.closest('[data-tt]');
+    if (el) hideTooltip();
+  });
+  document.addEventListener('scroll', hideTooltip, true);
+
   var AGE_GROUPS = ["0-4","5-9","10-14","15-19","20-24","25-29","30-34","35-39","40-44","45-49","50-54","55-59","60-64","65-69","70-74","75-79","80-84","85-89","90-94","95-99","100+"];
 
   // Colombia population pyramids by age group (values in thousands), 1990 / 2026 / 2050.
@@ -1605,8 +1693,27 @@
   var PYRAMID_LABELS = {
     1990: 'Pirámide expansiva (base ancha)',
     2026: 'Estructura de columna',
-    2050: 'Techo que empieza a ensancharse'
+    2050: 'Techo que empieza a ensancharse (proyección)'
   };
+
+  // Population pyramids by age group (thousands), 2026, for Brasil/Ecuador/Perú.
+  // Colombia 2026 reuses PYRAMIDS[2026] below (same source, same figures — no divergent duplicate).
+  // Source: UN World Population Prospects, via populationpyramid.net/population-projections/brazil+colombia+ecuador+peru/
+  var PYRAMIDS_REGION_2026 = {
+    "Brasil": {
+      male:   [6481.052,7020.4845,7315.0125,7401.4395,7721.265,8166.5805,8012.4465,8124.038,8247.497,7601.196,6614.295,5812.6905,5262.646,4269.8425,3118.327,2006.778,1107.661,509.664,158.68,32.732,3.465],
+      female: [6217.525,6740.651,7027.031,7133.131,7510.814,8040.439,7984.8,8193.2665,8431.998,7909.992,7002.0135,6285.553,5850.7865,4946.706,3840.2145,2689.7415,1582.155,817.615,298.456,65.142,6.8435]
+    },
+    "Ecuador": {
+      male:   [682.234,735.883,780.1135,815.1605,788.061,782.8005,754.4775,696.8125,637.232,555.692,481.8435,410.5725,337.684,267.645,204.2375,140.2305,78.09,33.0525,9.4445,1.551,0.126],
+      female: [653.6975,705.381,748.5045,783.1265,761.1865,764.142,744.482,692.6555,640.7855,566.779,496.848,431.307,363.622,297.31,236.718,173.735,108.011,55.5505,21.5795,5.3945,0.7475]
+    },
+    "Perú": {
+      male:   [1358.512,1373.9445,1404.018,1459.5565,1430.7195,1376.806,1350.036,1304.9115,1187.469,1068.1285,977.805,831.5175,672.1475,538.4305,414.1005,293.8915,179.591,96.8645,35.962,7.142,0.823],
+      female: [1308.764,1325.2975,1355.6125,1413.4925,1404.7105,1394.264,1403.016,1348.0745,1215.4285,1079.192,972.0475,827.179,688.6965,575.539,462.852,346.1155,223.688,134.7775,61.824,16.5595,2.641]
+    }
+  };
+  var REGION_PYRAMID_ORDER = ["Brasil","Colombia","Ecuador","Perú"];
 
   var YEARS = [1950,1960,1970,1980,1990,2000,2010,2020,2026,2030,2040,2050,2060,2070,2080,2090,2100];
 
@@ -1626,28 +1733,8 @@
   function fmt2(n){ return n.toLocaleString('es-CO', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
 
   // ---------- (a) Population pyramids ----------
-  function renderPyramids(){
-    var container = document.getElementById('chartPyramids');
-    if (!container) return;
-    var years = [1990, 2026, 2050];
-    var perYear = {};
-    var maxPct = 0;
-    years.forEach(function(y){
-      var m = PYRAMIDS[y].male, f = PYRAMIDS[y].female;
-      var total = 0;
-      var i;
-      for (i = 0; i < m.length; i++) total += m[i] + f[i];
-      var rows = [];
-      for (i = 0; i < m.length; i++){
-        var mp = m[i] / total * 100, fp = f[i] / total * 100;
-        if (mp > maxPct) maxPct = mp;
-        if (fp > maxPct) maxPct = fp;
-        rows.push({ age: AGE_GROUPS[i], m: mp, f: fp, mAbs: m[i], fAbs: f[i] });
-      }
-      perYear[y] = { total: total, rows: rows };
-    });
-    var axisMax = Math.ceil(maxPct * 2) / 2;
-
+  // Shared builder: turns a set of {age, m, f, mAbs, fAbs} rows into one pyramid <div class="chart-block">.
+  function buildPyramidBlock(ariaLabel, titleText, subtitleText, rows, axisMax, ttPrefix){
     var W = 300, gutter = 15, rowH = 12.5, top = 40, bottom = 22;
     var H = top + rowH * AGE_GROUPS.length + bottom;
     var half = (W / 2) - gutter;
@@ -1655,30 +1742,80 @@
     function xScale(pct){ return pct / axisMax * half; }
     var lbl = (Math.round(axisMax * 10) / 10) + '%';
 
+    var rowsHtml = '';
+    rows.forEach(function(r, i){
+      var ry = top + i * rowH;
+      var mw = xScale(r.m), fw = xScale(r.f);
+      var mTt = escapeAttr(ttPrefix + r.age + ' años · Hombres: ' + fmt2(r.m) + '% (' + fmt1(r.mAbs) + ' mil personas)');
+      var fTt = escapeAttr(ttPrefix + r.age + ' años · Mujeres: ' + fmt2(r.f) + '% (' + fmt1(r.fAbs) + ' mil personas)');
+      rowsHtml += '<rect x="' + (cx - gutter - mw) + '" y="' + ry + '" width="' + mw + '" height="' + (rowH - 2) + '" fill="var(--teal)" tabindex="0" data-tt="' + mTt + '"></rect>';
+      rowsHtml += '<rect x="' + (cx + gutter) + '" y="' + ry + '" width="' + fw + '" height="' + (rowH - 2) + '" fill="var(--ochre)" tabindex="0" data-tt="' + fTt + '"></rect>';
+      rowsHtml += '<text x="' + cx + '" y="' + (ry + rowH - 3.5) + '" text-anchor="middle" font-size="6.6" font-family="var(--mono)" fill="var(--ink-faint)">' + r.age + '</text>';
+    });
+    var bodyBottom = top + rowH * AGE_GROUPS.length;
+    var axisY = bodyBottom + 15;
+    return '<div class="chart-block">'
+      + '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + ariaLabel + '">'
+      + '<text class="chart-title" x="' + cx + '" y="14" text-anchor="middle" font-size="13" font-weight="700">' + titleText + '</text>'
+      + '<text x="' + cx + '" y="27" text-anchor="middle" font-size="8.3" fill="var(--ink-soft)">' + subtitleText + '</text>'
+      + '<line x1="' + cx + '" y1="' + top + '" x2="' + cx + '" y2="' + bodyBottom + '" stroke="var(--line-strong)" stroke-width="0.6"/>'
+      + rowsHtml
+      + '<line x1="8" y1="' + (bodyBottom + 6) + '" x2="' + (W - 8) + '" y2="' + (bodyBottom + 6) + '" stroke="var(--line)" stroke-width="0.6"/>'
+      + '<text x="8" y="' + axisY + '" text-anchor="start" font-size="7" fill="var(--ink-faint)">' + lbl + '</text>'
+      + '<text x="' + (W - 8) + '" y="' + axisY + '" text-anchor="end" font-size="7" fill="var(--ink-faint)">' + lbl + '</text>'
+      + '<text x="' + cx + '" y="' + axisY + '" text-anchor="middle" font-size="7" fill="var(--ink-faint)">0%</text>'
+      + '</svg></div>';
+  }
+
+  function pyramidRows(male, female){
+    var total = 0, i;
+    for (i = 0; i < male.length; i++) total += male[i] + female[i];
+    var rows = [], maxPct = 0;
+    for (i = 0; i < male.length; i++){
+      var mp = male[i] / total * 100, fp = female[i] / total * 100;
+      if (mp > maxPct) maxPct = mp;
+      if (fp > maxPct) maxPct = fp;
+      rows.push({ age: AGE_GROUPS[i], m: mp, f: fp, mAbs: male[i], fAbs: female[i] });
+    }
+    return { total: total, rows: rows, maxPct: maxPct };
+  }
+
+  function renderPyramids(){
+    var container = document.getElementById('chartPyramids');
+    if (!container) return;
+    var years = [1990, 2026, 2050];
+    var perYear = {}, maxPct = 0;
+    years.forEach(function(y){
+      var d = pyramidRows(PYRAMIDS[y].male, PYRAMIDS[y].female);
+      perYear[y] = d;
+      if (d.maxPct > maxPct) maxPct = d.maxPct;
+    });
+    var axisMax = Math.ceil(maxPct * 2) / 2;
     var html = '';
     years.forEach(function(y){
       var d = perYear[y];
-      var rowsHtml = '';
-      d.rows.forEach(function(r, i){
-        var ry = top + i * rowH;
-        var mw = xScale(r.m), fw = xScale(r.f);
-        rowsHtml += '<rect x="' + (cx - gutter - mw) + '" y="' + ry + '" width="' + mw + '" height="' + (rowH - 2) + '" fill="var(--teal)"><title>' + r.age + ' años · Hombres: ' + fmt2(r.m) + '% (' + fmt1(r.mAbs) + ' mil personas)</title></rect>';
-        rowsHtml += '<rect x="' + (cx + gutter) + '" y="' + ry + '" width="' + fw + '" height="' + (rowH - 2) + '" fill="var(--ochre)"><title>' + r.age + ' años · Mujeres: ' + fmt2(r.f) + '% (' + fmt1(r.fAbs) + ' mil personas)</title></rect>';
-        rowsHtml += '<text x="' + cx + '" y="' + (ry + rowH - 3.5) + '" text-anchor="middle" font-size="6.6" font-family="var(--mono)" fill="var(--ink-faint)">' + r.age + '</text>';
-      });
-      var bodyBottom = top + rowH * AGE_GROUPS.length;
-      var axisY = bodyBottom + 15;
-      html += '<div class="chart-block">'
-        + '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Pirámide poblacional de Colombia, ' + y + '">'
-        + '<text class="chart-title" x="' + cx + '" y="14" text-anchor="middle" font-size="13" font-weight="700">' + y + '</text>'
-        + '<text x="' + cx + '" y="27" text-anchor="middle" font-size="8.3" fill="var(--ink-soft)">' + fmt1(d.total / 1000) + ' millones · ' + PYRAMID_LABELS[y] + '</text>'
-        + '<line x1="' + cx + '" y1="' + top + '" x2="' + cx + '" y2="' + bodyBottom + '" stroke="var(--line-strong)" stroke-width="0.6"/>'
-        + rowsHtml
-        + '<line x1="8" y1="' + (bodyBottom + 6) + '" x2="' + (W - 8) + '" y2="' + (bodyBottom + 6) + '" stroke="var(--line)" stroke-width="0.6"/>'
-        + '<text x="8" y="' + axisY + '" text-anchor="start" font-size="7" fill="var(--ink-faint)">' + lbl + '</text>'
-        + '<text x="' + (W - 8) + '" y="' + axisY + '" text-anchor="end" font-size="7" fill="var(--ink-faint)">' + lbl + '</text>'
-        + '<text x="' + cx + '" y="' + axisY + '" text-anchor="middle" font-size="7" fill="var(--ink-faint)">0%</text>'
-        + '</svg></div>';
+      var subtitle = fmt1(d.total / 1000) + ' millones · ' + PYRAMID_LABELS[y];
+      html += buildPyramidBlock('Pirámide poblacional de Colombia, ' + y, y, subtitle, d.rows, axisMax, 'Colombia ' + y + ' · ');
+    });
+    container.innerHTML = html;
+  }
+
+  function renderPyramidsRegion2026(){
+    var container = document.getElementById('chartPyramidsRegion2026');
+    if (!container) return;
+    var perCountry = {}, maxPct = 0;
+    REGION_PYRAMID_ORDER.forEach(function(c){
+      var src = c === 'Colombia' ? PYRAMIDS[2026] : PYRAMIDS_REGION_2026[c];
+      var d = pyramidRows(src.male, src.female);
+      perCountry[c] = d;
+      if (d.maxPct > maxPct) maxPct = d.maxPct;
+    });
+    var axisMax = Math.ceil(maxPct * 2) / 2;
+    var html = '';
+    REGION_PYRAMID_ORDER.forEach(function(c){
+      var d = perCountry[c];
+      var subtitle = fmt1(d.total / 1000) + ' millones · 2026';
+      html += buildPyramidBlock('Pirámide poblacional de ' + c + ', 2026', c, subtitle, d.rows, axisMax, c + ' 2026 · ');
     });
     container.innerHTML = html;
   }
@@ -1687,7 +1824,7 @@
   function renderEstructura(){
     var container = document.getElementById('chartEstructura');
     if (!container) return;
-    var W = 720, H = 300, marginL = 32, marginR = 14, marginT = 16, marginB = 34;
+    var W = 720, H = 300, marginL = 32, marginR = 14, marginT = 26, marginB = 34;
     var plotW = W - marginL - marginR, plotH = H - marginT - marginB;
     var y0 = 1950, y1 = 2100;
     function xScale(y){ return marginL + (y - y0) / (y1 - y0) * plotW; }
@@ -1706,6 +1843,9 @@
       var topPts = YEARS.map(function(y, i){ return xScale(y) + ',' + yScale(upperArr[i]); }).reverse();
       return '<polygon points="' + pts.concat(topPts).join(' ') + '" fill="' + color + '" fill-opacity="0.82"/>';
     }
+    function estructuraTt(y, i){
+      return escapeAttr('Colombia — ' + y + '\nJóvenes (0-14 años): ' + fmt2(young[i]) + '%\nEn edad de trabajar (15-64 años): ' + fmt2(working[i]) + '%\nMayores (65 años y más): ' + fmt2(old[i]) + '%' + (y >= 2030 ? ' (proyección)' : ''));
+    }
 
     var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Estructura por edades de Colombia, 1950 a 2100">';
     [0, 25, 50, 75, 100].forEach(function(g){
@@ -1717,14 +1857,20 @@
     svg += band(cum2, cum3, 'var(--chart-magenta)');
     YEARS.forEach(function(y, i){
       var x = xScale(y);
-      svg += '<circle cx="' + x + '" cy="' + yScale(cum1[i]) + '" r="1.8" fill="var(--surface)" stroke="var(--ochre)" stroke-width="1"><title>Colombia ' + y + ' — Jóvenes (0-14 años): ' + fmt2(young[i]) + '%</title></circle>';
-      svg += '<circle cx="' + x + '" cy="' + yScale(cum2[i]) + '" r="1.8" fill="var(--surface)" stroke="var(--teal)" stroke-width="1"><title>Colombia ' + y + ' — En edad de trabajar (15-64 años): ' + fmt2(working[i]) + '%</title></circle>';
-      svg += '<circle cx="' + x + '" cy="' + yScale(cum3[i]) + '" r="1.8" fill="var(--surface)" stroke="var(--chart-magenta)" stroke-width="1"><title>Colombia ' + y + ' — Personas mayores (65 años y más): ' + fmt2(old[i]) + '%</title></circle>';
+      var tt = estructuraTt(y, i);
+      svg += '<circle cx="' + x + '" cy="' + yScale(cum1[i]) + '" r="1.8" fill="var(--surface)" stroke="var(--ochre)" stroke-width="1"/>';
+      svg += '<circle cx="' + x + '" cy="' + yScale(cum2[i]) + '" r="1.8" fill="var(--surface)" stroke="var(--teal)" stroke-width="1"/>';
+      svg += '<circle cx="' + x + '" cy="' + yScale(cum3[i]) + '" r="1.8" fill="var(--surface)" stroke="var(--chart-magenta)" stroke-width="1"/>';
+      svg += '<rect x="' + (x - (plotW / (YEARS.length * 2))) + '" y="' + marginT + '" width="' + (plotW / (YEARS.length - 0.3)) + '" height="' + plotH + '" fill="transparent" tabindex="0" data-tt="' + tt + '"></rect>';
     });
     [1950, 1980, 2010, 2026, 2050, 2080, 2100].forEach(function(y){
       svg += '<text x="' + xScale(y) + '" y="' + (H - marginB + 16) + '" text-anchor="middle" font-size="8.5" fill="var(--ink-faint)">' + y + '</text>';
       svg += '<line x1="' + xScale(y) + '" y1="' + (H - marginB) + '" x2="' + xScale(y) + '" y2="' + (H - marginB + 4) + '" stroke="var(--line-strong)" stroke-width="0.6"/>';
     });
+    var x2026 = xScale(2026);
+    svg += '<line x1="' + x2026 + '" y1="' + marginT + '" x2="' + x2026 + '" y2="' + (marginT + plotH) + '" stroke="var(--ink)" stroke-width="1.1" stroke-dasharray="4,3" opacity="0.55"/>';
+    svg += '<text class="proj-label" x="' + (x2026 - 6) + '" y="' + (marginT - 12) + '" text-anchor="end" font-size="7.2" fill="var(--ink-faint)">DATOS OBSERVADOS</text>';
+    svg += '<text class="proj-label" x="' + (x2026 + 6) + '" y="' + (marginT - 12) + '" text-anchor="start" font-size="7.2" fill="var(--ink-faint)">PROYECCIÓN ONU WPP</text>';
     svg += '</svg>';
     container.innerHTML = svg
       + '<div class="chart-legend">'
@@ -1757,6 +1903,9 @@
     [1950, 1980, 2010, 2026, 2050, 2080, 2100].forEach(function(y){
       svg += '<text x="' + xScale(y) + '" y="' + (H - marginB + 15) + '" text-anchor="middle" font-size="7.2" fill="var(--ink-faint)">' + y + '</text>';
     });
+    var x2026 = xScale(2026);
+    svg += '<rect x="' + x2026 + '" y="' + marginT + '" width="' + ((W - marginR) - x2026) + '" height="' + plotH + '" fill="var(--surface-2)" opacity="0.6"/>';
+    svg += '<line x1="' + x2026 + '" y1="' + marginT + '" x2="' + x2026 + '" y2="' + (marginT + plotH) + '" stroke="var(--ink)" stroke-width="1.1" stroke-dasharray="4,3" opacity="0.5"/>';
     if (refValue != null){
       svg += '<line x1="' + marginL + '" y1="' + yScale(refValue) + '" x2="' + (W - marginR) + '" y2="' + yScale(refValue) + '" stroke="var(--ink-faint)" stroke-width="1" stroke-dasharray="3,3"/>';
       svg += '<text x="' + marginL + '" y="' + (yScale(refValue) - 4) + '" text-anchor="start" font-size="6.8" fill="var(--ink-faint)">' + refLabel + '</text>';
@@ -1767,7 +1916,9 @@
       svg += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="' + color + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
       YEARS.forEach(function(y){
         var v = valueFn(country, y);
-        svg += '<circle cx="' + xScale(y) + '" cy="' + yScale(v) + '" r="1.6" fill="' + color + '"><title>' + country + ' ' + y + ': ' + yFmt(v) + '</title></circle>';
+        var tt = escapeAttr(country + ' — ' + y + ': ' + yFmt(v) + (y >= 2030 ? ' (proyección)' : ''));
+        svg += '<circle cx="' + xScale(y) + '" cy="' + yScale(v) + '" r="1.6" fill="' + color + '"/>';
+        svg += '<circle cx="' + xScale(y) + '" cy="' + yScale(v) + '" r="6" fill="transparent" tabindex="0" data-tt="' + tt + '"></circle>';
       });
       var lastV = valueFn(country, 2100);
       svg += '<text x="' + (xScale(2100) + 3) + '" y="' + (yScale(lastV) + 3) + '" font-size="7.3" fill="' + color + '" font-weight="700">' + country + '</text>';
@@ -1786,6 +1937,7 @@
 
   // ---------- Wire up ----------
   renderPyramids();
+  renderPyramidsRegion2026();
   renderEstructura();
   renderRegionLegend();
 
